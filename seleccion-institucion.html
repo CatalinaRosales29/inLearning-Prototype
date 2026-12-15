@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Selecciona una institución · inLearning</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Boldonse&amp;family=Urbanist:wght@400;700&amp;family=Montserrat:wght@500;700&amp;family=Mulish:wght@400;600;700&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/base/reset.css">
+  <link rel="stylesheet" href="css/base/colors.css">
+  <link rel="stylesheet" href="css/base/spacing.css">
+  <link rel="stylesheet" href="css/base/typography.css">
+  <link rel="stylesheet" href="css/pages/seleccion.css">
+</head>
+<body class="sel">
+  <div class="sel-root" id="sel-root">
+
+    <!-- Sistema de la institución elegida (se carga al ingresar) -->
+    <div class="sel-dash" data-k="dash"><div class="sel-dash__inner" data-k="dashInner" id="sel-dash-inner"></div></div>
+
+    <!-- Pantalla de selección -->
+    <div class="sel-screen" data-k="select" id="sel-screen">
+      <div class="sel-line" id="sel-line"></div>
+      <div class="sel-bg sel-bg--img" id="sel-bg-img"></div>
+      <div class="sel-bg sel-bg--shade" id="sel-bg-shade"></div>
+      <div class="sel-stage" id="sel-stage">
+        <header class="sel-head">
+          <img class="sel-head__logo" src="assets/img/inlearning-logo.png" alt="inLearning">
+          <div class="sel-head__spacer"></div>
+          <a class="sel-dir" href="gestion-academica.html" title="Dashboard de dirección" aria-label="Dashboard de dirección"><i data-icon="bento" data-size="17"></i><span class="sel-dir__text">Dashboard de dirección</span></a>
+          <div class="sel-bell"><i data-icon="bellAlt" data-size="18"></i><div class="sel-bell__badge">3</div></div>
+          <div class="sel-vsep"></div>
+          <div class="sel-user" id="sel-user" role="button" tabindex="0" aria-haspopup="menu" aria-expanded="false">
+            <div class="sel-user__avatar" id="sel-avatar"></div>
+            <div class="sel-user__text"><div class="sel-user__name" id="sel-name"></div><div class="sel-user__role" id="sel-role"></div></div>
+            <i data-icon="chevDown" data-size="14" data-stroke="var(--color-gray-300)" data-sw="2.2" data-class="sel-user__chev"></i>
+          </div>
+          <div id="sel-menu" hidden>
+            <div class="sel-scrim" id="sel-scrim"></div>
+            <div class="sel-menu" role="menu">
+              <!-- En móvil el nombre y el perfil pasan del encabezado a este menú -->
+              <div class="sel-menu__who"><span class="sel-menu__name" id="sel-menu-name"></span><span class="sel-menu__role" id="sel-menu-role"></span></div>
+              <button type="button" class="sel-menu__item" role="menuitem" id="sel-logout"><i data-icon="logoutAlt" data-size="17"></i>Cerrar sesión</button>
+            </div>
+          </div>
+        </header>
+        <div class="sel-hello">
+          <div class="sel-date"><span class="sel-date__rule"></span>Domingo, 13 de diciembre<span class="sel-date__rule"></span></div>
+          <div class="sel-title" id="sel-title"></div>
+          <div class="sel-sub">¿A qué aplicativo quieres ingresar?</div>
+          <div class="sel-pill"><span class="sel-pill__dot"></span>Selecciona una institución para continuar</div>
+        </div>
+        <div class="sel-cards" id="sel-cards"></div>
+      </div>
+    </div>
+
+    <!-- Transiciones de ingreso (una por institución) -->
+    <div id="sel-overlays"></div>
+  </div>
+
+  <script src="js/core/dom.js"></script>
+  <script src="js/core/icons.js"></script>
+  <script src="js/data/catalogos.mock.js"></script>
+  <script src="js/core/storage.js"></script>
+  <script src="js/data/accesos.mock.js"></script>
+  <script src="js/core/access.js"></script>
+  <script src="js/pages/seleccion.js"></script>
+</body>
+</html>

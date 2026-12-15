@@ -1,0 +1,111 @@
+/* Matrícula › Matrícula Batch › Pre - Matrícula Masiva */
+
+/* ---------- Tarjetas ---------- */
+.pm-card { margin-top: var(--spacing-x-big); }
+.pm-card--main { margin-top: var(--spacing-big); }
+.pm-card__body { padding: var(--spacing-x-sm) var(--spacing-x-big) var(--spacing-x-big); }
+
+/* ---------- Filtros: 5 campos + botón en una fila ---------- */
+.pm-filters {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr)) auto;
+  align-items: end;
+  gap: var(--spacing-md);
+  padding: var(--spacing-x-big);
+}
+.pm-filters .field { font: var(--text-md-regular); letter-spacing: var(--letter-spacing-text-md); color: var(--zg-ink2); }
+.pm-filters__btn { align-self: end; }
+.pm-filters .field-error { margin-top: calc(var(--spacing-xx-sm) * -1); }
+
+/* ---------- Panel de pestañas ---------- */
+.pm-panel { padding-top: var(--spacing-big); }
+
+/* Banner de origen */
+.pm-origin {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-x-sm);
+  padding: var(--spacing-sm) var(--spacing-md);
+  border-radius: 8px;
+  background: var(--color-gray-100);
+  color: var(--zg-ink2);
+  font: var(--text-md-regular);
+  letter-spacing: var(--letter-spacing-text-md);
+}
+.pm-origin svg { flex-shrink: 0; color: var(--zg-muted); }
+.pm-origin__dot { margin: 0 var(--spacing-x-sm); }
+
+/* ---------- Tabla ---------- */
+.pm-tbl { min-width: 1180px; }
+/* Anchos: columnas de lectura fijas; «Promoción destino» toma el resto */
+.pm-col-ck { width: 48px; }
+.pm-col-sec { width: 128px; }
+.pm-col-frec { width: 98px; }
+.pm-col-hor { width: 114px; }
+.pm-col-turno { width: 92px; }
+.pm-col-mat { width: 116px; }
+.pm-col-neto { width: 60px; }
+.pm-col-secd { width: 164px; }
+.pm-col-n { width: 176px; }
+.pm-tbl--res { min-width: 760px; }
+/* Columnas editables (destino) con tinte de marca */
+.pm-dest { background: var(--zg-tint); padding: var(--spacing-x-sm) var(--spacing-sm); }
+th.pm-dest { padding: var(--spacing-sm); }
+.pm-dest--first { padding-left: var(--spacing-sm); }
+.pm-dest--last { padding-right: var(--spacing-md); }
+th.pm-dest--last { padding-right: var(--spacing-sm); }
+.pm-dest .ps__box { box-shadow: none; }
+
+/* Input numérico (Alumnos a matricular) */
+.pm-num { height: 36px; background: var(--color-white); font-variant-numeric: tabular-nums; }
+.pm-num:focus { border-color: var(--zg-accent); box-shadow: 0 0 0 3px var(--zg-tint2); }
+.pm-num:disabled { background: var(--color-gray-100); color: var(--zg-muted); }
+.pm-num.is-error { border-color: var(--color-error-main); }
+.pm-tbl-error { margin: var(--spacing-x-sm) 0 0; }
+
+/* ---------- Pie: resumen + acciones ---------- */
+.pm-summary {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-x-sm);
+  padding: var(--spacing-xx-sm) var(--spacing-sm);
+  border-radius: 6px;
+  background: var(--color-gray-100);
+  color: var(--zg-ink2);
+  font: var(--text-md-regular);
+  letter-spacing: var(--letter-spacing-text-md);
+}
+.pm-summary svg { color: var(--zg-ink2); }
+.pm-summary__dot { margin: 0 var(--spacing-xx-sm); }
+
+/* ---------- Responsive ---------- */
+@media (max-width: 1280px) {
+  .pm-filters { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .pm-filters__btn { justify-self: start; }
+}
+
+@media (max-width: 767px) {
+  .pm-card,
+  .pm-card--main { margin-top: var(--spacing-md); }
+  .pm-filters { grid-template-columns: minmax(0, 1fr); padding: var(--spacing-md); }
+  .pm-filters__btn { justify-self: stretch; }
+  .pm-card__body { padding: var(--spacing-xx-sm) var(--spacing-md) var(--spacing-md); }
+  .pm-panel { padding-top: var(--spacing-md); }
+  .pm-origin { align-items: flex-start; }
+  /* Campos editables del destino: uno por línea, con su tinte */
+  .tbl.is-cards td.pm-dest { grid-column: 1 / -1; }
+  .pm-summary { width: 100%; }
+}
+
+/* Filas en tarjeta: los campos editables del destino conservan su tinte */
+.tbl.is-cards td.pm-dest { display: flex; flex-direction: column; justify-content: space-between; padding: var(--spacing-x-sm) var(--spacing-x-sm) var(--spacing-sm); border-radius: 8px; }
+.tbl.is-cards .pm-dest .ps__arrow { width: 32px; }
+@media (min-width: 768px) {
+  .tbl.is-cards td.pm-dest--first { grid-column: 1 / span 2; }
+}
+@media (max-width: 1199px) {
+  .pm-tbl--res { min-width: 0; }
+}
+@media (max-width: 1023px), (pointer: coarse) {
+  .pm-num { height: 44px; }
+}

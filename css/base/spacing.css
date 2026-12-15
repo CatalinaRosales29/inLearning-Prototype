@@ -1,0 +1,28 @@
+/* ==========================================================================
+   SPACING · escala oficial de espaciados del Design System
+   --------------------------------------------------------------------------
+   Única fuente de verdad de espaciado del proyecto, común a todas las
+   instituciones (Zegel, IDAT, Corriente Alterna, ITS, CDI, inLearning).
+   padding, margin, gap y los roles de espaciado del tema (--zg-*pad, --zg-*gap)
+   usan solo estos tokens; para márgenes negativos: calc(var(--spacing-…) * -1).
+
+   Fuera de la escala solo quedan ajustes ópticos menores a 4px (1–3px,
+   p. ej. compensar un borde), que no son espaciado de layout.
+   En Angular: este archivo pasa tal cual a src/styles (estilos globales).
+   ========================================================================== */
+
+:root {
+  /* Token                    Valor   N.º (× 4px) */
+  --spacing-xx-sm:            4px;  /* 1  */
+  --spacing-x-sm:             8px;  /* 2  */
+  --spacing-sm:               12px; /* 3  */
+  --spacing-md:               16px; /* 4  */
+  --spacing-big:              20px; /* 5  */
+  --spacing-x-big:            24px; /* 6  */
+  --spacing-xx-big:           28px; /* 7  */
+  --spacing-xxx-big:          32px; /* 8  */
+  --spacing-lg:               40px; /* 10 */
+  --spacing-x-lg:             48px; /* 12 */
+  --spacing-xx-lg:            64px; /* 16 */
+  --spacing-xxx-lg:           80px; /* 20 */
+}

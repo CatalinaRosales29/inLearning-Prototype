@@ -1,0 +1,215 @@
+/* Campos de formulario, búsqueda, checkbox y radio */
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-x-sm);
+  font: var(--text-md-semibold);
+  letter-spacing: var(--letter-spacing-text-md);
+  min-width: 0;
+}
+.field--tight { gap: var(--spacing-x-sm); }
+.field--full { grid-column: 1 / -1; }
+.req { color: var(--zg-accent); }
+.opt { color: var(--zg-muted); font-weight: var(--font-weight-regular); }
+.field-error {
+  font: var(--text-sm-regular);
+  letter-spacing: var(--letter-spacing-text-sm);
+  color: var(--color-error-main);
+}
+
+/* Input de texto/número */
+.input {
+  height: 42px;
+  padding: 0 var(--spacing-sm);
+  border: 1px solid var(--zg-field);
+  border-radius: 6px;
+  font: var(--text-md-regular);
+  letter-spacing: var(--letter-spacing-text-md);
+  outline: none;
+  width: 100%;
+}
+
+.input:focus { border-color: var(--zg-accent); }
+.input.is-error { border-color: var(--color-error-main); }
+
+.textarea {
+  padding: var(--spacing-sm);
+  border: 1px solid var(--zg-field);
+  border-radius: 8px;
+  font: var(--text-md-regular);
+  letter-spacing: var(--letter-spacing-text-md);
+  resize: vertical;
+  outline: none;
+}
+.textarea:focus {
+  border-color: var(--zg-accent);
+  box-shadow: 0 0 0 3px var(--zg-tint2);
+}
+
+/* Buscador con ícono */
+.search {
+  position: relative;
+}
+.search__icon {
+  position: absolute;
+  left: 13px;
+  top: 50%;
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+.search__input {
+  width: 100%;
+  height: 40px;
+  padding: 0 var(--spacing-sm) 0 var(--spacing-lg);
+  border: 1px solid var(--zg-field);
+  border-radius: 8px;
+  font: var(--text-md-regular);
+  letter-spacing: var(--letter-spacing-text-md);
+  color: var(--zg-ink);
+  outline: none;
+  background: var(--color-white);
+}
+.search__input--38 { height: 38px; }
+.search__input--44 { height: 44px; }
+.search__input:focus {
+  border-color: var(--zg-accent);
+  box-shadow: 0 0 0 3px var(--zg-tint2);
+}
+.search__input.is-error { border-color: var(--color-error-main); }
+.search__input.is-error:focus { border-color: var(--zg-accent); }
+
+/* Checkbox cuadrado (18px) */
+.ck {
+  width: 18px;
+  height: 18px;
+  border-radius: 5px;
+  border: 1.5px solid var(--zg-field);
+  background: var(--color-white);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: background 0.15s, border-color 0.15s;
+}
+.ck.is-on {
+  border-color: var(--zg-accent);
+  background: var(--zg-accent);
+}
+.ck--sq4 { border-radius: 4px; border-color: var(--color-gray-400); margin-top: 1px; }
+
+/* Radio (círculo con punto) */
+.radio {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  border: 1.5px solid var(--zg-field);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.radio__dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: transparent;
+}
+.radio.is-on { border-color: var(--zg-accent); }
+.radio.is-on .radio__dot { background: var(--zg-accent); }
+.radio--gray { border-color: var(--color-gray-400); }
+
+/* Botón con checkbox («Marcar todos», «Solo invictos») */
+.check-toggle {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  font: var(--text-md-regular);
+  letter-spacing: var(--letter-spacing-text-md);
+  color: var(--zg-ink);
+  padding: var(--spacing-x-sm) 0;
+}
+.check-toggle--boxed {
+  height: 40px;
+  padding: 0 var(--spacing-md);
+  border: 1px solid var(--zg-line);
+  border-radius: 8px;
+  background: var(--color-white);
+}
+.check-toggle--boxed:hover { background: var(--zg-hov1); }
+
+/* Checkbox accionable de tabla (App.ui.ckBtn): área de clic cómoda + foco visible */
+.ck-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--spacing-xx-sm);
+  margin-left: calc(var(--spacing-xx-sm) * -1);
+  border: none;
+  background: transparent;
+  border-radius: 6px;
+  cursor: pointer;
+}
+.ck-btn:focus-visible { outline: 2px solid var(--zg-accent); outline-offset: 0; }
+.ck-btn:disabled { cursor: not-allowed; }
+.ck-btn:disabled .ck { background: var(--color-gray-100); border-color: var(--color-gray-300); }
+
+/* Combobox: input con búsqueda + panel de sugerencias (reutiliza .ps__list / .ps__opt).
+   Uso: <div class="combo"><div class="search">…<input class="search__input combo__input"></div><div class="combo__panel">…</div></div> */
+.combo { position: relative; }
+.combo__input { box-shadow: 0 1px 2px 0 var(--color-alpha-black-8); border-radius: 6px; }
+.combo__panel {
+  position: absolute;
+  top: calc(100% + var(--spacing-xx-sm));
+  left: 0;
+  right: 0;
+  z-index: 50;
+  background: var(--color-white);
+  border: 1px solid var(--zg-line);
+  border-radius: 6px;
+  box-shadow: 0 4px 6px -1px var(--color-alpha-black-8), 0 2px 4px -2px var(--color-alpha-black-8);
+  overflow: hidden;
+}
+
+/* Botón para limpiar el texto (X) dentro del combobox */
+.combo--clearable .combo__input { padding-right: var(--spacing-lg); }
+.combo__clear {
+  position: absolute;
+  right: var(--spacing-x-sm);
+  top: 50%;
+  transform: translateY(-50%);
+  width: 28px;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--zg-muted);
+  cursor: pointer;
+}
+.combo__clear:hover { background: var(--zg-soft); color: var(--zg-ink); }
+.combo__clear:focus-visible { outline: 2px solid var(--zg-accent); outline-offset: 0; }
+
+/* ---------- Responsive ---------- */
+@media (max-width: 1023px), (pointer: coarse) {
+  .input,
+  .search__input,
+  .search__input--38 { height: 44px; }
+  .ck-btn { padding: var(--spacing-sm); margin: 0 0 0 calc(var(--spacing-sm) * -1); }
+  .check-toggle { min-height: 44px; text-align: left; }
+  .combo__clear { width: 40px; height: 40px; right: 2px; }
+  .combo--clearable .combo__input { padding-right: var(--spacing-x-lg); }
+}
+
+/* Móvil: 16px en los campos evita el zoom automático de iOS al enfocarlos */
+@media (max-width: 767px) {
+  .input,
+  .textarea,
+  .search__input { font: var(--text-lg-regular); letter-spacing: var(--letter-spacing-text-lg); }
+  .search__input { text-overflow: ellipsis; }
+}

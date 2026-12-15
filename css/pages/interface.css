@@ -1,0 +1,51 @@
+/* Interface › Actualización de Interface (Proceso de Unificación de Interface) */
+
+/* ---------- Tarjetas ---------- */
+.iu-card { margin-top: var(--spacing-x-big); }
+.iu-card--main { margin-top: var(--spacing-big); }
+
+/* ---------- Card superior (App.studentSearch): columnas de la ficha ----------
+   Alumno · Producto · Última Currícula · Periodo: las de texto largo reciben algo más. */
+.iu-strip { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr) minmax(0, 1.3fr) minmax(0, 0.5fr); }
+
+/* ---------- Card inferior: tabs + cuotas ---------- */
+.iu-body { padding: var(--spacing-x-sm) var(--spacing-x-big) var(--spacing-x-big); }
+.iu-panel { padding-top: var(--spacing-big); }
+.iu-tbl { min-width: 640px; }
+
+.iu-note {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-x-sm);
+  margin-bottom: var(--spacing-md);
+  padding: var(--spacing-sm) var(--spacing-md);
+  border-radius: 8px;
+  background: var(--color-gray-100);
+  color: var(--zg-ink2);
+  font: var(--text-md-regular);
+  letter-spacing: var(--letter-spacing-text-md);
+}
+.iu-note svg { flex-shrink: 0; color: var(--zg-muted); }
+
+/* ---------- Pie: auditoría ---------- */
+.iu-audit {
+  margin: 0;
+  font: var(--text-sm-regular);
+  letter-spacing: var(--letter-spacing-text-sm);
+  color: var(--zg-muted);
+}
+.iu-audit__dot { margin: 0 var(--spacing-x-sm); }
+
+/* ---------- Responsive ---------- */
+@media (max-width: 1023px) {
+  .iu-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 767px) {
+  .iu-card,
+  .iu-card--main { margin-top: var(--spacing-md); }
+  .iu-body { padding: var(--spacing-xx-sm) var(--spacing-md) var(--spacing-md); }
+  .iu-panel { padding-top: var(--spacing-md); }
+  .iu-note { align-items: flex-start; }
+  .iu-audit__dot { display: block; height: 0; overflow: hidden; } /* cada dato en su línea */
+}

@@ -1,0 +1,181 @@
+/* Botones del sistema (gestión académica) */
+
+.btn {
+  height: 40px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacing-x-sm);
+  white-space: nowrap;
+  border-radius: var(--zg-btn-r);
+  font: var(--text-md-semibold);
+  letter-spacing: var(--letter-spacing-text-md);
+  cursor: pointer;
+  flex-shrink: 0;
+}
+.btn--sm { height: 36px; font: var(--text-md-semibold); letter-spacing: var(--letter-spacing-text-md); }
+.btn--lg { height: 44px; }
+.btn--block { width: 100%; }
+
+/* Primario: fondo de marca */
+.btn--primary {
+  padding: 0 var(--spacing-big);
+  border: none;
+  background: var(--zg-primary);
+  color: var(--color-white);
+  box-shadow: var(--zg-btn-sh);
+}
+.btn--primary:hover { background: var(--zg-primary-h); }
+.btn--primary.is-disabled,
+.btn--primary:disabled { opacity: 0.5; }
+
+/* Secundario: borde de línea, hover con tinte */
+.btn--secondary {
+  padding: 0 var(--spacing-md);
+  border: 1px solid var(--zg-line);
+  background: var(--color-white);
+  color: var(--zg-ink);
+}
+.btn--secondary:hover { background: var(--zg-hov1); }
+
+/* Contorno de campo (Cancelar / Atrás de formularios) */
+.btn--field {
+  padding: 0 var(--spacing-big);
+  border: 1px solid var(--zg-field);
+  background: var(--color-white);
+}
+.btn--field:hover { background: var(--zg-soft); }
+
+/* Fantasma */
+.btn--ghost {
+  padding: 0 var(--spacing-md);
+  border: none;
+  background: transparent;
+  color: var(--zg-ink2);
+}
+.btn--ghost:hover { background: var(--zg-soft); }
+
+/* Contorno de acento (Probar ahora, Agregar) */
+.btn--accent {
+  padding: 0 var(--spacing-big);
+  border: 1px solid var(--zg-accent);
+  background: var(--color-white);
+  color: var(--zg-accent);
+}
+.btn--accent:hover { background: var(--zg-tint); }
+
+/* Peligro (confirmar eliminación) */
+.btn--danger {
+  padding: 0 var(--spacing-big);
+  border: none;
+  background: var(--color-error-main);
+  color: var(--color-white);
+  box-shadow: var(--zg-btn-sh);
+}
+.btn--danger:hover { background: var(--color-error-optional); }
+
+/* Neutro suave (Cancelar del modal de eliminación) */
+.btn--soft {
+  padding: 0 var(--spacing-big);
+  border: none;
+  background: var(--zg-soft);
+  color: var(--zg-ink);
+}
+.btn--soft:hover { background: var(--zg-line); }
+
+/* Enlace de texto (Limpiar filtros, Editar, Ver todos) */
+.link-btn {
+  border: none;
+  background: none;
+  padding: 0;
+  color: var(--zg-accent);
+  font: var(--text-md-semibold);
+  letter-spacing: var(--letter-spacing-text-md);
+  cursor: pointer;
+}
+
+/* Botones de ícono en tablas */
+.icon-btn {
+  width: 34px;
+  height: 34px;
+  border: none;
+  border-radius: var(--zg-btn-r);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+.icon-btn--sm { width: 32px; height: 32px; }
+.icon-btn--blue { background: var(--color-info-surface); color: var(--color-info-main); }
+.icon-btn--blue:hover { background: var(--color-info-main); color: var(--color-white); }
+.icon-btn--red { background: var(--color-error-surface); color: var(--color-error-main); }
+.icon-btn--red:hover { background: var(--color-error-main); color: var(--color-white); }
+
+/* Botón de cierre (X) de modales y paneles */
+.close-btn {
+  width: 36px;
+  height: 36px;
+  border: none;
+  background: transparent;
+  border-radius: 8px;
+  cursor: pointer;
+  color: var(--color-gray-600);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.close-btn--sm { width: 34px; height: 34px; }
+.close-btn:hover { background: var(--zg-soft); }
+
+/* Control segmentado (2026 | 2026 vs 2025, Todos / OK / KO) */
+.segmented {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  padding: 3px;
+  border-radius: 8px;
+  background: var(--color-gray-100);
+  flex-shrink: 0;
+}
+.segmented__btn {
+  height: 28px;
+  padding: 0 var(--spacing-sm);
+  border: none;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--color-gray-500);
+  font: var(--text-sm-semibold);
+  letter-spacing: var(--letter-spacing-text-sm);
+  cursor: pointer;
+  transition: background 0.15s;
+}
+.segmented__btn.is-on {
+  background: var(--color-white);
+  box-shadow: 0 1px 3px var(--color-alpha-black-16);
+  color: var(--color-gray-900);
+}
+.segmented--lg .segmented__btn { height: 30px; font: var(--text-sm-semibold); letter-spacing: var(--letter-spacing-text-sm); }
+
+/* Botón atenuado (paso aún no completado) */
+.btn.is-faded { opacity: 0.5; }
+
+/* ---------- Responsive: áreas táctiles cómodas en tablet, móvil y pantallas táctiles ---------- */
+@media (max-width: 1023px), (pointer: coarse) {
+  .btn,
+  .btn--sm { height: auto; min-height: 44px; }
+  .icon-btn,
+  .icon-btn--sm { width: 40px; height: 40px; }
+  .close-btn,
+  .close-btn--sm { width: 44px; height: 44px; }
+  .segmented__btn,
+  .segmented--lg .segmented__btn { height: 40px; }
+  .link-btn { min-height: 40px; }
+}
+
+@media (max-width: 767px) {
+  .icon-btn,
+  .icon-btn--sm { width: 44px; height: 44px; }
+  .btn { padding-top: var(--spacing-x-sm); padding-bottom: var(--spacing-x-sm); white-space: normal; }
+}

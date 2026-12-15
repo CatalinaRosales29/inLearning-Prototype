@@ -1,0 +1,154 @@
+/* Encabezado estándar de página: breadcrumb + H1 + descripción */
+
+.crumbs {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-x-sm);
+  font: var(--text-sm-regular);
+  letter-spacing: var(--letter-spacing-text-sm);
+  color: var(--zg-muted);
+}
+.crumbs__current { font-weight: var(--font-weight-semibold); color: var(--zg-ink2); }
+.crumbs__sep-txt--light { color: var(--color-gray-400); }
+.crumbs__link {
+  border: none;
+  background: none;
+  padding: 0;
+  font: var(--text-sm-regular);
+  letter-spacing: var(--letter-spacing-text-sm);
+  color: var(--zg-muted);
+  cursor: pointer;
+}
+.crumbs__link:hover { color: var(--zg-accent); }
+
+.page-head {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-x-sm);
+  margin-top: var(--spacing-sm);
+}
+.page-head--row {
+  flex-direction: row;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--spacing-x-big);
+}
+.page-head--wrap { flex-wrap: wrap; }
+.page-head__text { display: flex; flex-direction: column; gap: var(--spacing-x-sm); }
+.page-head__action { margin-bottom: calc(var(--spacing-xx-sm) * -1); }
+
+.page-title {
+  font: var(--text-h3-bold);
+  letter-spacing: var(--letter-spacing-h3);
+  margin: 0;
+  color: var(--zg-title);
+}
+.page-title--spaced { margin: var(--spacing-sm) 0 var(--spacing-x-sm); }
+
+.page-desc {
+  margin: 0;
+  font: var(--text-md-regular);
+  letter-spacing: var(--letter-spacing-text-md);
+  color: var(--zg-muted);
+  text-wrap: pretty;
+}
+
+/* Tarjeta contenedora de módulo */
+.module-card {
+  border: 1px solid var(--zg-line);
+  border-radius: 14px;
+  background: var(--color-white);
+}
+.module-card--clip { overflow: clip; }
+.module-card--hidden { overflow: hidden; }
+
+/* Encabezado con badge y metadatos a la derecha (App.ui.pageBar) */
+.page-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-x-big);
+  flex-wrap: wrap;
+  margin-top: var(--spacing-md);
+}
+.page-bar__title { display: flex; align-items: center; gap: var(--spacing-sm); min-width: 0; }
+
+/* Badge suave junto al título */
+.page-badge {
+  display: inline-flex;
+  align-items: center;
+  height: 24px;
+  padding: 0 var(--spacing-x-sm);
+  border-radius: 6px;
+  background: var(--color-gray-100);
+  border: 1px solid var(--zg-line);
+  color: var(--zg-ink2);
+  font: var(--text-sm-semibold);
+  letter-spacing: var(--letter-spacing-text-sm);
+}
+
+/* Metadatos (p. ej. Usuario | Estado de ciclo) */
+.page-meta {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+  padding: var(--spacing-x-sm) var(--spacing-sm);
+  border: 1px solid var(--zg-line);
+  border-radius: 8px;
+  background: var(--color-white);
+  font: var(--text-sm-regular);
+  letter-spacing: var(--letter-spacing-text-sm);
+  color: var(--zg-muted);
+  white-space: nowrap;
+}
+.page-meta strong { font-weight: var(--font-weight-semibold); color: var(--zg-ink); }
+.page-meta__sep { width: 1px; height: 16px; background: var(--zg-line); }
+
+/* Título de tarjeta con ícono (App.ui.cardHead) */
+.card-head {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-x-sm);
+  padding: var(--spacing-big) var(--spacing-x-big);
+  border-bottom: 1px solid var(--zg-line);
+}
+.card-head--plain { border-bottom: none; padding: 0; }
+.card-head__icon { display: flex; color: var(--zg-ink2); }
+.card-head__title { margin: 0; font: var(--text-lg-semibold); letter-spacing: var(--letter-spacing-text-lg); color: var(--zg-title); }
+.card-head__title--sm { font: var(--text-md-semibold); letter-spacing: var(--letter-spacing-text-md); color: var(--zg-ink2); }
+
+/* Barra de acciones al pie de una tarjeta: información a la izquierda, botones a la derecha */
+.card-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-md);
+  flex-wrap: wrap;
+  padding: var(--spacing-md) var(--spacing-x-big);
+  border-top: 1px solid var(--zg-line);
+}
+.card-foot__actions { display: flex; align-items: center; gap: var(--spacing-sm); }
+
+/* ---------- Responsive ---------- */
+@media (max-width: 1023px), (pointer: coarse) {
+  /* Amplía el área táctil de la miga sin cambiar su tamaño visual */
+  .crumbs__link { position: relative; }
+  .crumbs__link::after { content: ''; position: absolute; inset: calc(var(--spacing-sm) * -1) calc(var(--spacing-xx-sm) * -1); }
+}
+
+@media (max-width: 767px) {
+  .crumbs { flex-wrap: wrap; row-gap: var(--spacing-xx-sm); }
+  .page-title { font: var(--text-h3-mobile-bold); letter-spacing: var(--letter-spacing-h3-mobile); }
+  .page-head--row { flex-direction: column; align-items: stretch; gap: var(--spacing-md); }
+  .page-head__action { width: 100%; margin-bottom: 0; }
+  .page-bar { gap: var(--spacing-sm); margin-top: var(--spacing-sm); }
+  .page-bar__title { flex-wrap: wrap; gap: var(--spacing-x-sm) var(--spacing-sm); }
+  .page-meta { flex-wrap: wrap; white-space: normal; gap: var(--spacing-xx-sm) var(--spacing-md); }
+  .page-meta__sep { display: none; }
+
+  .card-head { padding: var(--spacing-md); }
+  .card-head--plain { padding: 0; }
+  .card-foot { padding: var(--spacing-md); }
+  .card-foot__actions { width: 100%; flex-wrap: wrap; }
+  .card-foot__actions .btn { flex: 1 1 auto; }
+}

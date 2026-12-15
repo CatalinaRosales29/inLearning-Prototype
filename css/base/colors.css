@@ -1,0 +1,275 @@
+/* ==========================================================================
+   COLOR · tokens oficiales del Design System (design-tokens.tokens_color.json)
+   --------------------------------------------------------------------------
+   Única fuente de verdad de color del proyecto. Los demás CSS y JS no
+   escriben colores: usan estas variables (directamente o a través de los
+   roles por institución de css/base/themes.css).
+
+   Estructura del archivo:
+     1. Tokens oficiales: mismos nombres y valores del archivo de Figma.
+        Es el ÚNICO lugar del proyecto con valores de color.
+     2. Composiciones: degradados reutilizables armados solo con tokens de la
+        sección 1 (no introducen colores nuevos).
+
+   Sombras, brillos, velos y máscaras también usan tokens: alpha-black-*,
+   alpha-white-*, alpha-<institución>-* y overlay-56.
+   No se admiten colores custom, hexadecimales ni rgba() fuera de este archivo.
+   En Angular: este archivo pasa tal cual a src/styles (estilos globales).
+   ========================================================================== */
+
+:root {
+  /* ====================================================================== */
+  /* 1 · TOKENS OFICIALES                                                     */
+  /* ====================================================================== */
+
+  /* ---------------------------------------------------------------------- */
+  /* Primary · neutros (color/primary)                                      */
+  /* ---------------------------------------------------------------------- */
+  --color-white:                               #ffffff; /* Background surface, cards, text in color button */
+  --color-gray-50:                             #fafafa; /* Neutral background dashboard */
+  --color-gray-100:                            #f5f5f5; /* Hover in white surface */
+  --color-gray-200:                            #ededed; /* Dividers and borders in background surface, hover pills and other button */
+  --color-gray-300:                            #d4d4d4; /* Borders (dependiendo, si el fondo es “white”, usar este, si el fondo es “Gray-100”, usar el “Gray 400”), scroll bar in white bg */
+  --color-gray-400:                            #a3a3a3; /* Disabled text, icon, input */
+  --color-gray-500:                            #737373; /* Placeholder text in inputs, helper text, icon color, scroll bar in dark bg */
+  --color-gray-600:                            #525252; /* Tertiary text, caption text, helper text, default inputs text */
+  --color-gray-700:                            #404040; /* Secondary text, label input, icon color */
+  --color-gray-800:                            #262626; /* Body-primary text, icon color */
+  --color-gray-900:                            #171717; /* Headings, active text, select input */
+
+  /* ---------------------------------------------------------------------- */
+  /* Brand color · una escala por institución (color/brand color)           */
+  /* Escala completa 50–900. Uso por paso (ver roles en themes.css):         */
+  /*   50 fondo suave · 100–200 bordes/acentos claros · 400 hover            */
+  /*   500 main (● en Figma) · 600 texto/enlaces · 900 fondo del sidebar     */
+  /* ---------------------------------------------------------------------- */
+  /* IDAT */
+  --color-idat-50:                             #f1eafd;
+  --color-idat-100:                            #d3bdf8;
+  --color-idat-200:                            #be9df5;
+  --color-idat-300:                            #a170f0;
+  --color-idat-400:                            #8e55ed;
+  --color-idat-500:                            #722ae9;
+  --color-idat-600:                            #6826d4;
+  --color-idat-700:                            #511ea5;
+  --color-idat-800:                            #3f1780;
+  --color-idat-900:                            #301262;
+  /* Zegel */
+  --color-zegel-50:                            #ffe6ed;
+  --color-zegel-100:                           #ffb0c8;
+  --color-zegel-200:                           #ff8aae;
+  --color-zegel-300:                           #fe5488;
+  --color-zegel-400:                           #fe3371;
+  --color-zegel-500:                           #fe004e;
+  --color-zegel-600:                           #e70047;
+  --color-zegel-700:                           #b40037;
+  --color-zegel-800:                           #8c002b;
+  --color-zegel-900:                           #6b0021;
+  /* Corriente Alterna */
+  --color-corriente-50:                        #e6e6fd;
+  --color-corriente-100:                       #b0b0f7;
+  --color-corriente-200:                       #8a8af4;
+  --color-corriente-300:                       #5454ee;
+  --color-corriente-400:                       #3333eb;
+  --color-corriente-500:                       #0000e6;
+  --color-corriente-600:                       #0000d1;
+  --color-corriente-700:                       #0000a3;
+  --color-corriente-800:                       #00007f;
+  --color-corriente-900:                       #000061;
+  /* ITS (en Figma el 50 figura «##E6F3FD», doble #) */
+  --color-its-50:                              #e6f3fd;
+  --color-its-100:                             #b0d9f8;
+  --color-its-200:                             #8ac7f4;
+  --color-its-300:                             #54adf0;
+  --color-its-400:                             #339ded;
+  --color-its-500:                             #0085e8;
+  --color-its-600:                             #0079d3;
+  --color-its-700:                             #005ea5;
+  --color-its-800:                             #004980;
+  --color-its-900:                             #003861;
+  /* CDI (en Figma el 50 figura «##FEE6E8», doble #) */
+  --color-cdi-50:                              #fee6e8;
+  --color-cdi-100:                             #fdb0b8;
+  --color-cdi-200:                             #fc8a96;
+  --color-cdi-300:                             #fa5466;
+  --color-cdi-400:                             #f93348;
+  --color-cdi-500:                             #f8001a;
+  --color-cdi-600:                             #e20018;
+  --color-cdi-700:                             #b00012;
+  --color-cdi-800:                             #88000e;
+  --color-cdi-900:                             #68000b;
+  /* inLearning · naranja */
+  --color-inlearning-orange-50:                #fef1ed;
+  --color-inlearning-orange-100:               #fcd5c6;
+  --color-inlearning-orange-200:               #fac0aa;
+  --color-inlearning-orange-300:               #f8a384;
+  --color-inlearning-orange-400:               #f6916c;
+  --color-inlearning-orange-500:               #f47647;
+  --color-inlearning-orange-600:               #de6b41;
+  --color-inlearning-orange-700:               #ad5432;
+  --color-inlearning-orange-800:               #864127;
+  --color-inlearning-orange-900:               #66321e;
+  /* inLearning · violeta */
+  --color-inlearning-violet-50:                #edebed;
+  --color-inlearning-violet-100:               #c6c0c6;
+  --color-inlearning-violet-200:               #aaa1aa;
+  --color-inlearning-violet-300:               #837684;
+  --color-inlearning-violet-400:               #6b5c6c;
+  --color-inlearning-violet-500:               #463347;
+  --color-inlearning-violet-600:               #402e41;
+  --color-inlearning-violet-700:               #322432;
+  --color-inlearning-violet-800:               #271c27;
+  --color-inlearning-violet-900:               #1d151e;
+
+  /* ---------------------------------------------------------------------- */
+  /* Semantics color (color/semantics color)                                */
+  /* ---------------------------------------------------------------------- */
+  --color-info-surface:                        #eaf2ff; /* Background con texto tipo “Info-text” */
+  --color-info-border:                         #9dc4ff; /* Border para algunos casos que uses */
+  --color-info-main:                           #297fff; /* main+text · Principal background para alertas con text bold “white” */
+  --color-info-optional:                       #1d5ab5; /* Color text en bold con fondo de “Info-surface” */
+  --color-success-surface:                     #e6f8ef; /* Background con texto tipo “Success-text” */
+  --color-success-border:                      #8addb6; /* Border para algunos casos que uses */
+  --color-success-main:                        #00b560; /* main+text · Principal background para alertas con text bold “white”, textos en general y también se usará para text link */
+  --color-success-optional:                    #008144; /* Para casos específicos según contexto */
+  --color-warning-surface:                     #fef9e7; /* Background con texto tipo “Warning-text” */
+  --color-warning-border:                      #fae591; /* Border para algunos casos que uses */
+  --color-warning-main:                        #f4c610; /* Principal background para alertas con text bold “Gray-900” y textos, serían con el #866D09 */
+  --color-warning-text:                        #866d09; /* Color text en bold con fondo de “Warning-Surface” */
+  --color-error-surface:                       #fce6e9; /* Background con texto tipo “Error-text” */
+  --color-error-border:                        #ef8e99; /* Border para algunos casos que uses */
+  --color-error-main:                          #dc0922; /* main+text · Principal background para alertas con text bold “White” y textos en general */
+  --color-error-optional:                      #9c0618; /* Para casos específicos según contexto */
+
+  /* ---------------------------------------------------------------------- */
+  /* Idioma inLearning (color/idioma inlearning)                            */
+  /* ---------------------------------------------------------------------- */
+  --color-idioma-primary-surface:              #eeeaff;
+  --color-idioma-primary-border:               #b3a1ff;
+  --color-idioma-primary-hover:                #7959ff;
+  --color-idioma-primary-main:                 #572fff;
+  --color-idioma-dark-surface:                 #e9e8ec;
+  --color-idioma-dark-border:                  #271a42;
+  --color-idioma-neutral-disabled:             #bab5bf;
+  --color-idioma-neutral-border:               #e0dde0;
+  --color-idioma-neutral-hover:                #eeedec;
+  --color-idioma-neutral-main:                 #f9f8f5;
+  --color-idioma-accent-surface:               #fef1eb;
+  --color-idioma-accent-border:                #f9bea5;
+  --color-idioma-accent-hover:                 #f48c60;
+  --color-idioma-accent-main:                  #f16f38;
+
+  /* ---------------------------------------------------------------------- */
+  /* Transparency (color/transparency) · sufijo = % de opacidad             */
+  /* ---------------------------------------------------------------------- */
+  --color-alpha-white-8:                       #ffffff14;
+  --color-alpha-white-16:                      #ffffff29;
+  --color-alpha-white-24:                      #ffffff3d;
+  --color-alpha-white-32:                      #ffffff52;
+  --color-alpha-black-8:                       #21212114;
+  --color-alpha-black-16:                      #21212129;
+  --color-alpha-black-24:                      #2121213d;
+  --color-alpha-black-32:                      #21212152;
+  --color-alpha-idat-8:                        #be9df514;
+  --color-alpha-idat-16:                       #be9df529;
+  --color-alpha-idat-24:                       #be9df53d;
+  --color-alpha-idat-32:                       #be9df552;
+  --color-alpha-zegel-8:                       #ff8aae14;
+  --color-alpha-zegel-16:                      #ff8aae29;
+  --color-alpha-zegel-24:                      #ff8aae3d;
+  --color-alpha-zegel-32:                      #ff8aae52;
+  --color-alpha-corriente-8:                   #8a8af414;
+  --color-alpha-corriente-16:                  #8a8af429;
+  --color-alpha-corriente-24:                  #8a8af43d;
+  --color-alpha-corriente-32:                  #8a8af452;
+  --color-alpha-idioma-primary-8:              #b3a1ff14;
+  --color-alpha-idioma-primary-16:             #b3a1ff29;
+  --color-alpha-idioma-primary-24:             #b3a1ff3d;
+  --color-alpha-idioma-primary-32:             #b3a1ff52;
+  --color-alpha-idioma-dark-8:                 #9e98aa14;
+  --color-alpha-idioma-dark-16:                #9e98aa29;
+  --color-alpha-idioma-dark-24:                #9e98aa3d;
+  --color-alpha-idioma-dark-32:                #9e98aa52;
+  --color-alpha-idioma-neutral-8:              #eeedec14;
+  --color-alpha-idioma-neutral-16:             #eeedec29;
+  --color-alpha-idioma-neutral-24:             #eeedec3d;
+  --color-alpha-idioma-neutral-32:             #eeedec52;
+  --color-alpha-idioma-accent-8:               #f9bea529; /* en el archivo se llama 8% pero su opacidad es 16% */
+  --color-alpha-idioma-accent-24:              #f9bea53d;
+  --color-alpha-idioma-accent-32:              #f9bea552;
+  --color-alpha-its-8:                         #8ac7f414;
+  --color-alpha-its-16:                        #8ac7f429;
+  --color-alpha-its-24:                        #8ac7f43d;
+  --color-alpha-its-32:                        #8ac7f452;
+  --color-alpha-cdi-8:                         #fc8a9614;
+  --color-alpha-cdi-16:                        #fc8a9629;
+  --color-alpha-cdi-24:                        #fc8a963d;
+  --color-alpha-cdi-32:                        #fc8a9652;
+  --color-alpha-inlearning-orange-8:           #fac0aa14;
+  --color-alpha-inlearning-orange-16:          #fac0aa29;
+  --color-alpha-inlearning-orange-24:          #fac0aa3d;
+  --color-alpha-inlearning-orange-32:          #fac0aa52;
+  --color-alpha-inlearning-violet-8:           #aaa1aa14;
+  --color-alpha-inlearning-violet-16:          #aaa1aa29;
+  --color-alpha-inlearning-violet-24:          #aaa1aa3d;
+  --color-alpha-inlearning-violet-32:          #aaa1aa52;
+
+  /* ---------------------------------------------------------------------- */
+  /* Complementary (color/complementary)                                    */
+  /* ---------------------------------------------------------------------- */
+  --color-slate-50:                            #f0f1f3;
+  --color-slate-500:                           #64748b;
+  --color-red-50:                              #fdecec;
+  --color-red-500:                             #ef4444;
+  --color-orange-50:                           #fef1e8;
+  --color-orange-500:                          #f97316;
+  --color-amber-50:                            #fef5e7;
+  --color-amber-500:                           #f59e0b;
+  --color-yellow-50:                           #fdf7e6;
+  --color-yellow-500:                          #eab308;
+  --color-lime-50:                             #f3fae8;
+  --color-lime-500:                            #84cc16;
+  --color-green-50:                            #e9f9ef;
+  --color-green-500:                           #22c55e;
+  --color-teal-50:                             #e8f8f6;
+  --color-teal-500:                            #14b8a6;
+  --color-sky-50:                              #e7f6fd;
+  --color-sky-500:                             #0ea5e9;
+  --color-blue-50:                             #ebf3fe;
+  --color-blue-500:                            #3b82f6;
+  --color-indigo-50:                           #eff0fe;
+  --color-indigo-500:                          #6366f1;
+  --color-violet-50:                           #f3effe;
+  --color-violet-500:                          #8b5cf6;
+  --color-fucsia-50:                           #fbedfd;
+  --color-fucsia-500:                          #d946ef;
+  --color-pink-50:                             #fdedf5;
+  --color-pink-500:                            #ec4899;
+  --color-rose-50:                             #feecef;
+  --color-rose-500:                            #f43f5e;
+
+  /* ---------------------------------------------------------------------- */
+  /* Other colors (color/other colors)                                      */
+  /* ---------------------------------------------------------------------- */
+  --color-overlay-56:                          #0000008f; /* overlay 56% */
+  --color-notification:                        #ef4444; /* notification */
+
+  /* ====================================================================== */
+  /* 2 · COMPOSICIONES (solo tokens oficiales; sin valores propios)          */
+  /* ====================================================================== */
+
+  /* Selector de institución: fondo de la transición de ingreso, brillo y barra de progreso */
+  --gradient-sel-bg-base:                      radial-gradient(ellipse 60% 70% at 50% 46%, var(--color-gray-800) 0%, var(--color-gray-900) 100%);
+  --gradient-sel-zegel-bg:                     var(--gradient-sel-bg-base);
+  --gradient-sel-zegel-glow:                   radial-gradient(circle, var(--color-alpha-zegel-32) 0%, var(--color-alpha-zegel-8) 40%, transparent 70%);
+  --gradient-sel-zegel-fill:                   linear-gradient(90deg, var(--color-zegel-100), var(--color-zegel-500) 50%, var(--color-zegel-600));
+  --gradient-sel-idat-bg:                      var(--gradient-sel-bg-base);
+  --gradient-sel-idat-glow:                    radial-gradient(circle, var(--color-alpha-idat-32) 0%, var(--color-alpha-idat-8) 42%, transparent 70%);
+  --gradient-sel-idat-fill:                    linear-gradient(90deg, var(--color-idat-200), var(--color-idat-500) 55%, var(--color-idat-600));
+  --gradient-sel-ca-bg:                        var(--gradient-sel-bg-base);
+  --gradient-sel-ca-glow:                      radial-gradient(circle, var(--color-alpha-corriente-32) 0%, var(--color-alpha-corriente-8) 42%, transparent 70%);
+  --gradient-sel-ca-fill:                      linear-gradient(90deg, var(--color-corriente-100), var(--color-corriente-300) 55%, var(--color-corriente-500));
+  --gradient-sel-its-bg:                       var(--gradient-sel-bg-base);
+  --gradient-sel-its-glow:                     radial-gradient(circle, var(--color-alpha-its-32) 0%, var(--color-alpha-its-8) 42%, transparent 70%);
+  --gradient-sel-its-fill:                     linear-gradient(90deg, var(--color-its-100), var(--color-its-300) 50%, var(--color-its-500));
+}

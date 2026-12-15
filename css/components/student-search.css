@@ -1,0 +1,86 @@
+/* Búsqueda de alumno (Card superior de la plantilla maestra) · App.studentSearch
+   Usada en Interface › Actualización de Interface y Matrícula › Pre-Matrícula / Alumnos Nuevos. */
+
+.stu-search,
+.stu-info { padding: var(--spacing-x-big); }
+.stu-info { border-top: 1px solid var(--zg-line); }
+.stu-search__row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: var(--spacing-sm);
+  align-items: center;
+  margin-top: var(--spacing-md);
+  max-width: 760px;
+}
+.stu-search__err { display: block; margin-top: var(--spacing-x-sm); }
+
+/* Franja de solo lectura (fondo gris). Columnas: modificador de cada página. */
+.info-strip {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: var(--spacing-x-big);
+  margin: var(--spacing-md) 0 0;
+  padding: var(--spacing-md) var(--spacing-big);
+  border-radius: 8px;
+  background: var(--color-gray-100);
+}
+.stu-info > .info-strip:first-child { margin-top: 0; } /* franja sin título */
+.info-strip__item { margin: 0; min-width: 0; }
+.info-strip__item dt {
+  font: var(--text-sm-regular);
+  letter-spacing: var(--letter-spacing-text-sm);
+  color: var(--zg-muted);
+}
+.info-strip__item dd {
+  margin: var(--spacing-xx-sm) 0 0;
+  font: var(--text-md-bold);
+  letter-spacing: var(--letter-spacing-text-md);
+  color: var(--zg-ink);
+}
+
+/* Estado vacío / sin resultados (sustituye a la ficha y a la card de trabajo) */
+.state-msg {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--spacing-x-sm);
+  padding: var(--spacing-lg) var(--spacing-x-big) var(--spacing-x-lg);
+  border-top: 1px solid var(--zg-line);
+  text-align: center;
+}
+.state-msg__icon {
+  width: 48px;
+  height: 48px;
+  margin-bottom: var(--spacing-xx-sm);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--color-gray-100);
+  color: var(--zg-muted);
+}
+.state-msg__icon--nf { background: var(--color-warning-surface); color: var(--color-warning-text); }
+.state-msg__title {
+  margin: 0;
+  font: var(--text-md-semibold);
+  letter-spacing: var(--letter-spacing-text-md);
+  color: var(--zg-ink);
+}
+.state-msg__text {
+  margin: 0;
+  max-width: 460px;
+  font: var(--text-md-regular);
+  letter-spacing: var(--letter-spacing-text-md);
+  color: var(--zg-muted);
+  text-wrap: pretty;
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 767px) {
+  .stu-search,
+  .stu-info { padding: var(--spacing-md); }
+  .stu-search__row { grid-template-columns: minmax(0, 1fr); }
+  .info-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--spacing-md); padding: var(--spacing-md); }
+  .info-strip__item dd { overflow-wrap: anywhere; }
+  .state-msg { padding: var(--spacing-x-big) var(--spacing-md) var(--spacing-xxx-big); }
+}

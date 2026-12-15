@@ -1,0 +1,193 @@
+/* Modales, diálogos de confirmación y panel lateral */
+
+.backdrop {
+  position: fixed;
+  inset: 0;
+  background: var(--color-overlay-56);
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--spacing-x-big);
+}
+.backdrop--90 { z-index: 90; }
+
+/* Caja de modal con brillo superior del tema */
+.modal {
+  max-width: 100%;
+  background: radial-gradient(70% 140px at 50% 0%, var(--zg-glow) 0%, transparent 100%), var(--color-white);
+  border-radius: 16px;
+  box-shadow: 0 24px 60px var(--color-alpha-black-24);
+}
+.modal--plain { background: var(--color-white); }
+.modal--tall {
+  height: 100%;
+  max-height: 760px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.modal__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--spacing-big) var(--spacing-x-big);
+  border-bottom: 1px solid var(--zg-soft);
+}
+.modal__title { font: var(--text-h4-bold); letter-spacing: var(--letter-spacing-h4); color: var(--zg-title); }
+.modal__sub { font: var(--text-sm-regular); letter-spacing: var(--letter-spacing-text-sm); color: var(--zg-muted); }
+.modal__sub strong { color: var(--zg-ink); font-weight: var(--font-weight-semibold); }
+.modal__foot {
+  display: grid;
+  grid-template-columns: 1fr 1fr; /* 50 % / 50 %: secundario a la izquierda, primario a la derecha */
+  gap: var(--spacing-sm);
+  padding: var(--spacing-md) var(--spacing-x-big) var(--spacing-x-big);
+}
+
+/* ---------------------------------------------------------------
+   Estándar de diálogos (confirmación, advertencia, éxito, error y eliminación):
+   overlay negro 56 % (.backdrop) · ícono 56px centrado arriba · título Heading 4 bold
+   centrado · descripción centrada · dos botones 50 % / 50 % a todo el ancho
+   (izquierda secundario, derecha primario), separados por spacing-sm.
+   --------------------------------------------------------------- */
+.confirm {
+  width: 440px;
+  max-width: 100%;
+  max-height: 100%;
+  overflow-y: auto;
+  border-radius: 16px;
+  background: var(--color-white);
+  box-shadow: 0 24px 60px var(--color-alpha-black-24);
+  padding: var(--spacing-xxx-big) var(--spacing-x-big) var(--spacing-x-big);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--spacing-md);
+  text-align: center;
+}
+.confirm__icon {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: var(--zg-tint);
+  color: var(--zg-accent);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+/* Tipos de diálogo: el color del ícono comunica la intención */
+.confirm--warning .confirm__icon { background: var(--color-warning-surface); color: var(--color-warning-text); }
+.confirm--success .confirm__icon { background: var(--color-success-surface); color: var(--color-success-main); }
+.confirm--error .confirm__icon { background: var(--color-error-surface); color: var(--color-error-main); }
+.confirm__text { display: flex; flex-direction: column; align-items: center; gap: var(--spacing-x-sm); }
+.confirm__title { font: var(--text-h4-bold); letter-spacing: var(--letter-spacing-h4); color: var(--zg-title); text-wrap: balance; }
+.confirm__desc { font: var(--text-md-regular); letter-spacing: var(--letter-spacing-text-md); color: var(--zg-muted); text-wrap: pretty; }
+/* Diálogo con resumen (p. ej. Registrar Pre-Matrícula) */
+.confirm--wide { width: 500px; }
+.confirm__summary {
+  width: 100%;
+  margin: 0;
+  padding: var(--spacing-sm) var(--spacing-md);
+  border-radius: 8px;
+  background: var(--color-gray-100);
+  text-align: left;
+}
+.confirm__row {
+  display: grid;
+  grid-template-columns: 140px minmax(0, 1fr);
+  gap: var(--spacing-sm);
+  padding: var(--spacing-xx-sm) 0;
+}
+.confirm__row dt { font: var(--text-sm-regular); letter-spacing: var(--letter-spacing-text-sm); color: var(--zg-muted); padding-top: 2px; }
+.confirm__row dd { margin: 0; font: var(--text-md-semibold); letter-spacing: var(--letter-spacing-text-md); color: var(--zg-ink); min-width: 0; overflow-wrap: anywhere; }
+.confirm__actions,
+.danger-dialog__actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--spacing-sm);
+  width: 100%;
+  margin-top: var(--spacing-x-sm);
+}
+.confirm__actions .btn,
+.danger-dialog__actions .btn { width: 100%; min-width: 0; }
+
+/* Diálogo de eliminación */
+.danger-dialog {
+  width: 400px;
+  max-width: 100%;
+  max-height: 100%;
+  overflow-y: auto;
+  border-radius: 20px;
+  background: radial-gradient(110% 150px at 50% 0%, var(--color-error-surface) 0%, var(--color-red-50) 45%, transparent 100%), var(--color-white);
+  box-shadow: 0 24px 60px var(--color-alpha-black-24);
+  padding: var(--spacing-xxx-big) var(--spacing-x-big) var(--spacing-x-big);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--spacing-x-sm);
+  text-align: center;
+}
+.danger-dialog__icon {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: var(--color-white);
+  color: var(--color-error-main);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 6px 16px var(--color-alpha-black-16), 0 1px 3px var(--color-alpha-black-8);
+  margin-bottom: var(--spacing-sm);
+}
+.danger-dialog__title {
+  font: var(--text-h4-bold);
+  letter-spacing: var(--letter-spacing-h4);
+  color: var(--zg-title);
+}
+.danger-dialog__desc { font: var(--text-md-regular); letter-spacing: var(--letter-spacing-text-md); color: var(--zg-ink2); text-wrap: pretty; }
+.danger-dialog__desc strong { font-weight: var(--font-weight-semibold); }
+.danger-dialog__note { font: var(--text-sm-regular); letter-spacing: var(--letter-spacing-text-sm); color: var(--zg-muted); max-width: 300px; text-wrap: pretty; }
+.danger-dialog__actions { margin-top: var(--spacing-big); }
+
+.modal__foot .btn { width: 100%; min-width: 0; }
+
+/* Panel lateral (drawer) */
+.drawer {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  display: flex;
+}
+.drawer__scrim { flex: 1; background: var(--color-overlay-56); }
+.drawer__panel {
+  width: 60%;
+  min-width: 640px;
+  height: 100%;
+  background: var(--color-white);
+  display: flex;
+  flex-direction: column;
+  box-shadow: -12px 0 40px var(--color-alpha-black-16);
+}
+
+/* ---------- Responsive ---------- */
+/* Panel lateral: en tablet ocupa casi todo el ancho */
+@media (max-width: 1199px) {
+  .drawer__panel { width: min(88%, 760px); min-width: 0; }
+}
+
+/* Móvil: los formularios ocupan toda la pantalla; los diálogos de confirmación siguen centrados */
+@media (max-width: 767px) {
+  .backdrop { padding: var(--spacing-md); }
+  .backdrop:has(> .modal) { padding: 0; }
+  .backdrop > .modal { width: 100%; height: 100%; max-height: none; border-radius: 0; }
+  .modal__head { padding: var(--spacing-md); gap: var(--spacing-sm); }
+  .modal__foot { padding: var(--spacing-sm) var(--spacing-md); }
+  .drawer__scrim { display: none; }
+  .drawer__panel { width: 100%; }
+
+  .confirm,
+  .danger-dialog { padding: var(--spacing-x-big) var(--spacing-md) var(--spacing-md); }
+  .confirm__row { grid-template-columns: 96px minmax(0, 1fr); }
+}

@@ -1,0 +1,147 @@
+/* PSelect — desplegable propio (data-pc-name="select") */
+
+.ps {
+  position: relative;
+  width: 100%;
+  min-width: 0;
+}
+
+.ps__box {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  height: 44px;
+  border: 1px solid var(--zg-field);
+  border-radius: 6px;
+  background: var(--color-white);
+  box-shadow: 0 1px 2px 0 var(--color-alpha-black-8);
+  cursor: pointer;
+  transition: border-color 0.2s, box-shadow 0.2s;
+  outline: none;
+  user-select: none;
+}
+.ps__box:hover { border-color: var(--zg-field-h); }
+.ps__box:focus,
+.ps.is-open .ps__box { border-color: var(--zg-accent); }
+
+.ps.is-disabled .ps__box {
+  background: var(--zg-soft);
+  cursor: default;
+  opacity: 0.75;
+  border-color: var(--zg-field);
+}
+
+.ps__label {
+  flex: 1;
+  min-width: 0;
+  padding: 0 var(--spacing-sm);
+  font: var(--text-md-regular);
+  letter-spacing: var(--letter-spacing-text-md);
+  color: var(--zg-ink);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.ps__label.is-placeholder { color: var(--zg-muted2); }
+
+.ps__arrow {
+  width: 40px;
+  height: 100%;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--zg-muted2);
+}
+
+.ps__overlay {
+  position: fixed;
+  z-index: 1100;
+  max-width: min(480px, calc(100vw - var(--spacing-md)));
+  background: var(--color-white);
+  border: 1px solid var(--zg-line);
+  border-radius: 6px;
+  box-shadow: 0 4px 6px -1px var(--color-alpha-black-8), 0 2px 4px -2px var(--color-alpha-black-8);
+  overflow: hidden;
+}
+
+.ps__list {
+  margin: 0;
+  padding: var(--spacing-xx-sm);
+  list-style: none;
+  max-height: 240px;
+  overflow: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.ps__opt {
+  padding: var(--spacing-x-sm) var(--spacing-sm);
+  border-radius: 4px;
+  font: var(--text-md-regular);
+  letter-spacing: var(--letter-spacing-text-md);
+  cursor: pointer;
+  color: var(--zg-ink);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.ps__opt.is-focus { background: var(--zg-soft); }
+.ps__opt.is-sel { background: var(--zg-tint); color: var(--zg-accent); }
+.ps__opt.is-sel.is-focus { background: var(--zg-tint2); }
+
+.ps__empty {
+  padding: var(--spacing-x-sm) var(--spacing-sm);
+  font: var(--text-md-regular);
+  letter-spacing: var(--letter-spacing-text-md);
+  color: var(--zg-muted);
+}
+
+/* Buscador dentro del panel (PSelect con search: true) */
+.ps__search {
+  position: relative;
+  padding: var(--spacing-x-sm) var(--spacing-x-sm) var(--spacing-xx-sm);
+  border-bottom: 1px solid var(--zg-soft);
+}
+.ps__search-icon {
+  position: absolute;
+  left: var(--spacing-md);
+  top: 50%;
+  transform: translateY(-40%);
+  display: flex;
+  color: var(--zg-muted);
+  pointer-events: none;
+}
+.ps__search-input {
+  width: 100%;
+  height: 36px;
+  padding: 0 var(--spacing-sm) 0 var(--spacing-xxx-big);
+  border: 1px solid var(--zg-line);
+  border-radius: 6px;
+  background: var(--color-white);
+  color: var(--zg-ink);
+  font: var(--text-md-regular);
+  letter-spacing: var(--letter-spacing-text-md);
+  outline: none;
+}
+.ps__search-input:focus { border-color: var(--zg-accent); }
+
+/* ---------- Responsive ---------- */
+/* La altura llega en línea desde cada pantalla; aquí se asegura el mínimo táctil */
+@media (max-width: 1023px), (pointer: coarse) {
+  .ps__box { min-height: 44px; }
+  .ps__opt { min-height: 44px; display: flex; align-items: center; white-space: normal; }
+  .ps__search-input { height: 40px; }
+}
+
+@media (max-width: 1023px) {
+  /* El valor elegido se lee completo, en dos líneas si hace falta (gana a la altura en línea) */
+  .ps__box { height: auto !important; }
+  .ps__label { white-space: normal; padding: var(--spacing-x-sm) 0 var(--spacing-x-sm) var(--spacing-sm); }
+  .ps__arrow { height: 42px; }
+}
+
+@media (max-width: 767px) {
+  .ps__search-input { font: var(--text-lg-regular); letter-spacing: var(--letter-spacing-text-lg); }
+}

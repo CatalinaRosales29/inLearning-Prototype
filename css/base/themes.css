@@ -1,0 +1,200 @@
+/*
+ * Sistema de temas (CRÍTICO) — Gestión académica.
+ *
+ * Todo el shell se tematiza con CSS custom properties sobre el contenedor raíz:
+ *   <div class="zg-app" data-theme="zegel|idat|ca|its" data-flat="1|0">
+ *
+ * - Cada institución asigna sus roles (--zg-*) a sus propios tokens oficiales de
+ *   css/base/colors.css. Aquí no se escriben colores: solo se eligen tokens.
+ * - Los roles de este archivo están definidos para las cuatro instituciones, así que los
+ *   componentes los usan sin valor de respaldo: var(--zg-accent), no var(--zg-accent, …).
+ *   Solo llevan respaldo los roles que Zegel no define (portada, degradados, logo alterno).
+ * - La tipografía no depende del tema: ver css/base/typography.css (Design System).
+ * - data-flat="1": colores sólidos sin degradados ni brillos.
+ *
+ * Criterio de asignación (por función, según las descripciones del archivo oficial):
+ *   principal / activo / foco ......... <inst>-500
+ *   acento de texto y enlaces ......... <inst>-600 (o 500 si la escala no tiene 600)
+ *   hover ............................. <inst>-400
+ *   fondo suave (hover, seleccionado) . transparencia <inst> 8 %  ·  <inst>-50
+ *   acento claro (series, bordes) ..... <inst>-200 (Corriente/ITS: 100 en anillos)
+ *   embudo (3 anillos, claro→oscuro)  <inst>-100/200/300 (IDAT: 200/300/400; Zegel: chart-funnel-*)
+ *   Zegel usa 100 donde antes usaba «200»: el token valía #ffb0c8, que en la paleta es Zegel-100
+ *   fondo del sidebar ................. <inst>-900 (sólido; cada institución usa su propio 900)
+ *   fondo oscuro de portada ........... gris oficial 900 (foto con velo overlay-56 / alpha-black)
+ *   brillos y sombras de color ........ transparencia <inst> 16 % (brillo) · 32 % (sombra)
+ *   neutros (textos, bordes, fondos) .. escala gris oficial
+ */
+
+:root {
+  --zg-btn-r: 6px;
+  --zg-btn-sh: 0 2px 4px 0 var(--color-alpha-black-16);
+}
+
+/* Roles comunes a las cuatro instituciones: neutros y textos del sidebar (el fondo, --zg-side, va en cada institución) */
+[data-theme="zegel"], [data-theme="idat"], [data-theme="ca"], [data-theme="its"] {
+  --zg-ink: var(--color-gray-900);
+  --zg-ink2: var(--color-gray-700);
+  --zg-title: var(--color-gray-900);
+  --zg-muted: var(--color-gray-500);
+  --zg-muted2: var(--color-gray-500);
+  --zg-field: var(--color-gray-300);
+  --zg-field-h: var(--color-gray-400);
+  --zg-line: var(--color-gray-200);
+  --zg-soft: var(--color-gray-200);
+  --zg-surface2: var(--color-gray-50);
+  --zg-canvas: var(--color-gray-50);
+  --zg-menubg: var(--color-gray-100);
+  --zg-tip-bg: var(--color-gray-900);
+  --zg-side-line: var(--color-alpha-white-16);
+  --zg-side-mut: var(--color-gray-400);
+  --zg-side-fg: var(--color-gray-200);
+  --zg-side-h: var(--color-alpha-white-8);
+  --zg-brand-c: var(--color-gray-200);
+  --zg-search-bg: var(--color-alpha-white-8);
+  --zg-search-bd: var(--color-alpha-white-16);
+  --zg-search-bdh: var(--color-alpha-white-32);
+  --zg-search-ic: var(--color-gray-400);
+  --zg-search-ph: var(--color-gray-500);
+  --zg-sec-c: var(--color-gray-300); /* títulos de sección: ≥ 7:1 sobre el 900 de cada institución */
+  --zg-sec-line: var(--color-alpha-white-32);
+  /* Medidas y visibilidad (no son color) */
+  --zg-navpad: 0 var(--spacing-md) 0 0;
+  --zg-navr: 0 50px 50px 0;
+  --zg-navbp: var(--spacing-x-sm) var(--spacing-md) var(--spacing-x-sm) var(--spacing-x-big);
+  --zg-search-pad: var(--spacing-sm) var(--spacing-md) 0 var(--spacing-x-big);
+  --zg-menur: 6px;
+  --zg-logo-rule: none;
+  --zg-sec-gap: var(--spacing-sm);
+  --zg-sec-pad: var(--spacing-big) var(--spacing-md) var(--spacing-x-sm) 0;
+  --zg-sec-rule: block;
+}
+
+/* Zegel */
+[data-theme="zegel"] {
+  --zg-side: var(--color-zegel-900);
+  --zg-primary: linear-gradient(90deg, var(--color-zegel-500) 0%, var(--color-zegel-600) 100%);
+  --zg-primary-h: linear-gradient(90deg, var(--color-zegel-400) 0%, var(--color-zegel-500) 100%);
+  --zg-accent: var(--color-zegel-600);
+  --zg-accent-h: var(--color-zegel-400);
+  --zg-active: var(--color-zegel-500);
+  --zg-search-focus: var(--color-zegel-500);
+  --zg-tint: var(--color-alpha-zegel-8);
+  --zg-tint2: var(--color-zegel-50);
+  --zg-hov1: var(--color-alpha-zegel-8);
+  --zg-hov2: var(--color-zegel-50);
+  --zg-acc2: var(--color-zegel-100);
+  --zg-acc3: var(--color-zegel-600);
+  --zg-glow: var(--color-alpha-zegel-16);
+  --zg-shade: var(--color-alpha-zegel-32);
+  --zg-c1: var(--color-zegel-500);
+  --zg-c2: var(--color-zegel-100);
+  --zg-c3: var(--color-zegel-600);
+  --zg-f1: var(--color-zegel-100);
+  --zg-f2: var(--color-zegel-400);
+  --zg-f3: var(--color-zegel-500);
+  --zg-new-logo: block;
+}
+
+/* IDAT */
+[data-theme="idat"] {
+  --zg-side: var(--color-idat-900);
+  --zg-primary: linear-gradient(90deg, var(--color-idat-500) 0%, var(--color-idat-600) 100%);
+  --zg-primary-h: linear-gradient(90deg, var(--color-idat-400) 0%, var(--color-idat-500) 100%);
+  --zg-accent: var(--color-idat-600);
+  --zg-accent-h: var(--color-idat-400);
+  --zg-active: var(--color-idat-500);
+  --zg-search-focus: var(--color-idat-500);
+  --zg-tint: var(--color-alpha-idat-8);
+  --zg-tint2: var(--color-idat-50);
+  --zg-hov1: var(--color-alpha-idat-8);
+  --zg-hov2: var(--color-idat-50);
+  --zg-acc2: var(--color-idat-200);
+  --zg-acc3: var(--color-idat-600);
+  --zg-glow: var(--color-alpha-idat-16);
+  --zg-shade: var(--color-alpha-idat-32);
+  --zg-c1: var(--color-idat-600);
+  --zg-c2: var(--color-idat-200);
+  --zg-c3: var(--color-idat-600);
+  --zg-f1: var(--color-idat-200);
+  --zg-f2: var(--color-idat-300);
+  --zg-f3: var(--color-idat-400);
+  --zg-new-logo: none;
+  --zg-alt-logo: block;
+  --zg-logo-img: url(../../assets/img/logo-idat.png);
+  --zg-logo-w: 26px;
+}
+
+/* Corriente Alterna */
+[data-theme="ca"] {
+  --zg-side: var(--color-corriente-900);
+  --zg-primary: linear-gradient(90deg, var(--color-corriente-500) 0%, var(--color-corriente-400) 100%);
+  --zg-primary-h: linear-gradient(90deg, var(--color-corriente-400) 0%, var(--color-corriente-300) 100%);
+  --zg-accent: var(--color-corriente-500);
+  --zg-accent-h: var(--color-corriente-400);
+  --zg-active: var(--color-corriente-500);
+  --zg-search-focus: var(--color-corriente-500);
+  --zg-tint: var(--color-alpha-corriente-8);
+  --zg-tint2: var(--color-corriente-50);
+  --zg-hov1: var(--color-alpha-corriente-8);
+  --zg-hov2: var(--color-corriente-50);
+  --zg-acc2: var(--color-corriente-200);
+  --zg-acc3: var(--color-corriente-500);
+  --zg-glow: var(--color-alpha-corriente-16);
+  --zg-shade: var(--color-alpha-corriente-32);
+  --zg-c1: var(--color-corriente-500);
+  --zg-c2: var(--color-corriente-200);
+  --zg-c3: var(--color-corriente-500);
+  --zg-f1: var(--color-corriente-100);
+  --zg-f2: var(--color-corriente-200);
+  --zg-f3: var(--color-corriente-300);
+  --zg-new-logo: none;
+  --zg-alt-logo: block;
+  --zg-logo-img: url(../../assets/img/logo-corriente.png);
+  --zg-logo-w: 32px;
+}
+
+/* ITS */
+[data-theme="its"] {
+  --zg-side: var(--color-its-900);
+  --zg-primary: linear-gradient(90deg, var(--color-its-500) 0%, var(--color-its-400) 100%);
+  --zg-primary-h: linear-gradient(90deg, var(--color-its-400) 0%, var(--color-its-300) 100%);
+  --zg-accent: var(--color-its-500);
+  --zg-accent-h: var(--color-its-400);
+  --zg-active: var(--color-its-500);
+  --zg-search-focus: var(--color-its-500);
+  --zg-tint: var(--color-alpha-its-8);
+  --zg-tint2: var(--color-its-50);
+  --zg-hov1: var(--color-alpha-its-8);
+  --zg-hov2: var(--color-its-50);
+  --zg-acc2: var(--color-its-200);
+  --zg-acc3: var(--color-its-500);
+  --zg-glow: var(--color-alpha-its-16);
+  --zg-shade: var(--color-alpha-its-32);
+  --zg-c1: var(--color-its-500);
+  --zg-c2: var(--color-its-200);
+  --zg-c3: var(--color-its-500);
+  --zg-f1: var(--color-its-100);
+  --zg-f2: var(--color-its-200);
+  --zg-f3: var(--color-its-300);
+  --zg-new-logo: none;
+  --zg-alt-logo: block;
+  --zg-logo-img: url(../../assets/img/logo-its.png);
+  --zg-logo-w: 40px;
+}
+
+/*
+ * Portadas del dashboard para IDAT / CA / ITS: mismo tratamiento que Zegel (foto a todo el ancho,
+ * mismo filtro, desenfoque y velo). Cada archivo extiende hacia la izquierda la fachada original,
+ * que es vertical; solo se define la foto y su encuadre.
+ */
+[data-theme="idat"] { --zg-hero-img: url(../../assets/img/portada-idat.jpg); --zg-hero-size: 124% auto; --zg-hero-pos: right 32%; }
+[data-theme="ca"] { --zg-hero-img: url(../../assets/img/portada-corriente.jpg); --zg-hero-size: 124% auto; --zg-hero-pos: right 29%; }
+[data-theme="its"] { --zg-hero-img: url(../../assets/img/portada-its.jpg); --zg-hero-size: 124% auto; --zg-hero-pos: right 27%; }
+
+/* Modo «Colores sólidos» */
+[data-theme="zegel"][data-flat="1"]{--zg-primary:var(--color-zegel-500);--zg-primary-h:var(--color-zegel-400)}
+[data-theme="idat"][data-flat="1"]{--zg-primary:var(--color-idat-500);--zg-primary-h:var(--color-idat-400)}
+[data-theme="ca"][data-flat="1"]{--zg-primary:var(--color-corriente-500);--zg-primary-h:var(--color-corriente-400)}
+[data-theme="its"][data-flat="1"]{--zg-primary:var(--color-its-500);--zg-primary-h:var(--color-its-400)}
+[data-flat="1"]:is([data-theme="zegel"],[data-theme="idat"],[data-theme="ca"],[data-theme="its"]){--zg-glow:transparent;--zg-shade:transparent;--zg-g-kpi:none;--zg-g-bar:var(--zg-c1);--zg-g-deu:var(--zg-c3);--zg-g-prod:var(--zg-accent);--zg-g-prodh:var(--zg-tint2);--zg-g-prod0:var(--zg-tint);--zg-g-sede:var(--zg-c1);--zg-g-emb0:var(--zg-accent)}

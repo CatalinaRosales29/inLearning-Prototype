@@ -1,0 +1,144 @@
+/* ==========================================================================
+   TIPOGRAFÍA · tokens oficiales del Design System (design-tokens.tokens.json)
+   --------------------------------------------------------------------------
+   Única fuente de verdad tipográfica del proyecto. Los demás CSS no declaran
+   tamaños, pesos, alturas de línea, espaciados ni familias: usan estas variables.
+
+   Uso de un estilo completo:
+     font: var(--text-md-semibold);
+     letter-spacing: var(--letter-spacing-text-md);
+
+   Valores de origen: tamaños y alturas en px; letterSpacing en px.
+   En Angular: este archivo pasa tal cual a src/styles (estilos globales).
+   ========================================================================== */
+
+:root {
+  /* ---------------------------------------------------------------------- */
+  /* Familias                                                                 */
+  /* ---------------------------------------------------------------------- */
+  --font-family-heading: 'Montserrat', system-ui, sans-serif;     /* heading desktop / mobile */
+  --font-family-body: 'Mulish', system-ui, sans-serif;            /* body */
+  --font-family-brand-display: 'Boldonse', 'Montserrat', system-ui, sans-serif; /* idioma inLearning · headlines */
+  --font-family-brand-text: 'Urbanist', 'Mulish', system-ui, sans-serif;        /* idioma inLearning · caption / paragraph */
+
+  /* ---------------------------------------------------------------------- */
+  /* Pesos                                                                    */
+  /* ---------------------------------------------------------------------- */
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;   /* solo headings (variante «medium») */
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+
+  /* ---------------------------------------------------------------------- */
+  /* Heading desktop                                                          */
+  /* ---------------------------------------------------------------------- */
+  --font-size-h1: 40px;  --line-height-h1: 48px;  --letter-spacing-h1: -0.24px;
+  --font-size-h2: 32px;  --line-height-h2: 40px;  --letter-spacing-h2: -0.24px;
+  --font-size-h3: 24px;  --line-height-h3: 32px;  --letter-spacing-h3: -0.24px;
+  --font-size-h4: 20px;  --line-height-h4: 28px;  --letter-spacing-h4: -0.24px;
+  --font-size-h5: 16px;  --line-height-h5: 24px;  --letter-spacing-h5: -0.24px;
+
+  /* Heading mobile (mismos valores, un nivel menos por paso) */
+  --font-size-h1-mobile: 32px;  --line-height-h1-mobile: 40px;  --letter-spacing-h1-mobile: -0.48px;
+  --font-size-h2-mobile: 24px;  --line-height-h2-mobile: 32px;  --letter-spacing-h2-mobile: -0.36px;
+  --font-size-h3-mobile: 20px;  --line-height-h3-mobile: 28px;  --letter-spacing-h3-mobile: -0.3px;
+  --font-size-h4-mobile: 16px;  --line-height-h4-mobile: 24px;  --letter-spacing-h4-mobile: -0.24px;
+
+  /* ---------------------------------------------------------------------- */
+  /* Body                                                                     */
+  /* ---------------------------------------------------------------------- */
+  --font-size-text-lg: 16px;  --line-height-text-lg: 20px;  --letter-spacing-text-lg: -0.176px; /* text large */
+  --font-size-text-md: 14px;  --line-height-text-md: 20px;  --letter-spacing-text-md: -0.154px; /* text primary */
+  --font-size-text-sm: 12px;  --line-height-text-sm: 16px;  --letter-spacing-text-sm: -0.132px; /* text secondary */
+  --font-size-caption: 12px;  --line-height-caption: 16px;  --letter-spacing-caption: 0.48px;   /* other / caption */
+  --font-size-tab-label: 10px; --line-height-tab-label: 12px; --letter-spacing-tab-label: -0.05px; /* other / label tab bar */
+  --text-decoration-link: underline;
+
+  /* ---------------------------------------------------------------------- */
+  /* Idioma inLearning                                                        */
+  /* ---------------------------------------------------------------------- */
+  --font-size-brand-xl: 40px;  --line-height-brand-xl: 48px;  --letter-spacing-brand-xl: -0.6px;   /* large */
+  --font-size-brand-lg: 32px;  --line-height-brand-lg: 40px;  --letter-spacing-brand-lg: -0.48px;  /* regular */
+  --font-size-brand-md: 24px;  --line-height-brand-md: 32px;  --letter-spacing-brand-md: -0.36px;  /* medium */
+  --font-size-brand-sm: 20px;  --line-height-brand-sm: 28px;  --letter-spacing-brand-sm: -0.3px;   /* small */
+  --font-size-brand-xs: 16px;  --line-height-brand-xs: 24px;  --letter-spacing-brand-xs: -0.24px;  /* x-small */
+  --font-size-brand-2xs: 14px; --line-height-brand-2xs: 24px; --letter-spacing-brand-2xs: -0.21px; /* xs-small */
+  --font-size-brand-paragraph: 12px; --line-height-brand-paragraph: 16px; --letter-spacing-brand-paragraph: -0.132px;
+  --font-size-brand-caption: 12px;   --line-height-brand-caption: 16px;   --letter-spacing-brand-caption: 0.48px;
+  --font-size-brand-tab-label: 10px; --line-height-brand-tab-label: 12px; --letter-spacing-brand-tab-label: -0.05px;
+
+  /* ====================================================================== */
+  /* Estilos compuestos (shorthand «font»)                                    */
+  /* ====================================================================== */
+
+  /* Heading desktop · bold / medium */
+  --text-h1-bold: var(--font-weight-bold) var(--font-size-h1)/var(--line-height-h1) var(--font-family-heading);
+  --text-h1-medium: var(--font-weight-medium) var(--font-size-h1)/var(--line-height-h1) var(--font-family-heading);
+  --text-h2-bold: var(--font-weight-bold) var(--font-size-h2)/var(--line-height-h2) var(--font-family-heading);
+  --text-h2-medium: var(--font-weight-medium) var(--font-size-h2)/var(--line-height-h2) var(--font-family-heading);
+  --text-h3-bold: var(--font-weight-bold) var(--font-size-h3)/var(--line-height-h3) var(--font-family-heading);
+  --text-h3-medium: var(--font-weight-medium) var(--font-size-h3)/var(--line-height-h3) var(--font-family-heading);
+  --text-h4-bold: var(--font-weight-bold) var(--font-size-h4)/var(--line-height-h4) var(--font-family-heading);
+  --text-h4-medium: var(--font-weight-medium) var(--font-size-h4)/var(--line-height-h4) var(--font-family-heading);
+  --text-h5-bold: var(--font-weight-bold) var(--font-size-h5)/var(--line-height-h5) var(--font-family-heading);
+  --text-h5-medium: var(--font-weight-medium) var(--font-size-h5)/var(--line-height-h5) var(--font-family-heading);
+
+  /* Heading mobile · bold / medium */
+  --text-h1-mobile-bold: var(--font-weight-bold) var(--font-size-h1-mobile)/var(--line-height-h1-mobile) var(--font-family-heading);
+  --text-h1-mobile-medium: var(--font-weight-medium) var(--font-size-h1-mobile)/var(--line-height-h1-mobile) var(--font-family-heading);
+  --text-h2-mobile-bold: var(--font-weight-bold) var(--font-size-h2-mobile)/var(--line-height-h2-mobile) var(--font-family-heading);
+  --text-h2-mobile-medium: var(--font-weight-medium) var(--font-size-h2-mobile)/var(--line-height-h2-mobile) var(--font-family-heading);
+  --text-h3-mobile-bold: var(--font-weight-bold) var(--font-size-h3-mobile)/var(--line-height-h3-mobile) var(--font-family-heading);
+  --text-h3-mobile-medium: var(--font-weight-medium) var(--font-size-h3-mobile)/var(--line-height-h3-mobile) var(--font-family-heading);
+  --text-h4-mobile-bold: var(--font-weight-bold) var(--font-size-h4-mobile)/var(--line-height-h4-mobile) var(--font-family-heading);
+  --text-h4-mobile-medium: var(--font-weight-medium) var(--font-size-h4-mobile)/var(--line-height-h4-mobile) var(--font-family-heading);
+
+  /* Body · regular / semibold / bold / link (link = semibold + subrayado) */
+  --text-lg-regular: var(--font-weight-regular) var(--font-size-text-lg)/var(--line-height-text-lg) var(--font-family-body);
+  --text-lg-semibold: var(--font-weight-semibold) var(--font-size-text-lg)/var(--line-height-text-lg) var(--font-family-body);
+  --text-lg-bold: var(--font-weight-bold) var(--font-size-text-lg)/var(--line-height-text-lg) var(--font-family-body);
+  --text-md-regular: var(--font-weight-regular) var(--font-size-text-md)/var(--line-height-text-md) var(--font-family-body);
+  --text-md-semibold: var(--font-weight-semibold) var(--font-size-text-md)/var(--line-height-text-md) var(--font-family-body);
+  --text-md-bold: var(--font-weight-bold) var(--font-size-text-md)/var(--line-height-text-md) var(--font-family-body);
+  --text-sm-regular: var(--font-weight-regular) var(--font-size-text-sm)/var(--line-height-text-sm) var(--font-family-body);
+  --text-sm-semibold: var(--font-weight-semibold) var(--font-size-text-sm)/var(--line-height-text-sm) var(--font-family-body);
+  --text-sm-bold: var(--font-weight-bold) var(--font-size-text-sm)/var(--line-height-text-sm) var(--font-family-body);
+  --text-caption: var(--font-weight-semibold) var(--font-size-caption)/var(--line-height-caption) var(--font-family-body);
+  --text-tab-label: var(--font-weight-semibold) var(--font-size-tab-label)/var(--line-height-tab-label) var(--font-family-body);
+
+  /* Idioma inLearning */
+  --text-brand-header-xl: var(--font-weight-regular) var(--font-size-brand-xl)/var(--line-height-brand-xl) var(--font-family-brand-display);
+  --text-brand-header-lg: var(--font-weight-regular) var(--font-size-brand-lg)/var(--line-height-brand-lg) var(--font-family-brand-display);
+  --text-brand-header-md: var(--font-weight-regular) var(--font-size-brand-md)/var(--line-height-brand-md) var(--font-family-brand-display);
+  --text-brand-header-sm: var(--font-weight-regular) var(--font-size-brand-sm)/var(--line-height-brand-sm) var(--font-family-brand-display);
+  --text-brand-header-xs: var(--font-weight-regular) var(--font-size-brand-xs)/var(--line-height-brand-xs) var(--font-family-brand-display);
+  --text-brand-header-2xs: var(--font-weight-regular) var(--font-size-brand-2xs)/var(--line-height-brand-2xs) var(--font-family-brand-display);
+  --text-brand-caption-xl: var(--font-weight-bold) var(--font-size-brand-xl)/var(--line-height-brand-xl) var(--font-family-brand-text);
+  --text-brand-caption-lg: var(--font-weight-bold) var(--font-size-brand-lg)/var(--line-height-brand-lg) var(--font-family-brand-text);
+  --text-brand-caption-md: var(--font-weight-bold) var(--font-size-brand-md)/var(--line-height-brand-md) var(--font-family-brand-text);
+  --text-brand-caption-sm: var(--font-weight-bold) var(--font-size-brand-sm)/var(--line-height-brand-sm) var(--font-family-brand-text);
+  --text-brand-caption-xs: var(--font-weight-bold) var(--font-size-brand-xs)/var(--line-height-brand-xs) var(--font-family-brand-text);
+  --text-brand-caption-2xs: var(--font-weight-bold) var(--font-size-brand-2xs)/var(--line-height-brand-2xs) var(--font-family-brand-text);
+  --text-brand-paragraph: var(--font-weight-regular) var(--font-size-brand-paragraph)/var(--line-height-brand-paragraph) var(--font-family-brand-text);
+  --text-brand-paragraph-caption: var(--font-weight-bold) var(--font-size-brand-caption)/var(--line-height-brand-caption) var(--font-family-brand-text);
+  --text-brand-tab-label: var(--font-weight-bold) var(--font-size-brand-tab-label)/var(--line-height-brand-tab-label) var(--font-family-brand-text);
+}
+
+/* ------------------------------------------------------------------------ */
+/* Base: texto del cuerpo y controles                                         */
+/* ------------------------------------------------------------------------ */
+body {
+  font: var(--text-md-regular);
+  letter-spacing: var(--letter-spacing-text-md);
+}
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  letter-spacing: inherit;
+}
+strong,
+b {
+  font-weight: var(--font-weight-bold);
+}

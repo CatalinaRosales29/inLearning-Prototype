@@ -1,0 +1,69 @@
+/* Pestañas con subrayado (tabs). Uso:
+   <div class="tabs" role="tablist">
+     <button class="tabs__tab is-on" role="tab">Etiqueta<span class="tabs__count">(3)</span></button>
+   </div>
+   El color activo sale del tema de cada institución (--zg-accent). */
+
+.tabs {
+  display: flex;
+  align-items: stretch;
+  gap: var(--spacing-xx-sm);
+  border-bottom: 1px solid var(--zg-line);
+}
+.tabs__tab {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-x-sm);
+  height: 48px;
+  padding: 0 var(--spacing-sm);
+  border: none;
+  background: transparent;
+  color: var(--zg-ink2);
+  font: var(--text-md-semibold);
+  letter-spacing: var(--letter-spacing-text-md);
+  white-space: nowrap;
+  cursor: pointer;
+  transition: color 0.2s ease;
+}
+.tabs__tab::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 2px;
+  border-radius: 2px;
+  background: transparent;
+  transition: background 0.2s ease;
+}
+.tabs__tab:hover { color: var(--zg-accent); }
+.tabs__tab.is-on { color: var(--zg-accent); }
+.tabs__tab.is-on::after { background: var(--zg-accent); }
+.tabs__tab:focus-visible { outline: 2px solid var(--zg-accent); outline-offset: -2px; border-radius: 4px; }
+
+/* Contador junto a la etiqueta, p. ej. (3) */
+.tabs__count {
+  display: inline-flex;
+  align-items: center;
+  height: 20px;
+  padding: 0 var(--spacing-x-sm);
+  border-radius: 9999px;
+  background: var(--zg-tint2);
+  color: var(--zg-accent);
+  font: var(--text-sm-semibold);
+  letter-spacing: var(--letter-spacing-text-sm);
+}
+.tabs__tab:not(.is-on) .tabs__count { background: var(--zg-soft); color: var(--zg-muted); }
+
+/* Pestaña deshabilitada (paso aún no alcanzado) */
+.tabs__tab:disabled { color: var(--color-gray-400); cursor: not-allowed; }
+.tabs__tab:disabled:hover { color: var(--color-gray-400); }
+
+/* ---------- Responsive: si no caben, las pestañas se deslizan dentro de su barra ---------- */
+@media (max-width: 1023px) {
+  .tabs { overflow-x: auto; overflow-y: hidden; scrollbar-width: none; overscroll-behavior-x: contain; }
+  .tabs::-webkit-scrollbar { display: none; }
+  .tabs__tab { flex-shrink: 0; }
+  .tabs__tab::after { bottom: 0; }
+}
