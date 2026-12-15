@@ -28,11 +28,11 @@
     const clean = Object.assign({}, form, { secciones: secciones, cap: cap, mat: Math.min(form.mat || 0, cap) });
     if (s.modal === 'edit') {
       store().set({ promos: s.promos.map((p) => (p.id === s.editId ? Object.assign({}, clean, { id: s.editId }) : p)), modal: null });
-      App.feedback.show('success', 'Promoción actualizada', 'Los cambios de la promoción ' + code + ' se guardaron correctamente.');
+      App.feedback.show('success', 'Promoción ' + code + ' actualizada');
     } else {
       const id = s.nextId;
       store().set({ promos: [Object.assign({}, clean, { id: id })].concat(s.promos), nextId: id + 1, modal: null });
-      App.feedback.show('success', 'Promoción creada', 'La promoción ' + code + ' se registró correctamente.');
+      App.feedback.show('success', 'Promoción ' + code + ' creada');
     }
   }
 
@@ -70,7 +70,7 @@
       num('N.º de secciones', 'secciones', f, 'min="1" max="12"') +
       num('Capacidad total', 'cap', f, 'min="1"') +
       sel('Estado', 'estado', f, o('', D.ESTADOS), true) +
-      (s.formError ? '<div class="form-error" role="alert">' + esc(s.formError) + '</div>' : '') +
+      (s.formError ? App.feedback.inline({ type: 'error', title: 'No se puede guardar la promoción', text: s.formError, cls: 'form-error' }) : '') +
       '</div><div class="modal__foot">' +
       '<button type="button" class="btn btn--secondary" data-click="promoForm.close">Cancelar</button>' +
       '<button type="button" class="btn btn--primary" data-click="promoForm.save">' + (edit ? 'Guardar cambios' : 'Crear promoción') + '</button>' +

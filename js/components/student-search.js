@@ -1,8 +1,8 @@
 /**
  * Búsqueda de alumno (plantilla maestra de la Card superior), compartida por
- * Interface › Actualización de Interface y Matrícula › Pre-Matrícula / Alumnos Nuevos.
+ * Interface › Actualización de Interface y Matrícula › Pre-Matrícula / Alumnos Nuevos y Cambio de Horario.
  *
- *   App.studentSearch.render({ pfx, title, q, open, focus, err, list, selected, placeholder })
+ *   App.studentSearch.render({ pfx, title, q, open, focus, err, list, selected, placeholder, disabled })
  *     → título con ícono + combobox (autocompletado, botón X) + botón primario «Buscar».
  *   App.studentSearch.state({ nf, emptyText })
  *     → estado vacío inicial o «sin resultados» (en lugar de la ficha y la card de trabajo).
@@ -20,10 +20,13 @@
   const esc = App.esc;
   const norm = (t) => App.format.norm(t || '');
 
-  /** Sugerencias: alumnos cuyo «código - nombre» contiene el texto. */
+  /** Todas las palabras buscadas están en la etiqueta o en el dato adicional del alumno (a.detalle, p. ej. su DNI). */
+  const coincide = (a, t) => t.split(/\s+/).every((w) => norm(a.label + ' ' + (a.detalle || '')).includes(w));
+
+  /** Sugerencias según el texto escrito. */
   const sugeridos = (q, list) => {
     const t = norm(q);
-    return list.filter((a) => !t || norm(a.label).includes(t));
+    return list.filter((a) => !t || coincide(a, t));
   };
 
   /** Etiqueta exacta, código o una sola coincidencia por nombre. */
@@ -31,14 +34,14 @@
     const t = norm(q).trim();
     if (!t) return null;
     return list.find((a) => norm(a.label) === t) || list.find((a) => a.codigo === t.split(' ')[0]) ||
-      (function () { const m = list.filter((a) => norm(a.label).includes(t)); return m.length === 1 ? m[0] : null; })();
+      (function () { const m = list.filter((a) => coincide(a, t)); return m.length === 1 ? m[0] : null; })();
   }
 
   function render(o) {
     const p = o.pfx;
     const opts = sugeridos(o.q, o.list).map((a, i) =>
       '<li role="option" id="' + p + '-opt-' + i + '" aria-selected="' + (a.codigo === o.selected) + '" class="' +
-      App.cx('ps__opt', a.codigo === o.selected && 'is-sel', i === o.focus && 'is-focus') + '" data-mousedown="' + p + '.pick" data-cod="' + a.codigo + '">' + esc(a.label) + '</li>'
+      App.cx('ps__opt', a.codigo === o.selected && 'is-sel', i === o.focus && 'is-focus') + '" data-mousedown="' + p + '.pick" data-cod="' + a.codigo + '">' + esc(a.label) + (a.detalle ? '<span class="stu-search__det">' + esc(a.detalle) + '</span>' : '') + '</li>'
     ).join('');
     return (
       '<div class="stu-search">' +
@@ -51,15 +54,15 @@
       (o.open && o.focus >= 0 ? ' aria-activedescendant="' + p + '-opt-' + o.focus + '"' : '') +
       (o.err ? ' aria-invalid="true" aria-describedby="' + p + '-err"' : '') +
       ' value="' + esc(o.q) + '" placeholder="' + esc(o.placeholder || 'Código o apellidos y nombres del alumno') + '"' +
-      ' data-input="' + p + '.q" data-focus="' + p + '.open" data-blur="' + p + '.close" data-keydown="' + p + '.key">' +
-      (o.q ? '<button type="button" class="combo__clear" aria-label="Limpiar búsqueda" data-click="' + p + '.clear">' + App.icon('close', 16) + '</button>' : '') +
+      ' data-input="' + p + '.q" data-focus="' + p + '.open" data-blur="' + p + '.close" data-keydown="' + p + '.key"' + (o.disabled ? ' disabled' : '') + '>' +
+      (o.q && !o.disabled ? '<button type="button" class="combo__clear" aria-label="Limpiar búsqueda" data-click="' + p + '.clear">' + App.icon('close', 16) + '</button>' : '') +
       '</div>' +
       (o.open
         ? '<div class="combo__panel"><ul class="ps__list" id="' + p + '-list" role="listbox" aria-label="Alumnos">' +
           (opts || '<li class="ps__empty">Sin coincidencias</li>') + '</ul></div>'
         : '') +
       '</div>' +
-      '<button type="button" class="btn btn--primary btn--lg" data-click="' + p + '.buscar">' + App.icon('search', 16) + 'Buscar</button>' +
+      '<button type="button" class="btn btn--primary btn--lg" data-click="' + p + '.buscar"' + (o.disabled ? ' disabled' : '') + '>' + App.icon('search', 16) + 'Buscar</button>' +
       '</div>' +
       (o.err ? '<span id="' + p + '-err" class="field-error stu-search__err" role="alert">' + esc(o.err) + '</span>' : '') +
       '</div>'

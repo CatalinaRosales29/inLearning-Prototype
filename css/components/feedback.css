@@ -1,116 +1,117 @@
-/* Feedback: toast de éxito y banner (error / warning / info) */
+/* ==========================================================================
+   Notificaciones · Design System (toast, in-line y alert banner)
+   Medidas tomadas de la lámina «Notifications». Colores: solo tokens de colors.css.
+   ========================================================================== */
 
 @keyframes zgToastIn {
   from { opacity: 0; transform: translateY(-8px); }
   to { opacity: 1; transform: translateY(0); }
 }
 
+/* ---------- Toast: centrado arriba, sobre el contenido ---------- */
 .toast {
-  position: fixed;
+  position: absolute; /* respecto de .zg-app: baja solo cuando hay alert banner */
   top: 76px;
-  right: 24px;
+  left: 0;
+  right: 0;
   z-index: 120;
-  width: 380px;
-  max-width: calc(100vw - 48px);
+  width: fit-content;
+  max-width: calc(100% - 2 * var(--spacing-md));
+  min-height: 44px;
+  margin: 0 auto;
   display: flex;
   align-items: center;
   gap: var(--spacing-sm);
-  padding: var(--spacing-sm);
-  border-radius: 10px;
-  border: 1px solid var(--color-success-border);
-  border-left: 4px solid var(--color-success-main);
-  background: var(--color-success-surface);
-  box-shadow: 0 10px 28px -10px var(--color-alpha-black-24), 0 2px 6px var(--color-alpha-black-8);
+  padding: 6px var(--spacing-md);
+  border-radius: 8px;
+  background: var(--color-gray-800);
+  color: var(--color-white);
   transition: opacity 0.3s ease, transform 0.3s ease;
   animation: zgToastIn 0.28s ease-out;
 }
 .toast.is-out { opacity: 0; transform: translateY(-8px); }
-/* Ícono circular sólido en verde de éxito (el texto va sobre fondo claro para mantener el contraste) */
-.toast__icon {
-  width: 36px;
-  height: 36px;
-  flex-shrink: 0;
-  border-radius: 50%;
-  background: var(--color-success-main);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: var(--color-white);
-}
-.toast__body { display: flex; flex-direction: column; gap: 2px; flex: 1; min-width: 0; }
-.toast__title { font: var(--text-md-semibold); letter-spacing: var(--letter-spacing-text-md); color: var(--color-gray-900); }
-.toast__desc { font: var(--text-md-regular); letter-spacing: var(--letter-spacing-text-md); color: var(--color-gray-600); text-wrap: pretty; }
-.toast__close {
-  width: 30px;
-  height: 30px;
-  flex-shrink: 0;
-  border: none;
-  background: transparent;
-  border-radius: 6px;
-  cursor: pointer;
-  color: var(--color-gray-400);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-.toast__close:hover { background: var(--color-white); color: var(--color-gray-500); }
+.toast--info { background: var(--color-info-main); }
+.toast--success { background: var(--color-success-main); }
+.toast--error { background: var(--color-error-main); }
 
-.banner {
-  position: sticky;
-  top: 0;
-  z-index: 20;
+.toast__icon { display: flex; flex-shrink: 0; }
+.toast--info .toast__icon,
+.toast--success .toast__icon,
+.toast--error .toast__icon { margin-right: calc(var(--spacing-xx-sm) * -1); } /* 8px al texto; 12px en neutro */
+.toast__text { min-width: 0; font: var(--text-md-bold); letter-spacing: var(--letter-spacing-text-md); overflow-wrap: anywhere; }
+.toast__action {
+  flex-shrink: 0;
+  height: 32px;
+  padding: 0 var(--spacing-md);
+  border: 1px solid var(--color-alpha-white-32);
+  border-radius: 8px;
+  background: transparent;
+  color: inherit;
+  font: var(--text-sm-bold);
+  letter-spacing: var(--letter-spacing-text-sm);
+  cursor: pointer;
+}
+.toast__action:hover { background: var(--color-alpha-white-16); }
+.toast__sep { flex-shrink: 0; width: 1px; height: 20px; background: var(--color-alpha-white-32); }
+
+/* Cerrar (toast y banner): ícono de 20px con área de toque de 44px */
+.toast__close,
+.alert-banner__close {
+  position: relative;
+  flex-shrink: 0;
+  display: flex;
+  padding: 0;
+  border: none;
+  border-radius: 4px;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+.toast__close::after,
+.alert-banner__close::after { content: ''; position: absolute; inset: -12px; }
+.toast__close:hover { background: var(--color-alpha-white-16); }
+.alert-banner__close:hover { background: var(--color-alpha-black-8); }
+.toast__action:focus-visible,
+.toast__close:focus-visible,
+.alert-banner__close:focus-visible { outline: 2px solid currentColor; outline-offset: 1px; }
+
+/* ---------- In-line: estado de la vista donde aparece ---------- */
+.inline-notif {
+  --notif-c: var(--color-gray-400);
   display: flex;
   align-items: flex-start;
   gap: var(--spacing-sm);
-  padding: var(--spacing-md) var(--spacing-md);
-  margin: calc(var(--spacing-sm) * -1) 0 var(--spacing-big);
-  border: 1px solid;
-  border-radius: 10px;
-  box-shadow: 0 4px 14px var(--color-alpha-black-8);
+  padding: var(--spacing-md) var(--spacing-md) var(--spacing-md) var(--spacing-sm);
+  border: 1px solid var(--notif-c);
+  border-left-width: 4px;
+  border-radius: 12px;
+  background: var(--color-white);
+  color: var(--color-gray-700);
 }
-.banner__icon { width: 22px; height: 22px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; }
-.banner__body { display: flex; flex-direction: column; gap: 3px; flex: 1; min-width: 0; }
-.banner__title { font: var(--text-md-semibold); letter-spacing: var(--letter-spacing-text-md); }
-.banner__desc { font: var(--text-md-regular); letter-spacing: var(--letter-spacing-text-md); text-wrap: pretty; }
-.banner__close {
-  width: 28px;
-  height: 28px;
+.inline-notif--info { --notif-c: var(--color-info-main); }
+.inline-notif--warning { --notif-c: var(--color-warning-main); }
+.inline-notif--error { --notif-c: var(--color-error-main); }
+.inline-notif__icon { display: flex; flex-shrink: 0; margin-top: 2px; color: var(--notif-c); }
+.inline-notif__body { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.inline-notif__title { font: var(--text-lg-bold); letter-spacing: var(--letter-spacing-text-lg); }
+.inline-notif__text { font: var(--text-md-regular); letter-spacing: var(--letter-spacing-text-md); overflow-wrap: anywhere; }
+body.gestion .inline-notif__link { color: var(--notif-c); font-weight: var(--font-weight-semibold); text-decoration: underline; }
+
+/* ---------- Alert banner: fijo al inicio de la pantalla, a todo el ancho ---------- */
+.alert-banner {
   flex-shrink: 0;
-  border: none;
-  background: transparent;
-  border-radius: 6px;
-  cursor: pointer;
-  color: inherit;
+  min-height: 48px;
   display: flex;
   align-items: center;
-  justify-content: center;
-  margin: -3px calc(var(--spacing-xx-sm) * -1) 0 0;
+  gap: var(--spacing-md);
+  padding: var(--spacing-sm) var(--spacing-md);
+  background: var(--color-info-border);
+  color: var(--color-gray-800);
 }
-.banner__close:hover { background: var(--color-alpha-black-8); }
-
-/* Paletas [fondo, borde, ícono, título, texto] */
-.banner--error { background: var(--color-error-surface); border-color: var(--color-error-border); }
-.banner--error .banner__icon { color: var(--color-error-main); }
-.banner--error .banner__title { color: var(--color-error-optional); }
-.banner--error .banner__desc, .banner--error .banner__close { color: var(--color-error-optional); }
-
-.banner--warning { background: var(--color-warning-surface); border-color: var(--color-warning-border); }
-.banner--warning .banner__icon { color: var(--color-warning-main); }
-.banner--warning .banner__title { color: var(--color-warning-text); }
-.banner--warning .banner__desc, .banner--warning .banner__close { color: var(--color-warning-text); }
-
-.banner--info { background: var(--color-info-surface); border-color: var(--color-info-border); }
-.banner--info .banner__icon { color: var(--color-info-main); }
-.banner--info .banner__title { color: var(--color-info-optional); }
-.banner--info .banner__desc, .banner--info .banner__close { color: var(--color-info-optional); }
+.alert-banner__text { flex: 1; min-width: 0; text-align: center; font: var(--text-md-semibold); letter-spacing: var(--letter-spacing-text-md); }
+body.gestion .alert-banner__link { color: inherit; text-decoration: underline; }
 
 /* ---------- Responsive ---------- */
-@media (max-width: 1023px), (pointer: coarse) {
-  .toast__close,
-  .banner__close { width: 40px; height: 40px; }
-  .banner__close { margin-top: calc(var(--spacing-x-sm) * -1); }
-}
-
 @media (max-width: 767px) {
-  .toast { top: 68px; left: var(--spacing-md); right: var(--spacing-md); width: auto; max-width: none; }
+  .toast { padding-left: var(--spacing-sm); padding-right: var(--spacing-sm); }
 }

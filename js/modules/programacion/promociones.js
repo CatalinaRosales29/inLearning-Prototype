@@ -93,7 +93,7 @@
     const promos = s.promos.slice();
     promos.splice(promos.findIndex((q) => q.id === id) + 1, 0, Object.assign({}, copy, { id: newId }));
     store().set({ promos: promos, nextId: newId + 1 });
-    App.feedback.show('success', 'Promoción duplicada', 'Se creó ' + D.codeOf(copy) + ' como borrador.');
+    App.feedback.show('success', 'Se creó ' + D.codeOf(copy) + ' como borrador');
   }
 
   App.actions.register({

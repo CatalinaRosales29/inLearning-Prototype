@@ -16,8 +16,8 @@
 
   function sideTitle(s) {
     if ((s.navQ || '').trim()) return 'RESULTADOS';
-    if (s.navMode === 'p3') return App.nav.SECCIONES.mod;
-    return s.tab === 'Matrícula' ? 'MATRÍCULA' : s.tab === 'Configuración' ? 'CONFIGURACIÓN' : s.tab === 'Interface' ? 'INTERFACE' : 'PROGRAMACIÓN';
+    if (s.navMode === 'p3') return ''; // Dashboard va sin encabezado, directo bajo el buscador
+    return s.tab === 'Matrícula' ? 'MATRÍCULA' : s.tab === 'Configuración' ? 'CONFIGURACIÓN' : s.tab === 'Interface' ? 'INTERFACE' : s.tab === 'Descuentos' ? 'DESCUENTOS' : 'PROGRAMACIÓN';
   }
 
   function flatItems(s) {
@@ -44,7 +44,7 @@
     const curG = (G.find((g) => (g.here === undefined ? g.tab === s.tab : g.here)) || {}).id || null;
     const openId = s.openGroup === undefined ? curG : s.openGroup;
     return G.map((g, i) => {
-      // La primera sección (MÓDULOS) ya se titula arriba, junto al buscador.
+      // La primera sección (Dashboard) no lleva encabezado.
       const head = i > 0 && g.sec !== G[i - 1].sec ? sectionHead(s, g.sec) : '';
       const leaf = !g.kids.length;
       const here = g.id === curG;
@@ -78,6 +78,7 @@
     const q = !!(s.navQ || '').trim();
     const p3 = s.navMode === 'p3';
     const list = App.nav.navList(s);
+    const title = sideTitle(s);
 
     return (
       // Velo del panel deslizable (tablet y móvil); en escritorio no se muestra.
@@ -96,7 +97,9 @@
           '<input id="sb-search" class="sb__search-input" data-pc-name="inputtext" type="text" autocomplete="off" value="' + esc(s.navQ) + '"' +
           ' placeholder="Buscar módulos" aria-label="Buscar módulos" data-input="nav.search" data-keydown="nav.searchKey">' +
           '</span></div>' +
-          '<div class="sb__section"><span class="sb__section-rule"></span><span>' + esc(sideTitle(s)) + '</span><span class="sb__section-rule sb__section-rule--fill"></span></div>'
+          (title
+            ? '<div class="sb__section"><span class="sb__section-rule"></span><span>' + esc(title) + '</span><span class="sb__section-rule sb__section-rule--fill"></span></div>'
+            : '<div class="sb__search-gap"></div>')
         : '<div class="sb__collapsed-gap"></div>') +
       '<nav class="sb__nav">' +
       (p3 && !q ? groupItems(s) : flatItems(s)) +

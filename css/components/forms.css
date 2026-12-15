@@ -78,6 +78,7 @@
 }
 .search__input.is-error { border-color: var(--color-error-main); }
 .search__input.is-error:focus { border-color: var(--zg-accent); }
+.search__input:disabled { background: var(--zg-soft); color: var(--zg-muted); cursor: not-allowed; }
 
 /* Checkbox cuadrado (18px) */
 .ck {

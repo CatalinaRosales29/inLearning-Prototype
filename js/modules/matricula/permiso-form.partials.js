@@ -78,9 +78,10 @@
 
   function prefill(v, short) {
     if (!v.showPrefill) return '';
-    return short
-      ? '<div class="prefill prefill--sm">Datos precargados desde la ficha del alumno. Puedes modificarlos.</div>'
-      : '<div class="prefill">Datos precargados desde la ficha del alumno. Puedes modificarlos si la matrícula se registrará en otra sede o programa.</div>';
+    return App.feedback.inline({
+      type: 'info', title: 'Datos precargados',
+      text: 'Provienen de la ficha del alumno. Puedes modificarlos' + (short ? '.' : ' si la matrícula se registrará en otra sede o programa.'),
+    });
   }
 
   /* ---------------------------- Permisos --------------------------- */
@@ -118,8 +119,9 @@
   }
 
   /* ------------------------ Secciones (cards) ---------------------- */
-  const lockNote =
-    '<div class="lock-note">' + App.icon('lockSm', 15) + 'Selecciona primero al alumno o empresa para habilitar esta sección.</div>';
+  const lockNote = App.feedback.inline({
+    type: 'neutral', icon: 'lock', title: 'Sección bloqueada', text: 'Selecciona primero al alumno o empresa para habilitarla.',
+  });
 
   function badge(sh, n) {
     const ic = sh.badge === 'done' ? App.icon('check', 12, { stroke: 'var(--color-white)', sw: 3 }) : sh.badge === 'err' ? App.icon('exclam', 14, { stroke: 'var(--color-white)', sw: 3 }) : n;

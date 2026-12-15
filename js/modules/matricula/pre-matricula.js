@@ -123,8 +123,7 @@
 
   function origen(pm) {
     return (
-      '<div class="pm-origin">' + App.icon('info', 16) +
-      '<span>Promoción origen: ' + esc(pm.res.origen) + '<span class="pm-origin__dot" aria-hidden="true">•</span>' + esc(pm.res.semestre) + '</span></div>'
+      App.feedback.inline({ type: 'neutral', title: 'Promoción origen', text: pm.res.origen + ' · ' + pm.res.semestre })
     );
   }
 
@@ -327,7 +326,7 @@
       const labelOf = (val) => (pm.res.promos.find((p) => p.value === val) || { label: val }).label;
       const run = v.sel.map((x) => ({ id: x.id, origen: x.sec, promo: labelOf(pm.rows[x.id].promo), sec: pm.rows[x.id].sec, n: Number(pm.rows[x.id].n) }));
       upd({ confirm: false, run: run, tab: 'res' });
-      App.feedback.show('success', 'Pre-matrícula ejecutada', 'Se pre-matricularon ' + num(v.total) + ' alumnos en ' + v.sel.length + (v.sel.length === 1 ? ' sección.' : ' secciones.'));
+      App.feedback.show('success', num(v.total) + (v.total === 1 ? ' alumno pre-matriculado' : ' alumnos pre-matriculados'));
     },
   });
 

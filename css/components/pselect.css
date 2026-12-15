@@ -69,7 +69,7 @@
   margin: 0;
   padding: var(--spacing-xx-sm);
   list-style: none;
-  max-height: 240px;
+  max-height: min(240px, var(--ps-max, 240px)); /* --ps-max: alto libre en la ventana (pselect.js) */
   overflow: auto;
   display: flex;
   flex-direction: column;

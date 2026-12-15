@@ -7,7 +7,6 @@
   padding: var(--page-pt) var(--page-x) var(--page-pb);
   min-height: 100%;
 }
-.dash.has-banner { margin-top: 0; }
 
 /* Portada (estilo único): foto a todo el ancho bajo un velo oscuro translúcido */
 .dash-hero {
@@ -419,7 +418,7 @@
 }
 [data-flat="1"] .sede-col.is-on .sede-col__bar { box-shadow: none; }
 .sede-labels { display: flex; gap: var(--spacing-md); padding: var(--spacing-x-sm) var(--spacing-x-sm) 0; }
-.sede-label { flex: 1; min-width: 0; text-align: center; font: var(--text-sm-regular); letter-spacing: var(--letter-spacing-text-sm); color: var(--color-gray-500); text-wrap: balance; overflow-wrap: break-word; hyphens: auto; }
+.sede-label { flex: 1; min-width: 0; text-align: center; font: var(--text-sm-regular); letter-spacing: var(--letter-spacing-text-sm); color: var(--color-gray-500); text-wrap: balance; overflow-wrap: break-word; hyphens: manual; }
 .sede-label.is-on { color: var(--color-gray-900); }
 
 /* Promociones por llenarse */
@@ -552,9 +551,12 @@
   .llen__bar { grid-column: 1 / -1; }
 }
 
-@media (max-width: 479px) {
+@media (max-width: 559px) {
   .dcard__split { grid-template-columns: minmax(0, 1fr); gap: var(--spacing-md); }
   .dcard__split .ring { margin: 0 auto; }
+}
+
+@media (max-width: 479px) {
   /* Meses en vertical: se leen completos sin encimarse */
   .inc-axis { width: 44px; }
   .inc-col__label { writing-mode: vertical-rl; transform: rotate(180deg); }
@@ -563,7 +565,7 @@
 }
 
 /* KPIs: cuatro en fila también en tablet; menos margen para conservar la etiqueta en una línea */
-@container (min-width: 701px) and (max-width: 780px) {
+@container (min-width: 701px) and (max-width: 740px) {
   .kpis { gap: var(--spacing-sm); }
   .kpi { padding: var(--spacing-md) var(--spacing-sm); }
 }

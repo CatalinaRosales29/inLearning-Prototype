@@ -132,7 +132,7 @@
       const del = s.permisos.find((p) => p.id === s.delId);
       const num = del ? del.numero : '';
       store().set({ permisos: s.permisos.filter((p) => p.id !== s.delId), delId: null });
-      App.feedback.show('success', 'Permiso eliminado', 'El permiso ' + num + ' se eliminó del registro.');
+      App.feedback.show('success', 'Permiso ' + num + ' eliminado');
     },
   });
 

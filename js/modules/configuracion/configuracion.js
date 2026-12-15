@@ -58,26 +58,26 @@
     );
   }
 
-  const ok = (t, d) => App.feedback.show('success', t, d);
+  const ok = (text) => App.feedback.show('success', text);
 
   App.actions.register({
     'cfg.color': (ctx) => {
       const v = ctx.value === 'flat';
       save(K.flat, v ? '1' : '0');
       store().set({ flat: v });
-      ok('Estilo de color actualizado', v ? 'Se aplicaron colores sólidos.' : 'Se aplicaron los degradados.');
+      ok(v ? 'Colores sólidos aplicados' : 'Degradados aplicados');
     },
     'cfg.nav': (ctx) => {
       const v = ctx.value;
       save(K.navMode, v);
       store().set({ navMode: v });
-      ok('Navegación actualizada', v === 'p3' ? 'Se aplicó el menú lateral único.' : v === 'p2' ? 'Se aplicó la Propuesta 2: módulos en la barra lateral de íconos.' : 'Se aplicó la Propuesta 1: módulos en la barra superior.');
+      ok(v === 'p3' ? 'Menú lateral único aplicado' : v === 'p2' ? 'Navegación Propuesta 2 aplicada' : 'Navegación Propuesta 1 aplicada');
     },
     'cfg.variant': (ctx) => {
       const v = ctx.value || ctx.arg;
       save(K.formVariant, v);
       store().set({ formVariant: v, wiz: null, mview: 'list' });
-      ok('Diseño del formulario actualizado', 'El formulario de permisos usará el diseño seleccionado.');
+      ok('Diseño del formulario actualizado');
     },
   });
 

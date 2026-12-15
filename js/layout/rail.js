@@ -16,7 +16,7 @@
   function render(s) {
     if (s.navMode !== 'p2') return '';
     const tabs = App.nav.tabs().map((t, i) => {
-      const label = t === 'Dashboard' ? 'Inicio' : t;
+      const label = t;
       return (
         '<button type="button" class="' + App.cx('rail__btn', s.tab === t && 'is-on') + '" aria-label="' + esc(label) + '"' +
         ' data-click="nav.tab:' + t + '" data-enter="rail.tip:' + i + '" data-leave="rail.tipOff" data-focus="rail.tip:' + i + '" data-blur="rail.tipOff">' +

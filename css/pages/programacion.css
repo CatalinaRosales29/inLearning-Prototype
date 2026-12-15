@@ -53,7 +53,7 @@
 .promo-modal { width: 560px; max-height: 100%; overflow: auto; }
 .promo-modal__head-text { display: flex; flex-direction: column; gap: var(--spacing-xx-sm); }
 .promo-modal__body { padding: var(--spacing-big) var(--spacing-x-big); display: grid; grid-template-columns: 1fr 1fr; gap: var(--spacing-md); }
-.form-error { grid-column: 1 / -1; font: var(--text-md-regular); letter-spacing: var(--letter-spacing-text-md); color: var(--color-error-main); background: var(--color-error-surface); border-radius: 8px; padding: var(--spacing-sm) var(--spacing-sm); }
+.form-error { grid-column: 1 / -1; }
 
 /* ---------- Responsive ---------- */
 @media (max-width: 1199px) {

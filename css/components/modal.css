@@ -171,6 +171,9 @@
   box-shadow: -12px 0 40px var(--color-alpha-black-16);
 }
 
+/* Variante angosta: elegir una opción sin perder de vista la pantalla */
+.drawer--sm .drawer__panel { width: 480px; min-width: 0; }
+
 /* ---------- Responsive ---------- */
 /* Panel lateral: en tablet ocupa casi todo el ancho */
 @media (max-width: 1199px) {
@@ -186,6 +189,7 @@
   .modal__foot { padding: var(--spacing-sm) var(--spacing-md); }
   .drawer__scrim { display: none; }
   .drawer__panel { width: 100%; }
+  .drawer--sm .drawer__panel { width: 100%; }
 
   .confirm,
   .danger-dialog { padding: var(--spacing-x-big) var(--spacing-md) var(--spacing-md); }

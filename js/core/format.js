@@ -19,6 +19,10 @@
     /** Número con separador de miles en-US (1,240). */
     num: (n) => Number(n).toLocaleString('en-US'),
 
+    /** Guiones opcionales entre sílabas (&shy;): «Independencia» parte como «Indepen-dencia» solo si no cabe. Palabras de 8+ letras. */
+    silabas: (t) => String(t || '').replace(/\p{L}{8,}/gu, (w) => w.replace(
+      /(?<=\p{L}{2})(?!(?<=[bcfgpl])l|(?<=[bcdfgptr])r|(?<=c)h)(?=(?:ch|ll|rr|qu|[bcfgp]l|[bcdfgpt]r|[b-df-hj-np-tv-zñ])[aeiouáéíóú])/gu, '\u00AD')),
+
     /** Iniciales: alumnos «Apellidos, Nombres»; empresas por palabras en mayúscula. */
     initials: function (name, isAlumno) {
       if (isAlumno) {

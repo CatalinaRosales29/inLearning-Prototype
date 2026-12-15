@@ -13,19 +13,7 @@
 .iu-panel { padding-top: var(--spacing-big); }
 .iu-tbl { min-width: 640px; }
 
-.iu-note {
-  display: flex;
-  align-items: center;
-  gap: var(--spacing-x-sm);
-  margin-bottom: var(--spacing-md);
-  padding: var(--spacing-sm) var(--spacing-md);
-  border-radius: 8px;
-  background: var(--color-gray-100);
-  color: var(--zg-ink2);
-  font: var(--text-md-regular);
-  letter-spacing: var(--letter-spacing-text-md);
-}
-.iu-note svg { flex-shrink: 0; color: var(--zg-muted); }
+.iu-note { margin-bottom: var(--spacing-md); }
 
 /* ---------- Pie: auditoría ---------- */
 .iu-audit {
@@ -46,6 +34,5 @@
   .iu-card--main { margin-top: var(--spacing-md); }
   .iu-body { padding: var(--spacing-xx-sm) var(--spacing-md) var(--spacing-md); }
   .iu-panel { padding-top: var(--spacing-md); }
-  .iu-note { align-items: flex-start; }
   .iu-audit__dot { display: block; height: 0; overflow: hidden; } /* cada dato en su línea */
 }

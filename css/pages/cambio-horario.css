@@ -1,0 +1,105 @@
+/* Matrícula › Cambio de Horario / Frecuencia */
+
+.hf-search { margin-top: var(--spacing-x-big); }
+.hf-card { margin-top: var(--spacing-big); padding: var(--spacing-big) var(--spacing-x-big); }
+
+/* ---------- Resumen del alumno ---------- */
+.hf-ctx__top { display: flex; align-items: center; justify-content: space-between; gap: var(--spacing-md); }
+.hf-ctx__id { display: flex; align-items: center; gap: var(--spacing-sm); min-width: 0; }
+.hf-ctx__avatar {
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: var(--zg-tint2);
+  color: var(--zg-accent);
+  font: var(--text-md-bold);
+  letter-spacing: var(--letter-spacing-text-md);
+}
+.hf-ctx__text { display: flex; flex-direction: column; gap: var(--spacing-xx-sm); min-width: 0; }
+.hf-ctx__name { margin: 0; font: var(--text-h5-bold); letter-spacing: var(--letter-spacing-h5); color: var(--zg-title); }
+.hf-ctx__meta { display: flex; flex-wrap: wrap; align-items: center; gap: var(--spacing-x-sm); font: var(--text-md-regular); letter-spacing: var(--letter-spacing-text-md); color: var(--zg-muted); }
+/* La promoción necesita más ancho que el resto de datos */
+.hf-strip { grid-template-columns: minmax(0, 2fr) repeat(4, minmax(0, 1fr)); gap: var(--spacing-md); }
+
+/* ---------- Cursos ---------- */
+.hf-work__head { display: flex; align-items: baseline; gap: var(--spacing-x-sm); }
+.hf-work__n { font: var(--text-sm-regular); letter-spacing: var(--letter-spacing-text-sm); color: var(--zg-muted); }
+.hf-col-cod { width: 92px; }
+.hf-col-cond { width: 156px; }
+.hf-col-hor { width: 320px; }
+.hf-col-acc { width: 164px; }
+.hf-tbl .tbl__cell { white-space: normal; }
+.hf-tbl .is-mod > td:first-child { box-shadow: inset 3px 0 0 var(--color-info-main); }
+.hf-curso__name { display: block; font-weight: var(--font-weight-semibold); }
+.hf-curso .chip { margin-top: var(--spacing-xx-sm); }
+.hf-acc { justify-content: flex-start; }
+
+.hf-sch { display: flex; flex-direction: column; gap: 2px; }
+.hf-sch__when { font: var(--text-md-semibold); letter-spacing: var(--letter-spacing-text-md); font-variant-numeric: tabular-nums; }
+.hf-sch__where,
+.hf-sch__old { font: var(--text-sm-regular); letter-spacing: var(--letter-spacing-text-sm); color: var(--zg-muted); }
+.hf-sch--new {
+  margin-top: var(--spacing-xx-sm);
+  padding: var(--spacing-x-sm) var(--spacing-sm);
+  border-radius: 8px;
+  background: var(--color-info-surface);
+}
+.hf-sch--new .hf-sch__when { color: var(--color-info-optional); }
+.hf-sch--new .hf-sch__where { color: var(--zg-ink2); }
+
+/* ---------- Drawer: bloques u opciones de sección ---------- */
+.hf .drawer__panel { outline: none; animation: hfDrawer 0.22s ease-out; }
+@keyframes hfDrawer { from { transform: translateX(32px); opacity: 0; } }
+.hf-dr__head { display: flex; flex-direction: column; gap: var(--spacing-xx-sm); min-width: 0; }
+.hf-dr__body { flex: 1; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; gap: var(--spacing-sm); padding: var(--spacing-big) var(--spacing-x-big); }
+.hf-dr__foot { border-top: 1px solid var(--zg-soft); padding-bottom: var(--spacing-md); }
+.hf-opt {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--spacing-sm);
+  padding: var(--spacing-md);
+  border: 1px solid var(--zg-line);
+  border-radius: 10px;
+  background: var(--color-white);
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 0.15s, background 0.15s;
+}
+.hf-opt:hover { border-color: var(--zg-field-h); }
+.hf-opt:focus-visible { outline: 2px solid var(--zg-accent); outline-offset: 1px; }
+.hf-opt.is-on { border-color: var(--zg-accent); background: var(--zg-tint); }
+.hf-opt:disabled { border-color: var(--zg-line); background: var(--color-gray-50); cursor: not-allowed; }
+.hf-opt:disabled .hf-opt__title { color: var(--zg-muted); }
+.hf-opt__text { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: var(--spacing-xx-sm); }
+.hf-opt__title { font: var(--text-md-semibold); letter-spacing: var(--letter-spacing-text-md); color: var(--zg-ink); font-variant-numeric: tabular-nums; }
+.hf-opt__sub { font: var(--text-sm-regular); letter-spacing: var(--letter-spacing-text-sm); color: var(--zg-muted); }
+.hf-opt__chips { display: flex; flex-wrap: wrap; gap: var(--spacing-x-sm); margin-top: var(--spacing-xx-sm); }
+.hf-opt__note { display: flex; align-items: center; gap: var(--spacing-xx-sm); margin-top: var(--spacing-xx-sm); font: var(--text-sm-semibold); letter-spacing: var(--letter-spacing-text-sm); color: var(--color-warning-text); }
+
+/* ---------- Responsive ---------- */
+@media (max-width: 1199px) {
+  .hf-strip { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .hf-strip .info-strip__item:first-child { grid-column: 1 / -1; }
+  .hf-tbl.is-cards .is-mod { box-shadow: inset 3px 0 0 var(--color-info-main); }
+  .hf-tbl.is-cards .is-mod > td:first-child { box-shadow: none; }
+}
+
+/* Filas en tarjeta: código, curso y condición angostos; el horario y su botón, a la derecha */
+@media (min-width: 768px) {
+  .hf-tbl.is-cards tbody tr { grid-template-columns: 72px minmax(0, 1fr) 128px minmax(0, 1.3fr); }
+}
+
+@media (max-width: 767px) {
+  .hf-search,
+  .hf-card { margin-top: var(--spacing-md); }
+  .hf-card { padding: var(--spacing-md); }
+  .hf-ctx__top { flex-direction: column; align-items: stretch; }
+  .hf-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .tbl.is-cards td:has(> .hf-sch) { grid-column: 1 / -1; }
+  .hf-acc .btn { flex: 1; }
+  .hf-dr__body { padding: var(--spacing-md); }
+}

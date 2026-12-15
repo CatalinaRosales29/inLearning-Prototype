@@ -49,7 +49,7 @@
       secPromo: 'Todas', horPromo: 1,
       modal: null, editId: null, form: null, formError: '',
       // Navbar / mensajes
-      notifOpen: false, userOpen: false, unread: App.data.notificaciones.length, alert: null, alertOut: false, psOpen: null,
+      notifOpen: false, userOpen: false, unread: App.data.notificaciones.length, toast: null, toastOut: false, banner: null, psOpen: null,
       // Dashboard
       dashPeriodo: '2026-II', dashSede: App.access.sedes.length === 1 ? App.access.sedes[0] : 'Todas', dashBar: null, dashHover: null,
       // Preferencias de interfaz

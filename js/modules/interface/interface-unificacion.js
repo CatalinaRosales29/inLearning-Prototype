@@ -132,10 +132,10 @@
       origen: v.marcadas.map((c) => c.n),
     };
     const note = u
-      ? 'Cuota unificada generada el ' + u.fecha + ' a partir de las cuotas ' + listaNum(u.origen) + '.'
-      : 'Vista previa: las cuotas ' + listaNum(row.origen) + ' se unificarán en una sola cuota con el vencimiento más próximo.';
+      ? 'Se generó el ' + u.fecha + ' a partir de las cuotas ' + listaNum(u.origen) + '.'
+      : 'Las cuotas ' + listaNum(row.origen) + ' se unificarán en una sola cuota con el vencimiento más próximo.';
     return (
-      '<div class="iu-note">' + App.icon('info', 16) + '<span>' + esc(note) + '</span></div>' +
+      App.feedback.inline({ type: 'info', title: u ? 'Cuota unificada' : 'Vista previa', text: note, cls: 'iu-note' }) +
       '<div class="tbl-box iu-tbl-box"><table class="tbl tbl--cells iu-tbl">' + COLS + HEAD('') + '<tbody>' +
       '<tr class="tbl__row--line" data-key="iu-u"><td class="tbl-ck"></td>' +
       '<td class="tbl__cell tbl__cell--num">' + row.n + '</td><td class="tbl__cell">' + esc(row.doc) + '</td>' +
@@ -244,7 +244,7 @@
     'iu.grabar': () => {
       if (!cur().cod) return;
       upd((iu) => ({ recs: Object.assign({}, iu.recs, { [iu.cod]: Object.assign({}, iu.recs[iu.cod], { actualizado: { por: IF().USUARIO, fecha: today() } }) }) }));
-      App.feedback.show('success', 'Cambios grabados', 'La selección de cuotas se grabó correctamente.');
+      App.feedback.show('success', 'Selección de cuotas grabada');
     },
     'iu.ask': () => { if (cur().cod && vm(cur()).canRun) upd({ confirm: true }); },
     'iu.confirmNo': () => upd({ confirm: false }),
@@ -259,7 +259,7 @@
       const cuotas = rec.cuotas.map((c) => (origen.includes(c.n) ? Object.assign({}, c, { est: 'Unificado' }) : c));
       const nuevo = Object.assign({}, rec, { cuotas: cuotas, unif: unif, actualizado: { por: IF().USUARIO, fecha: fecha } });
       upd({ confirm: false, recs: Object.assign({}, iu.recs, { [iu.cod]: nuevo }), sel: {}, tab: 'uni' });
-      App.feedback.show('success', 'Unificación ejecutada', 'Se unificaron ' + origen.length + ' cuotas en una sola de ' + money(v.total) + '.');
+      App.feedback.show('success', 'Se unificaron ' + origen.length + ' cuotas en una de ' + money(v.total));
     },
   });
 

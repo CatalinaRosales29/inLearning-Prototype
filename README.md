@@ -35,12 +35,17 @@ sin conexión el navegador usará una fuente de sistema.
      «no forma parte de este prototipo», tal como en el diseño.
    - Interface › Actualización de Interface: Proceso de Unificación de Interface (abre vacía; búsqueda de alumno con
      autocompletado y estado «sin resultados»; la ficha de última matrícula y las cuotas aparecen solo con un alumno válido; cuotas con selección —las cobradas no se pueden marcar—,
-     vista previa de la cuota unificada, Grabar y Ejecutar Unificación con confirmación). Distribución entre
-     grupos y entre secciones se movieron a Interface y se muestran como «no forma parte de este prototipo».
-   - Menú lateral único (P3): sección MÓDULOS (Inicio, Programación, Descuentos) y sección
-     MATRÍCULA (Matrícula, GUPTA, R.Académicos, Consultas, Reportes e Interface), con submódulos desplegables (› cerrado / ⌄ abierto) y vistas internas
+     vista previa de la cuota unificada, Grabar y Ejecutar Unificación con confirmación).
+   - Matrícula › Distribución entre grupos: promoción con buscador; paneles de origen y destino con aula, cupos, búsqueda y
+     selección múltiple; traslado en ambos sentidos (valida los cupos y marca «Nuevo»); barra fija con Descartar y Guardar.
+     Con traslados pendientes, la promoción y los grupos quedan bloqueados.
+   - Matrícula › Cambio de Horario / Frecuencia: alumno por código, DNI o apellidos; cursos con horario editable desde un panel
+     lateral (bloquea los bloques sin vacantes o con cruce de horario); cambio de sección completa; barra fija con Descartar y Guardar.
+   - Menú lateral único (P3): Dashboard (sin encabezado) y secciones DESCUENTOS (Descuentos y Beneficios),
+     MATRÍCULA (Matrícula, GUPTA, R.Académicos, Consultas e Interface) y PROGRAMACIÓN (Programación y Reportes), con submódulos desplegables (› cerrado / ⌄ abierto) y vistas internas
      con círculo (○), relleno en la vista activa.
-   - Descuentos: pantalla «no forma parte de este prototipo», tal como en el diseño.
+   - Descuentos, Beneficios y Reportes: submódulos simulados con opciones de ejemplo; cada una abre la pantalla
+     «no forma parte de este prototipo».
    - Configuración (desde el desplegable de perfil del navbar; ya no está en el menú lateral, la barra
      de íconos ni las pestañas) › Formularios: estilo de color, navegación (P1 / P2 / P3),
      y variante del formulario de permisos. Se guardan en `localStorage`.
@@ -78,9 +83,9 @@ prototipo/
 │  ├─ layout/      shell: rail de íconos, menú lateral, navbar, menús, contenido
 │  └─ pages/       estilos propios de cada pantalla/módulo
 ├─ js/
-│  ├─ core/        utilidades: DOM + diff (morph), store, eventos declarativos, formato, storage, íconos (librería Figma «Icon library / Outline»)
+│  ├─ core/        utilidades: DOM + diff (morph), store, eventos declarativos, formato, storage, responsive, íconos (librería Figma «Icon library / Outline»)
 │  ├─ data/        datos mock (sustituibles por servicios HTTP)
-│  ├─ components/  PSelect (opción `search`: buscador dentro del desplegable), Paginator, feedback (toast/banner),
+│  ├─ components/  PSelect (opción `search`: buscador dentro del desplegable), Paginator, feedback (notificaciones: toast, in-line, alert banner),
 │  │               studentSearch (búsqueda de alumno + ficha, compartida por Interface y Pre-Matrícula), tooltip, piezas UI
 │  ├─ layout/      navegación, rail, sidebar, navbar
 │  ├─ modules/     dashboard · programacion · matricula · configuracion · otros
@@ -98,12 +103,36 @@ prototipo/
 | `App.morph` (actualiza solo lo que cambió del DOM) | Detección de cambios de Angular |
 | `js/components/pselect.js`, `paginator.js` | `p-select` / `p-paginator` de PrimeNG o componentes propios |
 | `js/data/*.mock.js` | Servicios HTTP |
+| `js/core/responsive.js` | `BreakpointObserver` (CDK) + directiva para `data-label` / `is-cards` |
 | Ruteo por estado (`tab`, `view`, `matItem`, `mview`) en `js/app/gestion-app.js` | `Router` con rutas por módulo |
 | `css/base/colors.css` + roles `--zg-*` + `data-theme` / `data-flat` | Mismo CSS global + `HostBinding` de atributos |
 
 Convenciones: un archivo por componente o pantalla, clases CSS con prefijo por módulo
 (`.perm-…`, `.ch-…`, `.dash-…`, `.cfg-…`, `.hor-…`), estilos sin `style` en línea salvo valores calculados
 (anchos de barras, colores por fila, posiciones de tooltips).
+
+## Responsive
+
+El diseño de escritorio es la base; las media queries solo adaptan hacia abajo. Cada archivo CSS tiene al final su
+bloque `Responsive`, junto al componente o pantalla que adapta.
+
+| Corte | Qué cambia |
+|---|---|
+| ≥ 1200px | Escritorio y laptop: distribución original |
+| ≤ 1199px | Contenido a una columna y tablas anchas (`.tbl--ancha`) como tarjetas |
+| ≤ 1023px | Tablet: el menú lateral es un panel deslizable con todos los módulos; controles táctiles de 40–44px |
+| ≤ 767px | Móvil: distribución vertical, todas las tablas como tarjetas y formularios en modal a pantalla completa |
+| ≤ 559px / ≤ 479px / ≤ 359px | Ajustes finos para pantallas estrechas |
+
+Las tarjetas KPI usan `@container` (dependen del ancho de su contenedor, no del de la ventana).
+
+- **`js/core/responsive.js`** (`App.responsive`) comparte los cortes con el JS. Después de cada render copia el título de
+  cada columna en `data-label` y pone `is-cards` a las tablas que toca mostrar como tarjetas, manteniendo sus roles ARIA.
+- **Tabla nueva:** no requiere nada en móvil. Si no cabe por debajo de 1200px, agregar `tbl--ancha`. Las tablas de pocas
+  columnas que se leen bien en móvil llevan `tbl--par` y no se convierten.
+- **Navegación:** en ≤ 1023px se muestra siempre el menú único, sin cambiar la preferencia guardada en Configuración.
+  Se abre con el botón de menú y se cierra con Escape, el fondo, la «×» o al elegir una opción (`state.navOpen`).
+- **Alturas y anchos:** usar `min()`, `max()`, `clamp()` y `minmax(0, 1fr)` en vez de medidas fijas.
 
 ## Sistema de color (Design System)
 
@@ -226,7 +255,7 @@ Uso:
 | Títulos de modal, panel, tarjeta y sección; marca del menú lateral; cifras pequeñas | Heading 5 bold |
 | Nombre destacado en tarjeta (solicitante, tipo de solicitante) | Text large semibold |
 | Contenido, celdas, campos, opciones, menús, pestañas, navegación, mensajes | Text primary regular |
-| Etiquetas de campo, botones, enlaces de acción, nombres en listas, títulos de toast/banner | Text primary semibold |
+| Etiquetas de campo, botones, enlaces de acción, nombres en listas, texto del alert banner | Text primary semibold |
 | Descripciones de tarjeta, metadatos, migas de pan, ayudas, errores de campo, paginación | Text secondary regular |
 | Chips, contadores, insignias, leyendas destacadas | Text secondary semibold / bold |
 | Encabezados de tabla, rótulos en mayúsculas (sección del menú, «PASO 1 DE 4») | Caption |
@@ -255,10 +284,25 @@ No se usan Lucide ni otras librerías.
   original y, si hace falta, añadir su clave en `ALIAS`.
 
 **Sin equivalente en Figma** (se mantienen los íconos anteriores, de trazo, hasta que Diseño los agregue):
-doble check (toast de éxito) · «!» sin círculo (pasos con error) · triángulo de advertencia (banner) ·
+doble check · «!» sin círculo (pasos con error) · triángulo de advertencia ·
 flecha diagonal ↗ (KPIs) · grupo de personas (Matrícula en la barra, Secciones, Distribución entre grupos) ·
 tabla con «+» (Carga Hábil Extensión) · ciclo con play (Proceso de Matrícula) · flechas ⇄ (Traslados internos) ·
 calendario con reloj (Pre Matrícula) · columnas (Distribución entre secciones).
+
+## Notificaciones (Design System)
+
+Única vía para los mensajes del sistema: [`js/components/feedback.js`](js/components/feedback.js) y
+[`css/components/feedback.css`](css/components/feedback.css), con los tokens de `colors.css`.
+
+| Variante | Cuándo | Uso | Tipos |
+|---|---|---|---|
+| Toast | Respuesta breve a una acción; 7 s o hasta cerrarlo | `App.feedback.show(tipo, texto, { icon, action })` | neutral · info · success · error |
+| In-line | Estado de la vista donde aparece | `App.feedback.inline({ type, title, text, icon, link })` | neutral · info · warning · error |
+| Alert banner | Aviso fijo arriba hasta cerrarlo | `App.feedback.showBanner(texto, { label, href })` | — |
+
+Los toast llevan un solo mensaje corto, sin título ni descripción, y como máximo una acción. No existe toast de
+advertencia: una acción denegada usa `error` y una prevención sobre la vista usa in-line `warning`.
+Los errores de campo y los diálogos de confirmación no son notificaciones y conservan su propio componente.
 
 ## Decisiones tomadas donde el material dejaba opciones abiertas
 

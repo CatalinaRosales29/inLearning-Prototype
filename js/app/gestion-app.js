@@ -55,6 +55,7 @@
       case 'Programación':
         if (s.view === 'secs') return App.secciones.render(s);
         if (s.view === 'hors') return App.horarios.render(s);
+        if (App.nav.progSubOf(s.view)) return App.moduloPendiente.render(s);
         return App.promociones.render(s);
       case 'Matrícula':
         if (s.matItem === 'perm') {
@@ -63,10 +64,11 @@
         if (s.matItem === 'genCarga') return App.cargaHabil.render(s);
         if (s.matItem === 'batch') return App.preMatricula.render(s);
         if (s.matItem === 'preInsc') return App.preInscripcion.render(s);
+        if (s.matItem === 'distGrp') return App.distribucionGrupos.render(s);
+        if (s.matItem === 'cambioHor') return App.cambioHorario.render(s);
         return App.matriculaOtra.render(s);
       case 'Interface':
-        if (App.nav.intItem(s) === 'intUpd') return App.interfaceUnif.render(s);
-        return App.interfaceOtra.render(s);
+        return App.interfaceUnif.render(s);
       case 'Configuración':
         return App.configuracion.render(s);
       default:
@@ -77,20 +79,20 @@
   function view(s) {
     const nav = App.responsive.vistaNav(s);
     return (
-      '<div class="zg-app" data-theme="' + s.theme + '" data-flat="' + (s.flat ? '1' : '0') + '">' +
+      App.feedback.renderBanner(s) +
+      '<div class="zg-app" data-key="app" data-theme="' + s.theme + '" data-flat="' + (s.flat ? '1' : '0') + '">' +
       App.rail.render(nav) +
       App.sidebar.render(nav) +
       App.tooltip.render(nav) +
       '<div class="shell-col">' +
       App.navbar.render(nav) +
-      App.feedback.renderToast(s) +
       '<main class="main" data-key="main"><div class="main__inner">' +
-      App.feedback.renderBanner(s) +
       content(s) +
       '</div></main></div>' +
       App.permisoForm.renderOverlay(s) +
       App.promocionModal.render(s) +
       App.permisosLista.deleteDialog(s) +
+      App.feedback.renderToast(s) +
       '</div>'
     );
   }
@@ -110,7 +112,7 @@
   App.events.init();
   App.PSelect.initGlobal();
   paint(store.get());
-  if (App.access.denegada) App.access.avisar('No tienes acceso a la institución solicitada. Se abrió ' + App.ctx.instName + '.');
+  if (App.access.denegada) App.feedback.showBanner('No tienes acceso a la institución solicitada. Se abrió ' + App.ctx.instName + '.');
 
   // Al cruzar un punto de corte se cierra el panel de navegación y se vuelve a pintar.
   App.responsive.onChange(() => store.set({ navOpen: false }));

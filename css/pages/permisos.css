@@ -155,19 +155,6 @@
 }
 .pf-foot--sticky { position: sticky; bottom: 0; z-index: 5; box-shadow: 0 -6px 16px var(--color-alpha-black-8); }
 
-.prefill { font: var(--text-sm-regular); letter-spacing: var(--letter-spacing-text-sm); color: var(--color-info-optional); background: var(--color-info-surface); border-radius: 8px; padding: var(--spacing-sm) var(--spacing-md); }
-.prefill--sm { padding: var(--spacing-sm) var(--spacing-sm); }
-.lock-note {
-  font: var(--text-sm-regular);
-  letter-spacing: var(--letter-spacing-text-sm);
-  color: var(--zg-muted);
-  background: var(--zg-soft);
-  border-radius: 8px;
-  padding: var(--spacing-sm) var(--spacing-sm);
-  display: flex;
-  gap: var(--spacing-x-sm);
-  align-items: center;
-}
 .lockable { transition: opacity 0.15s; }
 .lockable.is-locked { opacity: 0.45; pointer-events: none; }
 

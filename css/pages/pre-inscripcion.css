@@ -106,6 +106,7 @@
 
 /* ---------- Responsive ---------- */
 @media (max-width: 1199px) {
+  .pi-tbl--desc { min-width: 0; }
   .pi-row1 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .pi-sched { grid-column: 1 / -1; margin-top: 0; }
   .pi-pay { grid-template-columns: 1fr; }
@@ -114,7 +115,6 @@
 
 @media (max-width: 1023px) {
   .pi-row2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .pi-tbl--desc { min-width: 0; }
 }
 
 @media (max-width: 767px) {

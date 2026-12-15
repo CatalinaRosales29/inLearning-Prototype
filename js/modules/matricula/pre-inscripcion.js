@@ -366,7 +366,7 @@
       const r = validar(v);
       if (Object.keys(r.e).length) {
         upd(Object.assign({ errs: r.e }, r.tab ? { tab: r.tab } : {}));
-        return App.feedback.show('error', 'Faltan datos para registrar', 'Revisa los campos marcados en rojo.');
+        return App.feedback.show('error', 'Revisa los campos marcados en rojo');
       }
       upd({ confirm: true });
     },
@@ -376,7 +376,7 @@
       const v = vm(pi);
       if (!v.alumno) return upd({ confirm: false });
       upd({ confirm: false, hechos: Object.assign({}, pi.hechos, { [v.alumno.codigo]: true }) });
-      App.feedback.show('success', 'Pre-matrícula registrada', 'La pre-matrícula ha sido registrada satisfactoriamente.');
+      App.feedback.show('success', 'Pre-matrícula registrada con éxito');
     },
   });
 

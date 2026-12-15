@@ -1,5 +1,5 @@
 /**
- * Matrícula / Interface › opciones del menú que no forman parte del prototipo (según el diseño).
+ * Matrícula › opciones del menú que no forman parte del prototipo (según el diseño).
  */
 (function () {
   'use strict';
@@ -17,18 +17,5 @@
     );
   }
 
-  /** Interface › Distribución entre grupos / secciones. */
-  function renderInterface(s) {
-    const label = (App.data.intItems.find((m) => m[0] === s.intItem) || [])[1] || '';
-    return App.ui.placeholder(
-      App.ui.crumbs(['Interface'], label),
-      label,
-      'Esta opción no forma parte de este prototipo.',
-      'Ir a Actualización de Interface',
-      'nav.item:intUpd'
-    );
-  }
-
   App.matriculaOtra = { render };
-  App.interfaceOtra = { render: renderInterface };
 })();

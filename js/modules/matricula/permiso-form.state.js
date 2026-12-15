@@ -82,7 +82,7 @@
     });
     if (prev) {
       store().set({ permisos: s.permisos.map((p) => (p.id === prev.id ? rec : p)), mview: 'list', wiz: null });
-      App.feedback.show('success', 'Permiso actualizado', 'Los cambios del permiso ' + prev.numero + ' se guardaron correctamente.');
+      App.feedback.show('success', 'Permiso ' + prev.numero + ' actualizado');
     } else {
       const id = s.nextPermId;
       const numero = P().numeroOf(id);
@@ -90,7 +90,7 @@
         permisos: [Object.assign({}, rec, { id: id, numero: numero, fecha: hoy, creadoPor: stamp })].concat(s.permisos),
         nextPermId: id + 1, mview: 'list', wiz: null,
       });
-      App.feedback.show('success', 'Permiso registrado', 'El permiso ' + numero + ' se registró correctamente.');
+      App.feedback.show('success', 'Permiso ' + numero + ' registrado');
     }
   }
 

@@ -129,6 +129,29 @@
 }
 .card-foot__actions { display: flex; align-items: center; gap: var(--spacing-sm); }
 
+/* Barra de guardado: fija al pie mientras haya cambios pendientes (App.ui.saveBar) */
+.save-bar {
+  position: sticky;
+  bottom: var(--spacing-md);
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-md) var(--spacing-x-big);
+  margin-top: var(--spacing-big);
+  padding: var(--spacing-md) var(--spacing-big);
+  border: 1px solid var(--zg-line);
+  border-radius: 14px;
+  background: var(--color-white);
+  box-shadow: 0 6px 20px var(--color-alpha-black-16);
+}
+/* Lo que recibe el foco nunca queda debajo de la barra */
+.main:has(.save-bar) { scroll-padding-bottom: 120px; }
+.save-bar__text { display: flex; flex-direction: column; gap: 2px; min-width: 0; font: var(--text-md-regular); letter-spacing: var(--letter-spacing-text-md); color: var(--zg-ink2); }
+.save-bar__text strong { font-weight: var(--font-weight-semibold); color: var(--zg-ink); }
+.save-bar__hint { font: var(--text-sm-regular); letter-spacing: var(--letter-spacing-text-sm); color: var(--zg-muted); }
+.save-bar__actions { display: flex; gap: var(--spacing-sm); flex-shrink: 0; }
+
 /* ---------- Responsive ---------- */
 @media (max-width: 1023px), (pointer: coarse) {
   /* Amplía el área táctil de la miga sin cambiar su tamaño visual */
@@ -151,4 +174,7 @@
   .card-foot { padding: var(--spacing-md); }
   .card-foot__actions { width: 100%; flex-wrap: wrap; }
   .card-foot__actions .btn { flex: 1 1 auto; }
+  .save-bar { flex-direction: column; align-items: stretch; gap: var(--spacing-sm); bottom: var(--spacing-x-sm); padding: var(--spacing-sm) var(--spacing-md); }
+  .save-bar__hint { display: none; }
+  .save-bar__actions .btn { flex: 1; padding-left: var(--spacing-x-sm); padding-right: var(--spacing-x-sm); }
 }

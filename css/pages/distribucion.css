@@ -1,0 +1,103 @@
+/* Matrícula › Distribución entre grupos */
+
+/* ---------- Contexto: promoción ---------- */
+.dg-ctx {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--spacing-md) var(--spacing-x-big);
+  margin-top: var(--spacing-x-big);
+  padding: var(--spacing-big) var(--spacing-x-big);
+}
+.dg-ctx__field { flex: 1; min-width: 0; max-width: 560px; }
+.dg-ctx .page-meta { min-height: 44px; }
+
+/* ---------- Estado vacío ilustrado ---------- */
+.dg-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--spacing-x-big);
+  margin-top: var(--spacing-big);
+  padding: var(--spacing-xx-lg) var(--spacing-x-big);
+  text-align: center;
+}
+.dg-ill { display: flex; align-items: center; gap: var(--spacing-sm); }
+.dg-ill__panel {
+  width: 92px;
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-x-sm);
+  padding: var(--spacing-sm);
+  border: 1px solid var(--zg-line);
+  border-radius: 10px;
+  background: var(--color-gray-50);
+}
+.dg-ill__panel i { height: 8px; border-radius: 4px; background: var(--color-gray-200); }
+.dg-ill__panel i:nth-child(3) { width: 70%; }
+.dg-ill__panel:first-child i:nth-child(2),
+.dg-ill__panel:last-child i:nth-child(1) { background: var(--zg-acc2); }
+.dg-ill__go {
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: var(--zg-tint2);
+  color: var(--zg-accent);
+}
+
+/* ---------- Transferencia: origen · controles · destino ---------- */
+.dg-transfer {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  gap: var(--spacing-md);
+  margin-top: var(--spacing-big);
+}
+.dg-panel { display: flex; flex-direction: column; min-width: 0; padding: var(--spacing-big); }
+.dg-chips { display: flex; flex-wrap: wrap; gap: var(--spacing-x-sm); margin-top: var(--spacing-sm); }
+.dg-search { margin-top: var(--spacing-md); }
+.dg-panel__empty { flex: 1; justify-content: center; min-height: 280px; border-top: none; }
+
+/* La lista se desplaza dentro del panel con el encabezado fijo */
+.dg-list { flex: none; height: 368px; margin-top: var(--spacing-sm); overflow-y: auto; }
+.dg-list thead th { position: sticky; top: 0; z-index: 1; background: var(--zg-surface2); box-shadow: inset 0 -1px 0 var(--zg-line); }
+.dg-col-ck { width: 48px; }
+.dg-col-cod { width: 92px; }
+.dg-row { cursor: pointer; }
+.dg-row:hover { background: var(--color-gray-100); }
+.dg-row.is-on { background: var(--zg-tint); }
+.dg-row.is-new > td:first-child { box-shadow: inset 3px 0 0 var(--color-info-main); }
+.dg-name { display: flex; align-items: center; justify-content: space-between; gap: var(--spacing-x-sm); white-space: normal; }
+.dg-name > span:first-child { min-width: 0; }
+.dg-name .chip { flex-shrink: 0; }
+
+.dg-count { margin: var(--spacing-sm) 0 0; font: var(--text-sm-regular); letter-spacing: var(--letter-spacing-text-sm); color: var(--zg-muted); }
+.dg-count strong { font-weight: var(--font-weight-semibold); color: var(--zg-ink); }
+.dg-count__new { font-weight: var(--font-weight-semibold); color: var(--color-info-optional); }
+
+/* Controles centrales: a la altura de las primeras filas, para que la barra de guardado no los tape */
+.dg-ctrl { position: sticky; top: var(--spacing-x-big); align-self: start; display: flex; flex-direction: column; gap: var(--spacing-sm); margin-top: 212px; }
+.dg-move { width: 44px; height: 44px; padding: 0; }
+.dg-move:disabled { border: 1px solid var(--zg-line); background: var(--color-gray-100); color: var(--color-gray-400); box-shadow: none; opacity: 1; cursor: not-allowed; }
+
+/* ---------- Responsive ---------- */
+/* Paneles apilados: los controles apuntan hacia abajo y hacia arriba */
+@media (max-width: 1199px) {
+  .dg-transfer { grid-template-columns: minmax(0, 1fr); }
+  .dg-ctrl { position: static; flex-direction: row; justify-content: center; margin-top: 0; justify-self: center; }
+  .dg-move svg { transform: rotate(90deg); }
+  .dg-list { height: 320px; }
+  .dg-panel__empty { min-height: 0; }
+}
+
+@media (max-width: 767px) {
+  .dg-ctx { flex-direction: column; align-items: stretch; margin-top: var(--spacing-md); padding: var(--spacing-md); }
+  .dg-ctx__field { max-width: none; }
+  .dg-ctx .page-meta { min-height: 0; }
+  .dg-transfer,
+  .dg-empty { margin-top: var(--spacing-md); }
+  .dg-empty { padding: var(--spacing-lg) var(--spacing-md); }
+  .dg-panel { padding: var(--spacing-md); }
+}

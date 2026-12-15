@@ -20,21 +20,6 @@
 /* ---------- Panel de pestañas ---------- */
 .pm-panel { padding-top: var(--spacing-big); }
 
-/* Banner de origen */
-.pm-origin {
-  display: flex;
-  align-items: center;
-  gap: var(--spacing-x-sm);
-  padding: var(--spacing-sm) var(--spacing-md);
-  border-radius: 8px;
-  background: var(--color-gray-100);
-  color: var(--zg-ink2);
-  font: var(--text-md-regular);
-  letter-spacing: var(--letter-spacing-text-md);
-}
-.pm-origin svg { flex-shrink: 0; color: var(--zg-muted); }
-.pm-origin__dot { margin: 0 var(--spacing-x-sm); }
-
 /* ---------- Tabla ---------- */
 .pm-tbl { min-width: 1180px; }
 /* Anchos: columnas de lectura fijas; «Promoción destino» toma el resto */
@@ -91,7 +76,6 @@ th.pm-dest--last { padding-right: var(--spacing-sm); }
   .pm-filters__btn { justify-self: stretch; }
   .pm-card__body { padding: var(--spacing-xx-sm) var(--spacing-md) var(--spacing-md); }
   .pm-panel { padding-top: var(--spacing-md); }
-  .pm-origin { align-items: flex-start; }
   /* Campos editables del destino: uno por línea, con su tinte */
   .tbl.is-cards td.pm-dest { grid-column: 1 / -1; }
   .pm-summary { width: 100%; }

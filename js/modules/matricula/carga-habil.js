@@ -234,7 +234,7 @@
       store().set({ chRun: Object.assign({}, r, { done: done }) });
       if (done >= r.total) {
         clearInterval(timer);
-        App.feedback.show('success', 'Proceso de carga hábil finalizado', 'El registro ha sido grabado satisfactoriamente.');
+        App.feedback.show('success', 'Carga hábil grabada con éxito');
       }
     }, 80);
   }

@@ -8,6 +8,7 @@
  *   App.ui.ckBtn(on, { label, click, attrs, disabled })              -> casilla accionable (tablas)
  *   App.ui.radio(on)                                                 -> botón de opción
  *   App.ui.placeholder(...)                                          -> módulo fuera del prototipo
+ *   App.ui.saveBar({ text, hint, discard, save })                    -> barra fija de cambios pendientes
  */
 (function () {
   'use strict';
@@ -94,5 +95,15 @@
     );
   }
 
-  App.ui = { crumbs, pageHead, pageBar, cardHead, ck, ckBtn, radio, placeholder };
+  /** Barra fija de cambios pendientes. text: HTML · discard, save: [etiqueta, acción] */
+  function saveBar(o) {
+    return (
+      '<div class="save-bar" role="region" aria-label="Cambios pendientes" data-key="save-bar">' +
+      '<div class="save-bar__text"><span aria-live="polite">' + o.text + '</span>' + (o.hint ? '<span class="save-bar__hint">' + esc(o.hint) + '</span>' : '') + '</div>' +
+      '<div class="save-bar__actions"><button type="button" class="btn btn--secondary" data-click="' + o.discard[1] + '">' + esc(o.discard[0]) + '</button>' +
+      '<button type="button" class="btn btn--primary" data-click="' + o.save[1] + '">' + esc(o.save[0]) + '</button></div></div>'
+    );
+  }
+
+  App.ui = { crumbs, pageHead, pageBar, cardHead, ck, ckBtn, radio, placeholder, saveBar };
 })();

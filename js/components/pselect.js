@@ -72,6 +72,7 @@
     return {
       left: b.left,
       width: b.width,
+      max: Math.max(100, Math.round((up ? b.top : below) - 16 - (reg.search ? 52 : 0))),
       top: up ? null : b.bottom + 2,
       bottom: up ? window.innerHeight - b.top + 2 : null,
     };
@@ -112,7 +113,7 @@
       const pos = st.pos || {};
       const style =
         'left:' + (pos.left || 0) + 'px;min-width:' + (pos.width || 0) + 'px;top:' +
-        (pos.top == null ? 'auto' : pos.top + 'px') + ';bottom:' + (pos.bottom == null ? 'auto' : pos.bottom + 'px');
+        (pos.top == null ? 'auto' : pos.top + 'px') + ';bottom:' + (pos.bottom == null ? 'auto' : pos.bottom + 'px') + (pos.max ? ';--ps-max:' + pos.max + 'px' : '');
       const vis = p.search ? visible(p.id) : opts.map((o, i) => ({ o: o, i: i }));
       overlay =
         '<div class="ps__overlay" data-pc-section="overlay" data-mousedown="ps.keep" style="' + style + '">' +

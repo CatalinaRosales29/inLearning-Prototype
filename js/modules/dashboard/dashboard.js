@@ -271,7 +271,7 @@
         '<span class="sede-col__bar" style="height:' + Math.max(4, Math.round((vals[i] / max) * 160)) + 'px"></span></div>'
       ).join('') +
       '</div><div class="sede-labels">' +
-      r.sedes.map((x, i) => '<span class="' + App.cx('sede-label', i === hi && 'is-on') + '">' + esc(x.nombre) + '</span>').join('') +
+      r.sedes.map((x, i) => '<span class="' + App.cx('sede-label', i === hi && 'is-on') + '">' + esc(App.format.silabas(x.nombre)) + '</span>').join('') +
       '</div>')
     );
   }
@@ -317,9 +317,8 @@
 
   function render(s) {
     const r = resumen(sedesSel(s));
-    const hasBanner = s.alert && s.alert.type !== 'success';
     return (
-      '<div class="' + App.cx('dash', hasBanner && 'has-banner') + '" data-key="dashboard">' +
+      '<div class="dash" data-key="dashboard">' +
       hero(s) +
       '<div class="dash-top"><div class="dash-main">' + kpis(r) + ingresos(s, r) + '</div><aside class="dash-aside">' + embudo(r) + '</aside></div>' +
       '<div class="dash-bento dash-bento--cobranza">' + pagos(s) + deudas(s) + '</div>' +

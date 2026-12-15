@@ -41,12 +41,12 @@
 
   /** Permiso que exige cada acción de escritura restringida. */
   const REQUIERE = { 'promo.new': 'promo.crear', 'promo.dup': 'promo.crear', 'perm.askDel': 'perm.eliminar', 'perm.confirmDel': 'perm.eliminar' };
-  const avisar = (desc) => App.feedback.show('warning', 'Acceso restringido', desc);
+  const avisar = (text) => App.feedback.show('error', text);
 
   function guard(accion) {
     const req = REQUIERE[accion];
     if ((!req || can(req)) && (!/^cfg\./.test(accion) || canTab('Configuración'))) return true;
-    avisar('Tu perfil no tiene permiso para realizar esta acción.');
+    avisar('No tienes permiso para esta acción');
     return false;
   }
 
@@ -56,7 +56,7 @@
     if (!canTab(next.tab) || (next.tab === 'Matrícula' && !canItem(next.matItem))) {
       const ok = canTab(prev.tab) && canItem(prev.matItem);
       Object.assign(patch, ok ? { tab: prev.tab, matItem: prev.matItem, view: prev.view } : { tab: 'Dashboard', matItem: 'perm' });
-      setTimeout(() => avisar('Tu perfil no tiene acceso a este módulo.'), 0);
+      setTimeout(() => avisar('No tienes acceso a este módulo'), 0);
     }
     if (next.dashSede !== 'Todas' && !App.access.sedes.includes(next.dashSede)) patch.dashSede = prev.dashSede;
     return Object.keys(patch).length ? patch : null;
@@ -119,6 +119,14 @@
       }).filter((p) => ok(p.sede)));
     });
 
+    // Distribución entre grupos
+    const dis = d.distribucion;
+    replace(dis.PROMOCIONES, dis.PROMOCIONES.map(mover).filter((p) => ok(p.sede)));
+
+    // Cambio de horario
+    const hor = d.cambioHorario;
+    replace(hor.ALUMNOS, hor.ALUMNOS.map(mover).filter((a) => ok(a.sede)));
+
     // Carga hábil: cada alumno pertenece a una sede, en proporción a su tamaño
     const ch = d.cargaHabil;
     const base = ch.porDivision;
@@ -178,6 +186,6 @@
 
   App.access = {
     inst: null, sedes: [], denegada: false,
-    perfil, login, logout, sedesDe, instituciones, canInst, canTab, canItem, can, guard, middleware, avisar, abrir, vigilarSesion,
+    perfil, login, logout, sedesDe, instituciones, canInst, canTab, canItem, can, guard, middleware, abrir, vigilarSesion,
   };
 })();

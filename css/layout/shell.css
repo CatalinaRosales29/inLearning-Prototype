@@ -8,10 +8,18 @@ body.gestion {
 body.gestion a { color: var(--zg-accent); text-decoration: none; }
 body.gestion a:hover { color: var(--zg-accent-h); text-decoration: underline; }
 
-.zg-app {
+/* Alert banner (si hay) arriba y la aplicación en el alto restante */
+body.gestion #app {
   display: flex;
+  flex-direction: column;
   height: 100vh;
   height: 100dvh; /* descuenta las barras del navegador móvil */
+}
+.zg-app {
+  position: relative; /* referencia del toast */
+  display: flex;
+  flex: 1;
+  min-height: 0;
   overflow: hidden;
   font-family: var(--font-family-body);
   color: var(--zg-ink);
@@ -192,6 +200,8 @@ body.gestion a:hover { color: var(--zg-accent-h); text-decoration: underline; }
 .sb__section--nav { padding-top: var(--spacing-md); }
 .sb__section-sep { height: 1px; margin: var(--spacing-x-sm) var(--spacing-sm); background: var(--zg-sec-line); flex-shrink: 0; }
 .sb__collapsed-gap { height: 22px; }
+/* Aire entre el buscador y el primer ítem (P3, sin encabezado) */
+.sb__search-gap { height: var(--spacing-big); flex-shrink: 0; }
 
 .sb__nav {
   display: flex;

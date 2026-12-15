@@ -48,13 +48,15 @@
     ['conval', 'Registro de Convalidaciones Internas'],
     ['preMat', 'Pre Matrícula'],
     ['perm', 'Registro de Permisos de Matrícula'],
+    ['distSec', 'Distribución entre secciones'],
+    ['distGrp', 'Distribución entre grupos'],
     ['cambioHor', 'Cambio de Horario/Frecuencia'],
   ];
 
   /**
    * Submódulos desplegables de la sección MATRÍCULA (debajo de «Matrícula»).
-   * items: [id, etiqueta]. Consultas replica el sistema actual; en GUPTA, R.Académicos y
-   * Reportes las opciones están por definir (reemplazar cuando se tenga la lista real).
+   * items: [id, etiqueta]. Consultas replica el sistema actual; en GUPTA y R.Académicos
+   * las opciones están por definir (reemplazar cuando se tenga la lista real).
    */
   App.data.matSubmodulos = [
     { id: 'gupta', label: 'GUPTA', icon: 'building', items: [['gupta-pend', 'Por definir']] },
@@ -69,13 +71,39 @@
         ['cons-prg', 'Programas en Ejecución con Retiro'],
       ],
     },
-    { id: 'rep', label: 'Reportes', icon: 'chat-arrow-grow', items: [['rep-pend', 'Por definir']] },
+  ];
+
+  /** Submódulos simulados de la sección DESCUENTOS (opciones de ejemplo). */
+  App.data.descSubmodulos = [
+    {
+      id: 'desc', label: 'Descuentos', icon: 'gDesc', items: [
+        ['desc-reg', 'Registro de descuentos'],
+        ['desc-tip', 'Tipos de descuento'],
+        ['desc-asig', 'Asignación por alumno'],
+      ],
+    },
+    {
+      id: 'benef', label: 'Beneficios', icon: 'gBenef', items: [
+        ['benef-bec', 'Becas'],
+        ['benef-conv', 'Convenios corporativos'],
+        ['benef-asig', 'Asignación de beneficios'],
+      ],
+    },
+  ];
+
+  /** Submódulos simulados de la sección PROGRAMACIÓN, debajo de «Programación» (opciones de ejemplo). */
+  App.data.progSubmodulos = [
+    {
+      id: 'rep', label: 'Reportes', icon: 'chart', items: [
+        ['rep-ocup', 'Ocupación por sección'],
+        ['rep-doc', 'Carga horaria docente'],
+        ['rep-av', 'Avance de programación'],
+      ],
+    },
   ];
 
   /** Opciones del submódulo Interface (sección MATRÍCULA del menú lateral). */
   App.data.intItems = [
     ['intUpd', 'Actualización de Interface'],
-    ['distGrp', 'Distribución entre grupos'],
-    ['distSec', 'Distribución entre secciones'],
   ];
 })();
