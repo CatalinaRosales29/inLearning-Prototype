@@ -94,7 +94,7 @@
   cursor: pointer;
 }
 
-/* Botones de ícono en tablas */
+/* Botones de la columna ACCIONES: estándar único de todas las tablas (App.ui.accion) */
 .icon-btn {
   width: 34px;
   height: 34px;
@@ -106,11 +106,21 @@
   cursor: pointer;
   flex-shrink: 0;
 }
-.icon-btn--sm { width: 32px; height: 32px; }
 .icon-btn--blue { background: var(--color-info-surface); color: var(--color-info-main); }
 .icon-btn--blue:hover { background: var(--color-info-main); color: var(--color-white); }
+.icon-btn--indigo { background: var(--color-indigo-50); color: var(--color-indigo-500); }
+.icon-btn--indigo:hover { background: var(--color-indigo-500); color: var(--color-white); }
 .icon-btn--red { background: var(--color-error-surface); color: var(--color-error-main); }
 .icon-btn--red:hover { background: var(--color-error-main); color: var(--color-white); }
+.icon-btn--amber { background: var(--color-orange-50); color: var(--color-orange-500); }
+.icon-btn--amber:hover { background: var(--color-orange-500); color: var(--color-white); }
+.icon-btn--green { background: var(--color-success-surface); color: var(--color-success-optional); }
+.icon-btn--green:hover { background: var(--color-success-optional); color: var(--color-white); }
+.icon-btn--gray { background: var(--color-gray-200); color: var(--color-gray-600); }
+.icon-btn--gray:hover { background: var(--color-gray-600); color: var(--color-white); }
+.icon-btn:focus-visible { outline: 2px solid var(--color-info-main); outline-offset: 2px; }
+.icon-btn:disabled,
+.icon-btn:disabled:hover { background: var(--color-gray-100); color: var(--color-gray-400); cursor: not-allowed; }
 
 /* Botón de cierre (X) de modales y paneles */
 .close-btn {
@@ -165,8 +175,7 @@
 @media (max-width: 1023px), (pointer: coarse) {
   .btn,
   .btn--sm { height: auto; min-height: 44px; }
-  .icon-btn,
-  .icon-btn--sm { width: 40px; height: 40px; }
+  .icon-btn { width: 40px; height: 40px; }
   .close-btn,
   .close-btn--sm { width: 44px; height: 44px; }
   .segmented__btn,
@@ -175,7 +184,6 @@
 }
 
 @media (max-width: 767px) {
-  .icon-btn,
-  .icon-btn--sm { width: 44px; height: 44px; }
+  .icon-btn { width: 44px; height: 44px; }
   .btn { padding-top: var(--spacing-x-sm); padding-bottom: var(--spacing-x-sm); white-space: normal; }
 }

@@ -53,12 +53,7 @@
   text-wrap: pretty;
 }
 
-/* Tarjeta contenedora de módulo */
-.module-card {
-  border: 1px solid var(--zg-line);
-  border-radius: 14px;
-  background: var(--color-white);
-}
+/* Tarjeta contenedora de módulo: su superficie está en surface.css */
 .module-card--clip { overflow: clip; }
 .module-card--hidden { overflow: hidden; }
 
@@ -141,7 +136,7 @@
   margin-top: var(--spacing-big);
   padding: var(--spacing-md) var(--spacing-big);
   border: 1px solid var(--zg-line);
-  border-radius: 14px;
+  border-radius: var(--surface-radius);
   background: var(--color-white);
   box-shadow: 0 6px 20px var(--color-alpha-black-16);
 }

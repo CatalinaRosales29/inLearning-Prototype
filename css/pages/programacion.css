@@ -1,5 +1,5 @@
 /* Programación: Promociones, Secciones y Horarios + modal de promoción */
-.filters { display: flex; gap: var(--spacing-sm); margin-top: var(--spacing-x-big); flex-wrap: wrap; }
+.filters { display: flex; gap: var(--spacing-sm); margin-top: var(--spacing-x-big); padding: var(--spacing-md) var(--spacing-big); flex-wrap: wrap; }
 .filters--end { align-items: flex-end; }
 .filters--gap16 { gap: var(--spacing-md); }
 .filters__w200 { width: 200px; }
@@ -28,7 +28,6 @@
 .td-pr12 { padding-right: var(--spacing-sm); }
 .td-pr16 { padding-right: var(--spacing-md); }
 .td-pr20 { padding-right: var(--spacing-big); }
-.row-actions { display: flex; gap: var(--spacing-xx-sm); justify-content: center; }
 
 .sec-cell { padding: var(--spacing-md) var(--spacing-big); display: flex; flex-direction: column; gap: var(--spacing-xx-sm); }
 .sec-cell__code { font: var(--text-md-semibold); letter-spacing: var(--letter-spacing-text-md); }
@@ -65,7 +64,7 @@
 }
 
 @media (max-width: 767px) {
-  .filters { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: var(--spacing-big); }
+  .filters { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: var(--spacing-big); padding: var(--spacing-md); }
   .filters--end { grid-template-columns: minmax(0, 1fr); }
   .filters__w200,
   .filters__w260 { width: auto; }

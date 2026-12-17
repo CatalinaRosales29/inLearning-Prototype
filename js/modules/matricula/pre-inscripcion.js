@@ -240,22 +240,19 @@
   function confirmDialog(pi, v) {
     if (!pi.confirm) return '';
     const item = (k, val) => '<div class="confirm__row"><dt>' + k + '</dt><dd>' + esc(val) + '</dd></div>';
-    return (
-      '<div class="backdrop" data-key="pi-confirm"><div class="confirm confirm--wide" role="alertdialog" aria-modal="true" aria-labelledby="pi-cq" aria-describedby="pi-cd">' +
-      '<span class="confirm__icon">' + App.icon('question', 28) + '</span>' +
-      '<div class="confirm__text"><span id="pi-cq" class="confirm__title">¿Registrar la pre-matrícula?</span>' +
-      '<span id="pi-cd" class="confirm__desc">Revisa el resumen antes de confirmar.</span></div>' +
-      '<dl class="confirm__summary">' +
-      item('Alumno', v.alumno.codigo + ' - ' + v.alumno.nombre) +
-      item('Promoción', v.promo.id) +
-      item('Sección', v.sec[0] + ' · ' + v.sec[3]) +
-      item('Cursos', String(v.cursosSel.length)) +
-      item('Condición de pago', v.f.cond + (v.nCuotas > 1 ? ' · ' + v.nCuotas + ' cuotas' : '')) +
-      item('Total a pagar', money(v.total)) +
-      '</dl>' +
-      '<div class="confirm__actions"><button type="button" class="btn btn--secondary" data-click="pi.confirmNo">Cancelar</button>' +
-      '<button type="button" class="btn btn--primary" data-click="pi.run">Confirmar</button></div></div></div>'
-    );
+    return App.ui.dialogo({
+      key: 'pi-confirm', tipo: 'marca', icon: 'question', ancho: true, titulo: '¿Registrar la pre-matrícula?',
+      desc: '<strong>' + esc(v.alumno.nombre) + '</strong>&nbsp;· ' + esc(v.alumno.codigo),
+      nota: 'Revisa el resumen antes de confirmar.',
+      extra: '<dl class="confirm__summary">' +
+        item('Promoción', v.promo.id) +
+        item('Sección', v.sec[0] + ' · ' + v.sec[3]) +
+        item('Cursos', String(v.cursosSel.length)) +
+        item('Condición de pago', v.f.cond + (v.nCuotas > 1 ? ' · ' + v.nCuotas + ' cuotas' : '')) +
+        item('Total a pagar', money(v.total)) +
+        '</dl>',
+      no: ['Cancelar', 'pi.confirmNo'], si: ['Confirmar', 'pi.run'],
+    });
   }
 
   function render(s) {

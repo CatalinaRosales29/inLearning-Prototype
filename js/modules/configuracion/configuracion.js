@@ -1,5 +1,5 @@
 /**
- * Configuración › Formularios: estilo de color, tipografía, navegación,
+ * Configuración › Formularios: estilo de color, estilo de contenedores, navegación
  * y variante del formulario de permisos («Volver a la malla» está fijo en el navbar como «Malla»).
  * Cada preferencia se guarda en localStorage (como en el diseño).
  * En Angular: ConfiguracionComponent + PreferenciasService.
@@ -16,6 +16,7 @@
   /** Definición de cada preferencia: [id, etiqueta, descripción, opciones, valor(s), acción]. */
   const PREFS = [
     ['color-ui', 'Estilo de color', 'Colores sólidos y planos, o la versión con degradados y luces. La paleta es la misma en ambos.', 'flat=Colores sólidos|grad=Con degradados', (s) => (s.flat ? 'flat' : 'grad'), 'cfg.color'],
+    ['cont-ui', 'Estilo de contenedores', 'Aplica o quita la sombra en las tarjetas, paneles y tablas de todas las vistas del sistema.', 'con=Con sombras|sin=Sin sombras', (s) => (s.sombras ? 'con' : 'sin'), 'cfg.sombras'],
     ['nav-ui', 'Navegación', 'Propuesta 1: módulos en la barra superior. Propuesta 2: módulos en una barra de íconos a la izquierda que controla el menú lateral. Menú lateral único: todos los módulos y sus opciones en el mismo menú lateral.', 'p1=Propuesta 1|p2=Propuesta 2|p3=Menú lateral único', (s) => s.navMode, 'cfg.nav'],
   ];
 
@@ -66,6 +67,12 @@
       save(K.flat, v ? '1' : '0');
       store().set({ flat: v });
       ok(v ? 'Colores sólidos aplicados' : 'Degradados aplicados');
+    },
+    'cfg.sombras': (ctx) => {
+      const v = ctx.value === 'con';
+      save(K.sombras, v ? '1' : '0');
+      store().set({ sombras: v });
+      ok(v ? 'Contenedores con sombras' : 'Contenedores sin sombras');
     },
     'cfg.nav': (ctx) => {
       const v = ctx.value;

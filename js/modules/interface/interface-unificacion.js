@@ -162,15 +162,12 @@
 
   function confirmDialog(iu, v) {
     if (!iu.confirm) return '';
-    return (
-      '<div class="backdrop" data-key="iu-confirm"><div class="confirm" role="alertdialog" aria-modal="true" aria-labelledby="iu-cq" aria-describedby="iu-cd">' +
-      '<span class="confirm__icon">' + App.icon('question', 28) + '</span>' +
-      '<div class="confirm__text"><span id="iu-cq" class="confirm__title">¿Ejecutar la unificación de cuotas?</span>' +
-      '<span id="iu-cd" class="confirm__desc">Las cuotas ' + listaNum(v.marcadas.map((c) => c.n)) + ' de ' + esc(v.alumno.nombre) +
-      ' se unificarán en una sola cuota de ' + money(v.total) + ' con vencimiento ' + esc(v.vencMin) + '.</span></div>' +
-      '<div class="confirm__actions"><button type="button" class="btn btn--secondary" data-click="iu.confirmNo">No</button>' +
-      '<button type="button" class="btn btn--primary" data-click="iu.run">Sí, unificar</button></div></div></div>'
-    );
+    return App.ui.dialogo({
+      key: 'iu-confirm', tipo: 'marca', icon: 'question', titulo: '¿Ejecutar la unificación de cuotas?',
+      desc: '<strong>' + esc(v.alumno.nombre) + '</strong>',
+      nota: 'Las cuotas ' + listaNum(v.marcadas.map((c) => c.n)) + ' se unificarán en una sola de ' + money(v.total) + ' con vencimiento ' + esc(v.vencMin) + '.',
+      no: ['No', 'iu.confirmNo'], si: ['Sí, unificar', 'iu.run'],
+    });
   }
 
   function render(s) {

@@ -8,6 +8,7 @@
 
   App.KEYS = {
     flat: 'zegel.ui.flat',
+    sombras: 'zegel.ui.sombras',
     navMode: 'zegel.ui.navMode',
     formVariant: 'zegel.permisos.formVariant',
   };

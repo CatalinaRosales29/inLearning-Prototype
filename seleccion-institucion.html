@@ -10,6 +10,7 @@
   <link rel="stylesheet" href="css/base/colors.css">
   <link rel="stylesheet" href="css/base/spacing.css">
   <link rel="stylesheet" href="css/base/typography.css">
+  <link rel="stylesheet" href="css/components/ingreso.css">
   <link rel="stylesheet" href="css/pages/seleccion.css">
 </head>
 <body class="sel">
@@ -28,7 +29,6 @@
           <img class="sel-head__logo" src="assets/img/inlearning-logo.png" alt="inLearning">
           <div class="sel-head__spacer"></div>
           <a class="sel-dir" href="gestion-academica.html" title="Dashboard de dirección" aria-label="Dashboard de dirección"><i data-icon="bento" data-size="17"></i><span class="sel-dir__text">Dashboard de dirección</span></a>
-          <div class="sel-bell"><i data-icon="bellAlt" data-size="18"></i><div class="sel-bell__badge">3</div></div>
           <div class="sel-vsep"></div>
           <div class="sel-user" id="sel-user" role="button" tabindex="0" aria-haspopup="menu" aria-expanded="false">
             <div class="sel-user__avatar" id="sel-avatar"></div>
@@ -40,6 +40,7 @@
             <div class="sel-menu" role="menu">
               <!-- En móvil el nombre y el perfil pasan del encabezado a este menú -->
               <div class="sel-menu__who"><span class="sel-menu__name" id="sel-menu-name"></span><span class="sel-menu__role" id="sel-menu-role"></span></div>
+              <button type="button" class="sel-menu__item" role="menuitem" id="sel-config"><i data-icon="gear" data-size="17"></i>Configuración</button>
               <button type="button" class="sel-menu__item" role="menuitem" id="sel-logout"><i data-icon="logoutAlt" data-size="17"></i>Cerrar sesión</button>
             </div>
           </div>
@@ -54,7 +55,7 @@
       </div>
     </div>
 
-    <!-- Transiciones de ingreso (una por institución) -->
+    <!-- Transiciones de ingreso (una por institución y la de inLearning) -->
     <div id="sel-overlays"></div>
   </div>
 
@@ -64,6 +65,7 @@
   <script src="js/core/storage.js"></script>
   <script src="js/data/accesos.mock.js"></script>
   <script src="js/core/access.js"></script>
+  <script src="js/components/ingreso.js"></script>
   <script src="js/pages/seleccion.js"></script>
 </body>
 </html>

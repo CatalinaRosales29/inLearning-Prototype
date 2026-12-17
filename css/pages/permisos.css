@@ -122,7 +122,6 @@
 .perm-first { font: var(--text-md-regular); letter-spacing: var(--letter-spacing-text-md); }
 .perm-more { font: var(--text-sm-semibold); letter-spacing: var(--letter-spacing-text-sm); color: var(--zg-accent); }
 .perm-actions-cell { padding-right: var(--spacing-big); }
-.row-actions { display: flex; gap: var(--spacing-xx-sm); justify-content: center; }
 .filter-pop__foot .btn { padding: 0 var(--spacing-md); }
 
 /* ================================================================== */
@@ -322,8 +321,6 @@
 .reg-meta__value { font: var(--text-md-semibold); letter-spacing: var(--letter-spacing-text-md); }
 .wp-grid { display: grid; grid-template-columns: 260px minmax(0, 1fr); gap: var(--spacing-x-big); margin-top: var(--spacing-x-big); align-items: start; }
 .wp-steps {
-  border: 1px solid var(--zg-line);
-  border-radius: 14px;
   padding: var(--spacing-sm);
   display: flex;
   flex-direction: column;
@@ -614,12 +611,14 @@
 .sec-stack { display: flex; flex-direction: column; gap: var(--spacing-md); min-width: 0; }
 .sec-card {
   border: 1px solid var(--zg-line);
-  border-radius: 14px;
+  border-radius: var(--surface-radius);
   background: var(--color-white);
   overflow: clip;
   transition: border-color 0.25s ease;
 }
 .sec-card.is-err { border-color: var(--color-error-border); }
+/* En página la tarjeta no tiene borde: el error se marca con outline */
+.sp-grid .sec-card.is-err { outline: 1px solid var(--color-error-border); }
 .sec-head {
   display: flex;
   align-items: center;
@@ -692,7 +691,7 @@
 
 /* Página con secciones + resumen */
 .sp-grid { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: var(--spacing-x-big); margin-top: var(--spacing-x-big); align-items: start; }
-.sum { position: sticky; top: 16px; border: 1px solid var(--zg-line); border-radius: 14px; background: var(--color-white); overflow: hidden; }
+.sum { position: sticky; top: 16px; overflow: hidden; }
 .sum__body { padding: var(--spacing-big) var(--spacing-big); display: flex; flex-direction: column; gap: var(--spacing-md); }
 .sum__rows { display: flex; flex-direction: column; gap: var(--spacing-x-sm); }
 .sum__row { display: flex; justify-content: space-between; gap: var(--spacing-sm); font: var(--text-sm-regular); letter-spacing: var(--letter-spacing-text-sm); }

@@ -65,17 +65,13 @@
 .dash-bento--oferta { grid-template-columns: minmax(0, 1fr) 300px; }
 .dash-cell { min-width: 0; }
 
-/* Tarjeta base */
+/* Tarjeta base (superficie en components/surface.css) */
 .dcard {
-  background: var(--color-white);
-  border-radius: 6px;
-  box-shadow: 0 4px 10px 0 var(--color-alpha-black-24);
   min-width: 0;
   padding: var(--spacing-x-big) var(--spacing-x-big) var(--spacing-big);
 }
 .dcard--fill { height: 100%; box-sizing: border-box; }
 .dcard--embudo { flex: 1; padding: var(--spacing-big); }
-.dcard--prod { padding: var(--spacing-x-big); }
 .dcard--llenarse { padding: var(--spacing-x-big) var(--spacing-x-big) var(--spacing-md); }
 .dcard--mod { padding: var(--spacing-x-big) var(--spacing-x-big) var(--spacing-md); }
 .dcard--mt { margin-top: var(--spacing-big); }
@@ -96,10 +92,7 @@
   display: flex;
   flex-direction: column;
   gap: var(--spacing-md);
-  background: var(--color-white);
-  border-radius: 6px;
   padding: var(--spacing-big);
-  box-shadow: 0 4px 10px 0 var(--color-alpha-black-24);
   min-width: 0;
 }
 .kpi__glow {
@@ -247,7 +240,34 @@
 /* Embudo */
 .ring { position: relative; width: 184px; height: 184px; margin: var(--spacing-big) auto 0; }
 .ring svg { display: block; overflow: visible; }
-.ring__arc { transition: stroke-dasharray 0.4s ease; }
+.ring__arc {
+  transition: stroke-dasharray 0.4s ease, stroke-width 0.2s ease;
+  /* Entrada: cada etapa se dibuja al terminar la anterior (--i: orden) */
+  animation: ringDraw 0.55s cubic-bezier(0.33, 0, 0.2, 1) calc(0.15s + var(--i) * 0.5s) backwards;
+}
+.ring__arc.is-on { stroke-width: 13; }
+@keyframes ringDraw {
+  0% { stroke-dasharray: 0 600; opacity: 0; }
+  10% { opacity: 1; }
+}
+/* Zona sensible: cubre el arco y la separación entre anillos */
+.ring__hit { fill: none; stroke: transparent; stroke-width: 15; pointer-events: stroke; cursor: pointer; outline: none; -webkit-tap-highlight-color: transparent; }
+.ring__tip {
+  bottom: auto;
+  transform: translate(-50%, 14px);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.2s ease, visibility 0s linear 0.2s;
+}
+.ring__tip.is-up { transform: translate(-50%, calc(-100% - 14px)); }
+.ring__tip.is-on { opacity: 1; visibility: visible; transition: opacity 0.15s ease; }
+.ring__tip .legend-row__dot { flex-shrink: 0; }
+.ring__tip .chart-tip__title { font: var(--text-sm-semibold); color: var(--color-gray-900); }
+@media (prefers-reduced-motion: reduce) {
+  .ring__arc { animation: none; transition: none; }
+  .ring__tip,
+  .ring__tip.is-on { transition: none; }
+}
 .ring__center {
   position: absolute;
   inset: 0;
@@ -274,6 +294,8 @@
   border-top: 1px solid var(--color-gray-200);
 }
 .legend-row--mod { grid-template-columns: 10px minmax(0, 1fr) auto 36px; padding: var(--spacing-x-sm) 0; }
+.legend-row.is-on .legend-row__name,
+.legend-row.is-on .legend-row__pct { color: var(--color-gray-900); font-weight: var(--font-weight-semibold); }
 .legend-row__dot { width: 8px; height: 8px; border-radius: 50%; }
 .legend-row--mod .legend-row__dot { border-radius: 2px; }
 .legend-row__name { font: var(--text-sm-regular); letter-spacing: var(--letter-spacing-text-sm); color: var(--color-gray-600); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -295,17 +317,21 @@
 .pag-sum__nums { display: flex; align-items: baseline; gap: var(--spacing-x-sm); }
 .pag-sum__value { font: var(--text-h5-bold); letter-spacing: var(--letter-spacing-h5); color: var(--color-gray-900); font-variant-numeric: tabular-nums; }
 .pag-sum__pct { font: var(--text-sm-regular); letter-spacing: var(--letter-spacing-text-sm); color: var(--color-gray-500); font-variant-numeric: tabular-nums; }
-.vbars { display: flex; gap: var(--spacing-big); margin-top: var(--spacing-big); padding: 0 var(--spacing-xx-sm); border-bottom: 1px solid var(--color-gray-200); }
+/* --pp: alto del gráfico; en dos columnas crece para igualar a «Cuentas por cobrar» */
+.vbars { --pp: 140px; display: flex; gap: var(--spacing-big); margin-top: var(--spacing-big); padding: 0 var(--spacing-xx-sm); border-bottom: 1px solid var(--color-gray-200); }
 .vbars__col {
   position: relative;
   flex: 1;
   min-width: 0;
-  height: 180px;
+  height: calc(var(--pp) + 40px);
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: flex-end;
   gap: var(--spacing-x-sm);
+}
+@media (min-width: 1200px) {
+  .vbars { --pp: 250px; }
 }
 .vbars__pct { font: var(--text-sm-semibold); letter-spacing: var(--letter-spacing-text-sm); color: var(--color-gray-600); font-variant-numeric: tabular-nums; }
 .vbars__stack {
@@ -321,28 +347,83 @@
 .vbars__labels { display: flex; gap: var(--spacing-big); padding: var(--spacing-x-sm) var(--spacing-xx-sm) 0; }
 .vbars__label { flex: 1; min-width: 0; text-align: center; font: var(--text-sm-regular); letter-spacing: var(--letter-spacing-text-sm); color: var(--color-gray-500); }
 
-/* Deudas */
+/* Cuentas por cobrar por producto (tarjeta y listado completo).
+   «Estudiantes matriculados por producto» reutiliza dcard--deu, deu-foot y deu-modal. */
+.deu--ve { --deu-c: #dc2626; }
+.deu--pv { --deu-c: #d97706; }
+.deu-legend { display: flex; flex-wrap: wrap; gap: var(--spacing-xx-sm) var(--spacing-md); }
+.deu-legend__item { display: flex; align-items: center; gap: var(--spacing-x-sm); font: var(--text-sm-regular); letter-spacing: var(--letter-spacing-text-sm); color: var(--color-gray-500); }
+.deu-legend__item::before { content: ''; width: 8px; height: 8px; border-radius: 50%; background: var(--deu-c); }
 .deu-total { display: flex; align-items: baseline; gap: var(--spacing-x-sm); margin-top: var(--spacing-md); }
 .deu-total__value { font: var(--text-h4-bold); letter-spacing: var(--letter-spacing-h4); color: var(--color-gray-900); font-variant-numeric: tabular-nums; }
 .deu-total__label { font: var(--text-sm-regular); letter-spacing: var(--letter-spacing-text-sm); color: var(--color-gray-500); }
-.deu-rows { display: flex; flex-direction: column; gap: var(--spacing-md); margin-top: var(--spacing-md); }
-.deu-row { display: flex; flex-direction: column; gap: var(--spacing-x-sm); }
-.deu-row__top { display: flex; align-items: baseline; justify-content: space-between; gap: var(--spacing-sm); }
-.deu-row__name { font: var(--text-sm-regular); letter-spacing: var(--letter-spacing-text-sm); color: var(--color-gray-700); min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.deu-row__nums { flex-shrink: 0; display: flex; align-items: baseline; gap: var(--spacing-x-sm); font-variant-numeric: tabular-nums; }
-.deu-row__value { font: var(--text-md-bold); letter-spacing: var(--letter-spacing-text-md); color: var(--color-gray-900); }
-.deu-row__pct { width: 32px; text-align: right; font: var(--text-sm-regular); letter-spacing: var(--letter-spacing-text-sm); color: var(--color-gray-500); }
-.hbar { display: block; height: 8px; border-radius: 4px; background: var(--color-gray-100); overflow: hidden; }
-.hbar__fill {
-  display: block;
-  height: 100%;
-  border-radius: 4px;
-  background: var(--zg-g-deu, linear-gradient(90deg, var(--zg-c2) 0%, var(--zg-c3) 100%));
-  transition: width 0.3s;
+
+.dcard--deu { --deu-x: var(--spacing-x-big); display: flex; flex-direction: column; padding-bottom: 0; }
+/* Alto fijo: el quinto producto asoma bajo el degradado e invita a desplazarse */
+.deu-view { container-type: inline-size; position: relative; height: 312px; margin: var(--spacing-md) calc(var(--deu-x) * -1) 0 0; }
+.deu-view::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: var(--deu-x); /* no cubre la barra de desplazamiento */
+  bottom: 0;
+  height: 40px;
+  background: linear-gradient(180deg, transparent 0%, var(--surface-bg) 100%);
+  pointer-events: none;
+}
+.deu-scroll { height: 100%; box-sizing: border-box; overflow: hidden auto; padding-bottom: 32px; }
+/* Ancho medido sin la barra de desplazamiento: los montos quedan a ras del selector */
+.deu-scroll .deu-rows { width: calc(100cqw - var(--deu-x)); }
+.deu-scroll,
+.pm-scroll,
+.deu-modal__body { scrollbar-width: thin; scrollbar-color: var(--color-gray-300) transparent; outline: none; }
+.deu-scroll:focus-visible,
+.pm-scroll:focus-visible,
+.deu-modal__body:focus-visible { box-shadow: inset 0 0 0 2px var(--zg-tint2); }
+.deu-foot {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--spacing-sm);
+  margin: auto calc(var(--deu-x) * -1) 0;
+  padding: var(--spacing-sm) var(--deu-x);
+  border-top: 1px solid var(--color-gray-200);
+  font: var(--text-sm-regular);
+  letter-spacing: var(--letter-spacing-text-sm);
+  color: var(--color-gray-500);
 }
 
-/* Estudiantes por producto */
-.prod-head { margin-bottom: var(--spacing-x-big); }
+.deu-rows { display: flex; flex-direction: column; gap: var(--spacing-md); margin: 0; padding: 0; list-style: none; }
+/* Columna de montos de ancho fijo: todas las pistas miden lo mismo y las barras son comparables */
+.deu-row { display: grid; grid-template-columns: minmax(0, 1fr) 76px; align-items: center; column-gap: var(--spacing-sm); font-variant-numeric: tabular-nums; }
+.deu-row__name { font: var(--text-sm-regular); letter-spacing: var(--letter-spacing-text-sm); color: var(--color-gray-700); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.deu-row__value { font: var(--text-md-bold); letter-spacing: var(--letter-spacing-text-md); font-variant-numeric: tabular-nums; color: var(--color-gray-900); text-align: right; white-space: nowrap; }
+.deu-row__track { height: 6px; border-radius: 3px; background: #f3f4f6; }
+.deu-row__bar { display: block; height: 100%; min-width: 6px; border-radius: 3px; background: var(--deu-c); transition: width 0.3s; }
+.deu-row__sub { font: var(--text-sm-regular); font-size: 12px; line-height: 16px; letter-spacing: var(--letter-spacing-text-sm); font-variant-numeric: tabular-nums; color: var(--color-gray-700); text-align: right; white-space: nowrap; }
+
+.deu-modal { width: 640px; max-height: min(100%, 760px); display: flex; flex-direction: column; overflow: hidden; outline: none; }
+.deu-modal__sum { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--spacing-x-sm) var(--spacing-md); padding: var(--spacing-md) var(--spacing-x-big); }
+.deu-modal__sum .deu-total { margin: 0; }
+.deu-modal__body { flex: 1; min-height: 0; overflow-y: auto; padding: 0 var(--spacing-x-big) var(--spacing-x-big); }
+
+/* Estudiantes matriculados por producto (tarjeta y listado completo) */
+.pm-view { container-type: inline-size; margin: var(--spacing-md) calc(var(--deu-x) * -1) var(--spacing-md) 0; }
+/* Alto fijo de cinco filas: los demás productos se ven al desplazarse y la tarjeta no crece */
+.pm-scroll { --pm-h: 40px; height: calc(var(--pm-h) * 5); overflow: hidden auto; }
+/* Ancho medido sin la barra de desplazamiento: las cifras quedan a ras del selector */
+.pm-scroll .pm-rows { width: calc(100cqw - var(--deu-x)); }
+.pm-rows { margin: 0; padding: 0; list-style: none; }
+/* Cifra y porcentaje de ancho fijo: todas las pistas miden lo mismo y las barras son comparables */
+.pm-row { display: grid; grid-template-columns: minmax(0, 170px) minmax(0, 1fr) 46px 36px; align-items: center; column-gap: var(--spacing-sm); height: var(--pm-h, 40px); }
+.pm-row__name { font: var(--text-sm-regular); letter-spacing: var(--letter-spacing-text-sm); color: var(--color-gray-700); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.pm-row__track { height: 12px; border-radius: 6px; background: #f3f4f6; overflow: hidden; }
+.pm-row__bar { display: block; height: 100%; border-radius: 6px; background: var(--zg-c1); transition: width 0.3s; }
+.pm-row__value { font: var(--text-md-bold); letter-spacing: var(--letter-spacing-text-md); font-variant-numeric: tabular-nums; color: var(--color-gray-900); text-align: right; white-space: nowrap; }
+.pm-row__pct { font: var(--text-sm-regular); letter-spacing: var(--letter-spacing-text-sm); font-variant-numeric: tabular-nums; color: var(--color-gray-500); text-align: right; white-space: nowrap; }
+.prod-filter { display: flex; flex-direction: column; gap: var(--spacing-xx-sm); flex-shrink: 0; font: var(--text-sm-regular); letter-spacing: var(--letter-spacing-text-sm); color: var(--color-gray-500); }
+
+/* Matrículas por sede en móvil: barras horizontales */
 .prod-list { display: flex; flex-direction: column; gap: var(--spacing-x-sm); }
 .prod-row {
   display: grid;
@@ -385,17 +466,10 @@
 [data-flat="1"] .prod-row.is-on .prod-row__bar { box-shadow: none; }
 .prod-row__value { text-align: right; font: var(--text-md-semibold); letter-spacing: var(--letter-spacing-text-md); color: var(--color-gray-900); font-variant-numeric: tabular-nums; }
 .prod-row.is-on .prod-row__value { font-weight: var(--font-weight-bold); color: var(--zg-accent); }
-.prod-total {
-  display: flex;
-  justify-content: space-between;
-  gap: var(--spacing-sm);
-  margin-top: var(--spacing-md);
-  padding-top: var(--spacing-sm);
-  border-top: 1px solid var(--color-gray-200);
-  font: var(--text-sm-regular);
-  letter-spacing: var(--letter-spacing-text-sm);
-  color: var(--color-gray-500);
-}
+.prod-total { font: var(--text-sm-regular); letter-spacing: var(--letter-spacing-text-sm); color: var(--color-gray-500); }
+/* Pie: total y «Mostrando…» apilados a la izquierda, botón en la esquina inferior derecha */
+.dcard .prod-total { margin: auto calc(var(--deu-x) * -1) 0; padding: var(--spacing-sm) var(--deu-x) 0; border-top: 1px solid var(--color-gray-200); }
+.prod-total + .deu-foot { align-items: flex-end; justify-content: space-between; margin-top: 0; padding-top: 0; border-top: none; }
 .prod-total__value { font-weight: var(--font-weight-semibold); color: var(--color-gray-900); font-variant-numeric: tabular-nums; }
 
 /* Matrículas por sede */
@@ -511,9 +585,11 @@
   .dcard--mt { margin-top: var(--spacing-md); }
   .dcard,
   .dcard--embudo,
-  .dcard--prod,
   .dcard--llenarse,
   .dcard--mod { padding: var(--spacing-md); }
+  .dcard--deu { --deu-x: var(--spacing-md); padding-bottom: 0; }
+  .deu-modal__sum { padding: var(--spacing-md); }
+  .deu-modal__body { padding: 0 var(--spacing-md) var(--spacing-md); }
   .dcard__head { flex-direction: column; align-items: stretch; gap: var(--spacing-sm); }
   .dcard__select { width: auto; }
   .mini-seg__btn { flex: 1; }
@@ -531,6 +607,10 @@
 
   .vbars,
   .vbars__labels { gap: var(--spacing-x-sm); }
+  /* Producto y cifras arriba; la barra, a todo el ancho debajo */
+  .pm-scroll { --pm-h: 52px; }
+  .pm-row { grid-template-columns: minmax(0, 1fr) auto 36px; align-content: center; row-gap: var(--spacing-xx-sm); height: 52px; }
+  .pm-row__track { grid-row: 2; grid-column: 1 / -1; height: 8px; }
   .prod-row { grid-template-columns: minmax(0, 1fr) auto; gap: var(--spacing-x-sm) var(--spacing-sm); width: auto; }
   .prod-list { margin: 0 var(--spacing-sm); }
   .prod-row__name { white-space: normal; }

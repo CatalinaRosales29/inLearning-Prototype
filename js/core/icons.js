@@ -153,6 +153,10 @@
   /* Sin equivalente en Figma (íconos anteriores, trazo · viewBox 24)   */
   /* ------------------------------------------------------------------ */
   const SIN_EQUIVALENTE = {
+    /* Encendido (activar / desactivar) */
+    power: { sw: 2, d: '<path d="M12 3v9"/><path d="M17.7 6.3a8 8 0 1 1-11.4 0"/>' },
+    /* Círculo tachado (inactivo o bloqueado) */
+    ban: { sw: 2, d: '<circle cx="12" cy="12" r="8.5"/><path d="m6 6 12 12"/>' },
     /* Insignia con % (Descuentos, menú lateral y barra de íconos) */
     gDesc: { sw: 1.8, d: '<path d="M12 2.8l2.5 1.9 3.1-.3 1.2 2.9 2.7 1.6-.5 3.1.5 3.1-2.7 1.6-1.2 2.9-3.1-.3L12 21.2l-2.5-1.9-3.1.3-1.2-2.9-2.7-1.6.5-3.1-.5-3.1 2.7-1.6 1.2-2.9 3.1.3L12 2.8Z"/><path d="m15 9-6 6M9.2 9.2v.01M14.8 14.8v.01"/>' },
     /* Cupón (Beneficios) */
@@ -165,6 +169,8 @@
     exclamSm: { sw: 3.2, d: '<path d="M12 5.5v8M12 18.5v.01"/>' },
     /* Triángulo de advertencia (Figma solo tiene «triangle» sin «!») */
     warn: { sw: 2, d: '<path d="M10.3 4.2 2.6 17.5A2 2 0 0 0 4.3 20.5h15.4a2 2 0 0 0 1.7-3L13.7 4.2a2 2 0 0 0-3.4 0Z"/><path d="M12 9.5v4M12 17v.01"/>' },
+    /* Descargar (Exportar reporte) */
+    download: { sw: 2, d: '<path d="M12 4v11"/><path d="m7.5 10.5 4.5 4.5 4.5-4.5"/><path d="M4.5 19.5h15"/>' },
     /* Flecha diagonal ↗ (ver detalle en KPIs) */
     arrowUpRight: { sw: 2, d: '<path d="M7 17 17 7"/><path d="M8 7h9v9"/>' },
     /* Grupo de personas (Matrícula, barra de íconos) */

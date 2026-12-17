@@ -28,12 +28,6 @@
     ],
   };
 
-  App.data.notificaciones = [
-    { sede: 'Lima Centro', cod: 'LCE', text: 'DSI-2026II-LCE-I alcanzó el 93% de ocupación.', time: 'Hace 12 min' },
-    { sede: 'San Juan de Lurigancho', cod: 'SJL', text: 'Se asignó docente a la sección ADM-2026II-SJL-II-S02.', time: 'Hace 1 h' },
-    { sede: 'Lima Centro', cod: 'LCE', text: 'La promoción DSI-2027I-LCE-I quedó programada.', time: 'Ayer' },
-  ];
-
   /** Opciones del menú Matrícula: [id, etiqueta]. */
   App.data.matItems = [
     ['capPer', 'Captación por personas'],

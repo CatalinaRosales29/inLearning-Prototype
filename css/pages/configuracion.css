@@ -1,5 +1,5 @@
 /* Configuración › Formularios — preferencias de interfaz */
-.cfg-card { margin-top: var(--spacing-x-big); border: 1px solid var(--zg-line); border-radius: 14px; background: var(--color-white); padding: var(--spacing-big) var(--spacing-x-big); display: flex; align-items: flex-end; justify-content: space-between; gap: var(--spacing-x-big); flex-wrap: wrap; }
+.cfg-card { margin-top: var(--spacing-x-big); padding: var(--spacing-big) var(--spacing-x-big); display: flex; align-items: flex-end; justify-content: space-between; gap: var(--spacing-x-big); flex-wrap: wrap; }
 .cfg-card--split { padding: 0; display: block; overflow: hidden; }
 .cfg-card__head { display: flex; align-items: flex-end; justify-content: space-between; gap: var(--spacing-x-big); padding: var(--spacing-big) var(--spacing-x-big); border-bottom: 1px solid var(--zg-soft); flex-wrap: wrap; }
 .cfg-card__text { min-width: 0; display: flex; flex-direction: column; gap: var(--spacing-xx-sm); }

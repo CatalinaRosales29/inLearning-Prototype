@@ -63,7 +63,7 @@ body.login input::placeholder { color: var(--color-gray-500); font-weight: var(-
 /* Formulario */
 .lg-main { flex: 1; min-width: 0; min-height: 0; display: flex; flex-direction: column; padding: var(--spacing-big) clamp(var(--spacing-x-big), 3vw, var(--spacing-lg)) var(--spacing-sm) clamp(var(--spacing-xxx-big), 4vw, var(--spacing-xx-lg)); }
 .lg-main__logo { height: 48px; display: flex; align-items: center; }
-.lg-main__logo img { height: 40px; width: auto; }
+.lg-main__logo img { height: 60px; width: auto; }
 .lg-main__center { flex: 1; min-height: 0; display: flex; align-items: center; justify-content: center; }
 .lg-form { width: 100%; max-width: 380px; display: flex; flex-direction: column; }
 .lg-form__title { margin: 0; font: var(--text-brand-header-md); letter-spacing: var(--letter-spacing-brand-md); color: var(--color-gray-900); }

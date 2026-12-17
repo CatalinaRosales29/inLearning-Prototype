@@ -66,6 +66,7 @@
         if (s.matItem === 'preInsc') return App.preInscripcion.render(s);
         if (s.matItem === 'distGrp') return App.distribucionGrupos.render(s);
         if (s.matItem === 'cambioHor') return App.cambioHorario.render(s);
+        if (s.matItem === 'cons-ext') return App.retirosAula.render(s);
         return App.matriculaOtra.render(s);
       case 'Interface':
         return App.interfaceUnif.render(s);
@@ -80,7 +81,7 @@
     const nav = App.responsive.vistaNav(s);
     return (
       App.feedback.renderBanner(s) +
-      '<div class="zg-app" data-key="app" data-theme="' + s.theme + '" data-flat="' + (s.flat ? '1' : '0') + '">' +
+      '<div class="zg-app" data-key="app" data-theme="' + s.theme + '" data-flat="' + (s.flat ? '1' : '0') + '" data-sombras="' + (s.sombras ? '1' : '0') + '">' +
       App.rail.render(nav) +
       App.sidebar.render(nav) +
       App.tooltip.render(nav) +
@@ -91,6 +92,7 @@
       '</div></main></div>' +
       App.permisoForm.renderOverlay(s) +
       App.promocionModal.render(s) +
+      App.dashboard.renderOverlay(s) +
       App.permisosLista.deleteDialog(s) +
       App.feedback.renderToast(s) +
       '</div>'
@@ -113,6 +115,11 @@
   App.PSelect.initGlobal();
   paint(store.get());
   if (App.access.denegada) App.feedback.showBanner('No tienes acceso a la institución solicitada. Se abrió ' + App.ctx.instName + '.');
+
+  // ?ir= : enlace directo desde una notificación de Configuración general.
+  let ir = null;
+  try { ir = new URLSearchParams(window.location.search).get('ir'); } catch (e) { /* sin parámetros */ }
+  if (App.data.notificacionesConfig.some((n) => n.inst && n.ir === ir)) store.set(App.nav.itemPatch(ir));
 
   // Al cruzar un punto de corte se cierra el panel de navegación y se vuelve a pintar.
   App.responsive.onChange(() => store.set({ navOpen: false }));

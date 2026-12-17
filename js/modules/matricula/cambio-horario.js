@@ -117,14 +117,14 @@
       '<section class="module-card hf-card hf-work" data-key="hf-work" aria-labelledby="hf-cursos">' +
       '<div class="hf-work__head"><h2 id="hf-cursos" class="card-head__title">Cursos matriculados</h2><span class="hf-work__n">' + v.cursos.length + ' cursos</span></div>' +
       '<div class="tbl-box"><table class="tbl tbl--cells tbl--ancha hf-tbl"><colgroup><col class="hf-col-cod"><col><col class="hf-col-cond"><col class="hf-col-hor"><col class="hf-col-acc"></colgroup>' +
-      '<thead><tr><th>Código</th><th>Curso</th><th>Condición</th><th>Horario y Frecuencia</th><th>Acción</th></tr></thead><tbody>' +
+      '<thead><tr><th>Código</th><th>Curso</th><th>Condición</th><th>Horario y Frecuencia</th><th class="th-acc">Acciones</th></tr></thead><tbody>' +
       v.cursos.map((c) =>
         '<tr class="' + App.cx('tbl__row--line', c.nuevo && 'is-mod') + '" data-key="hf-' + c.id + '">' +
         '<td class="tbl__cell tbl__cell--num">' + c.id + '</td>' +
         '<td class="tbl__cell hf-curso"><span class="hf-curso__name">' + esc(c.nombre) + '</span>' + (c.nuevo ? chip('info', 'Modificado') : '') + '</td>' +
         '<td class="tbl__cell">' + chip(c.cond === 'Regular' ? 'neutral' : 'warning', c.cond) + '</td>' +
         '<td class="tbl__cell">' + horario(c) + '</td>' +
-        '<td class="tbl__cell"><div class="row-actions hf-acc"><button type="button" class="btn btn--secondary btn--sm" id="hf-btn-' + c.id + '" aria-label="Cambiar horario de ' + esc(c.nombre) + '" data-click="hf.abrir:' + c.id + '">Cambiar horario</button></div></td></tr>'
+        '<td class="tbl__cell"><div class="row-actions">' + App.ui.accion('horario', { label: 'Cambiar horario', nombre: c.nombre, click: 'hf.abrir:' + c.id, attrs: ' id="hf-btn-' + c.id + '"' }) + '</div></td></tr>'
       ).join('') +
       '</tbody></table></div></section>'
     );

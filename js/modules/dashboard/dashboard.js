@@ -3,7 +3,7 @@
  * (<app-kpi-card>, <app-ingresos-chart>, <app-embudo>, <app-estado-pagos>, …).
  *
  * Estado propio: dashSede, dashPeriodo, dIncCmp, dIncHov, dPagSede, dPagHov, dDeuSede,
- *                dSedeCar, dSedeHov, dashBar, dashHover.
+ *                dSedeCar, dSedeHov, dProdMod, dEmb, dTodos (listado completo abierto: 'deu' | 'prod').
  */
 (function () {
   'use strict';
@@ -14,8 +14,8 @@
   const num = (n) => Number(n).toLocaleString('en-US');
 
   const C1 = 'var(--zg-c1)';
-  const C2 = 'var(--zg-c2)';
-  const C3 = 'var(--zg-c3)';
+  /** Estado de pagos: colores semánticos del Design System, iguales en todas las instituciones. */
+  const PAGO = { pagado: 'var(--color-success-main)', pendiente: 'var(--color-warning-main)', vencido: 'var(--color-error-main)' };
   const money = (n) => 'S/ ' + num(Math.round(n));
   const kfmt = (n) => (n >= 1000 ? 'S/ ' + (n / 1000).toFixed(2) + ' M' : 'S/ ' + Math.round(n) + 'k');
 
@@ -121,7 +121,7 @@
     return card('dcard--mt',
       head('Ingresos mensuales', 'Recaudación por mes, enero a diciembre', '<div class="mini-seg" role="group" aria-label="Comparar periodos">' + modes + '</div>') +
       '<div class="inc-summary"><span class="inc-total">S/ ' + (t26 / 1000).toFixed(2) + ' M</span>' +
-      '<span class="inc-delta">' + (delta < 0 ? '' : '+') + delta.toFixed(1) + '% vs 2025</span><span class="inc-note">acumulado 2026</span><span class="inc-fill"></span>' +
+      '<span class="inc-delta">' + (delta < 0 ? '' : '+') + delta.toFixed(1) + '% vs 2025</span><span class="inc-fill"></span>' +
       '<span class="legend"><span class="legend__item"><span class="legend__sw legend__sw--bar"></span>2026</span>' +
       (cmp ? '<span class="legend__item"><span class="legend__sw"></span>2025</span>' : '') + '</span></div>' +
       '<div class="inc-chart"><div class="inc-axis" aria-hidden="true">' +
@@ -132,28 +132,61 @@
     );
   }
 
-  function embudo(r0) {
+  /** Anillos del embudo (viewBox 184 × 184): centro y radio de cada etapa. */
+  const EMB = { c: 92, r: (i) => 82 - i * 15 };
+  /** Punto del anillo a `g` grados desde arriba, en sentido horario. */
+  const embPunto = (r, g) => [EMB.c + r * Math.sin((g * Math.PI) / 180), EMB.c - r * Math.cos((g * Math.PI) / 180)];
+  /** Trazo de 0 a `g` grados: solo el tramo con datos responde al cursor. */
+  function embArco(r, g) {
+    const p = (x) => embPunto(r, x).map((n) => n.toFixed(2)).join(' ');
+    const a = ' A' + r + ' ' + r + ' 0 0 1 ';
+    const fin = Math.min(g, 359.9);
+    return 'M' + p(0) + (fin > 180 ? a + p(180) : '') + a + p(fin);
+  }
+
+  /** Detalle de la etapa: se abre hacia afuera del centro para no tapar la conversión. */
+  function embudoTip(rows, hov) {
+    const h = hov || { i: 0, g: 0, on: false };
+    const e = rows[h.i];
+    const p = embPunto(e.r, h.g);
+    const left = Math.round(Math.min(Math.max(p[0], 28), 160));
+    const arriba = h.g <= 90 || h.g >= 270;
+    const top = Math.round(arriba ? Math.min(p[1], 82) : Math.max(p[1], 100)); // libra el texto central
+    return (
+      '<span class="' + App.cx('chart-tip ring__tip', arriba && 'is-up', h.on && 'is-on') + '" aria-hidden="true" style="left:' + left + 'px;top:' + top + 'px">' +
+      '<span class="chart-tip__title chart-tip__row"><span class="legend-row__dot" style="background:' + e.dot + '"></span>' + esc(e.etapa) + '</span>' +
+      '<span class="chart-tip__row">' + e.value + ' personas · ' + e.pct + '</span></span>'
+    );
+  }
+
+  function embudo(s, r0) {
     const d = D();
     const E = d.embudo.map((e, i) => [e[0], r0.embudo[i]]);
     const eMax = E[0][1];
     const rows = E.map((e, i) => {
       const pct = e[1] / eMax;
-      const r = 82 - i * 15;
+      const r = EMB.r(i);
       const C = 2 * Math.PI * r;
-      return { name: e[0], value: num(e[1]), pct: Math.round(pct * 100) + '%', r: r, stroke: d.embudoColores[i], dot: d.embudoPuntos[i], dash: (C * pct - (pct < 1 ? 0.01 : 0)).toFixed(1) + ' ' + C.toFixed(1) };
+      return { name: e[0], etapa: e[0].replace(/^\d+\.\s*/, ''), g: Math.round(pct * 360), value: num(e[1]), pct: Math.round(pct * 100) + '%', r: r, stroke: d.embudoColores[i], dot: d.embudoPuntos[i], dash: (C * pct - (pct < 1 ? 0.01 : 0)).toFixed(1) + ' ' + C.toFixed(1) };
     });
+    const hov = s.dEmb;
+    const on = (i) => !!hov && hov.on && hov.i === i;
     const conv = Math.round((E[E.length - 1][1] / eMax) * 100) + '%';
     return card('dcard--embudo',
       '<h2 class="dcard__title dcard__title--15">Embudo de matrícula</h2><span class="dcard__sub dcard__sub--sm">del lead a la matrícula</span>' +
-      '<div class="dcard__split"><div class="ring"><svg width="184" height="184" viewBox="0 0 184 184" aria-hidden="true"><defs><linearGradient id="zgEmbGrad" x1="0" y1="0" x2="1" y2="1">' +
+      '<div class="dcard__split"><div class="ring"><svg width="184" height="184" viewBox="0 0 184 184" role="group" aria-label="Etapas del embudo de matrícula"><defs><linearGradient id="zgEmbGrad" x1="0" y1="0" x2="1" y2="1">' +
       '<stop offset="0" style="stop-color:var(--zg-g-emb0,var(--zg-acc2))"></stop><stop offset="1" style="stop-color:var(--zg-accent)"></stop></linearGradient></defs>' +
-      rows.map((e) =>
+      rows.map((e, i) =>
         '<circle cx="92" cy="92" r="' + e.r + '" fill="none" stroke-width="10" style="stroke:var(--color-gray-100)"></circle>' +
-        '<circle class="ring__arc" cx="92" cy="92" r="' + e.r + '" fill="none" style="stroke:' + e.stroke + '" stroke-width="10" stroke-linecap="round" stroke-dasharray="' + e.dash + '" transform="rotate(-90 92 92)"></circle>'
+        '<circle class="' + App.cx('ring__arc', on(i) && 'is-on') + '" cx="92" cy="92" r="' + e.r + '" fill="none" style="--i:' + i + ';stroke:' + e.stroke + '" stroke-width="10" stroke-linecap="round" stroke-dasharray="' + e.dash + '" transform="rotate(-90 92 92)"></circle>'
       ).join('') +
-      '</svg><div class="ring__center"><span class="ring__value">' + conv + '</span><span class="ring__label">conversión</span></div></div>' +
+      rows.map((e, i) =>
+        '<path class="ring__hit" d="' + embArco(e.r, e.g) + '" tabindex="0" role="img" aria-label="' + esc(e.etapa + ': ' + e.value + ' personas, ' + e.pct) + '"' +
+        ' data-move="dash.emb" data-click="dash.emb" data-leave="dash.embOut" data-focus="dash.embFoco" data-blur="dash.embOut" data-idx="' + i + '" data-fin="' + e.g + '"></path>'
+      ).join('') +
+      '</svg><div class="ring__center"><span class="ring__value">' + conv + '</span><span class="ring__label">conversión</span></div>' + embudoTip(rows, hov) + '</div>' +
       '<div class="legend-rows">' +
-      rows.map((e) => '<div class="legend-row"><span class="legend-row__dot" style="background:' + e.dot + '" aria-hidden="true"></span><span class="legend-row__name">' + esc(e.name) + '</span><span class="legend-row__value">' + e.value + '</span><span class="legend-row__pct">' + e.pct + '</span></div>').join('') +
+      rows.map((e, i) => '<div class="' + App.cx('legend-row', on(i) && 'is-on') + '"><span class="legend-row__dot" style="background:' + e.dot + '" aria-hidden="true"></span><span class="legend-row__name">' + esc(e.name) + '</span><span class="legend-row__value">' + e.value + '</span><span class="legend-row__pct">' + e.pct + '</span></div>').join('') +
       '</div></div>'
     );
   }
@@ -164,33 +197,32 @@
     const P = resumen(f.sedes).pagos;
     const rows = d.pagos.map((p, i) => ({ m: p[0], mi: p[1], tot: P[i][0] + P[i][1] + P[i][2], pa: P[i][0], pe: P[i][1], ve: P[i][2] }));
     const max = Math.max.apply(null, rows.map((r) => r.tot)) * 1.02;
-    const PP = 140;
     const sPa = rows.reduce((a, r) => a + r.pa, 0);
     const sPe = rows.reduce((a, r) => a + r.pe, 0);
     const sVe = rows.reduce((a, r) => a + r.ve, 0);
     const sT = sPa + sPe + sVe;
-    const sum = [['Pagado', sPa, C3], ['Pendiente', sPe, C2], ['Vencido', sVe, C1]]
+    const sum = [['Pagado', sPa, PAGO.pagado], ['Pendiente', sPe, PAGO.pendiente], ['Vencido', sVe, PAGO.vencido]]
       .map(([label, v, c]) =>
         '<div class="pag-sum__item"><span class="pag-sum__label"><span class="pag-sum__sw" style="background:' + c + '"></span>' + label + '</span>' +
         '<span class="pag-sum__nums"><span class="pag-sum__value">' + kfmt(v) + '</span><span class="pag-sum__pct">' + Math.round((v / sT) * 100) + '%</span></span></div>'
       ).join('');
     const bars = rows.map((r, i) => {
-      const h = Math.round((r.tot / max) * PP);
+      const h = 'var(--pp) * ' + (r.tot / max).toFixed(4);
       const hov = s.dPagHov === i;
       const op = s.dPagHov == null || hov ? 1 : 0.55;
       const tip = hov
-        ? '<span class="chart-tip" style="bottom:' + (h + 34) + 'px"><span class="chart-tip__title">' + d.mesesLargos[r.mi] + ' 2026</span>' +
-          '<span class="chart-tip__row"><span class="chart-tip__sw" style="background:' + C3 + '"></span>Pagado ' + kfmt(r.pa) + '</span>' +
-          '<span class="chart-tip__row"><span class="chart-tip__sw" style="background:' + C2 + '"></span>Pendiente ' + kfmt(r.pe) + '</span>' +
-          '<span class="chart-tip__row"><span class="chart-tip__sw" style="background:' + C1 + '"></span>Vencido ' + kfmt(r.ve) + '</span></span>'
+        ? '<span class="chart-tip" style="bottom:calc(' + h + ' + 34px)"><span class="chart-tip__title">' + d.mesesLargos[r.mi] + ' 2026</span>' +
+          '<span class="chart-tip__row"><span class="chart-tip__sw" style="background:' + PAGO.pagado + '"></span>Pagado ' + kfmt(r.pa) + '</span>' +
+          '<span class="chart-tip__row"><span class="chart-tip__sw" style="background:' + PAGO.pendiente + '"></span>Pendiente ' + kfmt(r.pe) + '</span>' +
+          '<span class="chart-tip__row"><span class="chart-tip__sw" style="background:' + PAGO.vencido + '"></span>Vencido ' + kfmt(r.ve) + '</span></span>'
         : '';
       return (
         '<div class="vbars__col" data-enter="dash.hov:dPagHov" data-leave="dash.unhov:dPagHov" data-click="dash.hov:dPagHov" data-idx="' + i + '">' + tip +
         '<span class="vbars__pct">' + Math.round((r.pa / r.tot) * 100) + '%</span>' +
-        '<span class="vbars__stack" style="height:' + h + 'px;opacity:' + op + '">' +
-        '<span class="vbars__seg" style="height:' + ((r.pa / r.tot) * 100).toFixed(2) + '%;background:' + C3 + '"></span>' +
-        '<span class="vbars__seg" style="height:' + ((r.pe / r.tot) * 100).toFixed(2) + '%;background:' + C2 + ';border-bottom:' + (r.pe > 0 ? '2px solid var(--color-white)' : '0') + '"></span>' +
-        '<span class="vbars__seg" style="height:' + ((r.ve / r.tot) * 100).toFixed(2) + '%;background:' + C1 + ';border-bottom:' + (r.ve > 0 ? '2px solid var(--color-white)' : '0') + '"></span>' +
+        '<span class="vbars__stack" style="height:calc(' + h + ');opacity:' + op + '">' +
+        '<span class="vbars__seg" style="height:' + ((r.pa / r.tot) * 100).toFixed(2) + '%;background:' + PAGO.pagado + '"></span>' +
+        '<span class="vbars__seg" style="height:' + ((r.pe / r.tot) * 100).toFixed(2) + '%;background:' + PAGO.pendiente + ';border-bottom:' + (r.pe > 0 ? '2px solid var(--color-white)' : '0') + '"></span>' +
+        '<span class="vbars__seg" style="height:' + ((r.ve / r.tot) * 100).toFixed(2) + '%;background:' + PAGO.vencido + ';border-bottom:' + (r.ve > 0 ? '2px solid var(--color-white)' : '0') + '"></span>' +
         '</span></div>'
       );
     }).join('');
@@ -202,47 +234,109 @@
     );
   }
 
-  function deudas(s) {
-    const d = D();
+  /** Productos a la vista en cada tarjeta; el resto se ve en el listado completo. */
+  const TOP = 5;
+
+  /** Cuentas por cobrar de la sede elegida en la tarjeta, de mayor a menor deuda. */
+  function deudasVm(s) {
     const f = sedeTarjeta(s, 'dDeuSede');
-    const V = resumen(f.sedes).deudas;
-    const vals = d.deudas.map((x, i) => [x[0], V[i]]).sort((a, b) => b[1] - a[1]);
-    const tot = vals.reduce((a, x) => a + x[1], 0);
-    const max = vals[0][1];
-    return card('',
-      head('Deudas pendientes por carrera', 'Pendiente y vencido', select('dash-deu-sede', 150, f.value, f.opts, 'dash.set:dDeuSede'), 'dcard__head--14') +
-      '<div class="deu-total"><span class="deu-total__value">' + money(Math.round(tot / 100) * 100) + '</span><span class="deu-total__label">por cobrar</span></div>' +
-      '<div class="deu-rows">' +
-      vals.map((x) =>
-        '<div class="deu-row"><div class="deu-row__top"><span class="deu-row__name">' + esc(x[0]) + '</span>' +
-        '<span class="deu-row__nums"><span class="deu-row__value">' + money(Math.round(x[1] / 100) * 100) + '</span><span class="deu-row__pct">' + Math.round((x[1] / tot) * 100) + '%</span></span></div>' +
-        '<span class="hbar"><span class="hbar__fill" style="width:' + ((x[1] / max) * 100).toFixed(1) + '%"></span></span></div>'
-      ).join('') +
-      '</div>'
+    const r = resumen(f.sedes);
+    const rows = D().deudas
+      .map((x, i) => ({ name: x[0], ve: r.deuVencido[i], pv: r.deuPorVencer[i], tot: r.deuVencido[i] + r.deuPorVencer[i] }))
+      .sort((a, b) => b.tot - a.tot);
+    return {
+      f: f, rows: rows,
+      tot: rows.reduce((a, x) => a + x.tot, 0),
+      max: Math.max.apply(null, rows.map((x) => Math.max(x.ve, x.pv))) || 1, // escala común a todas las barras
+    };
+  }
+  const deuLeyenda = () =>
+    '<div class="deu-legend"><span class="deu-legend__item deu--ve">Vencido</span><span class="deu-legend__item deu--pv">Por vencer</span></div>';
+  const deuTotal = (v) =>
+    '<div class="deu-total"><span class="deu-total__value">' + money(v.tot) + '</span><span class="deu-total__label">por cobrar</span></div>';
+  function deuFilas(rows, max) {
+    const barra = (cls, label, n) =>
+      '<span class="deu-row__track" aria-hidden="true"><span class="deu-row__bar ' + cls + '" style="width:' + ((n / max) * 100).toFixed(1) + '%"></span></span>' +
+      '<span class="deu-row__sub" role="img" aria-label="' + label + ': ' + money(n) + '">' + money(n) + '</span>';
+    return '<ul class="deu-rows">' + rows.map((x) =>
+      '<li class="deu-row"><span class="deu-row__name">' + esc(x.name) + '</span><span class="deu-row__value">' + money(x.tot) + '</span>' +
+      barra('deu--ve', 'Vencido', x.ve) + barra('deu--pv', 'Por vencer', x.pv) + '</li>'
+    ).join('') + '</ul>';
+  }
+
+  /** Pie de tarjeta: cuántos productos se ven y botón que abre el listado completo. */
+  const verTodos = (id, top, n) =>
+    '<div class="deu-foot"><span>Mostrando Top ' + top + ' de ' + n + '</span>' +
+    '<button type="button" class="kpi__link" id="' + id + '-ver" title="Ver los ' + n + ' productos" aria-label="Ver los ' + n + ' productos" aria-haspopup="dialog" data-click="dash.verTodos:' + id + '">' +
+    App.icon('arrowUpRight', 14, { sw: 2 }) + '</button></div>';
+
+  function deudas(s) {
+    const v = deudasVm(s);
+    const n = v.rows.length;
+    const top = v.rows.slice(0, TOP);
+    return card('dcard--deu',
+      '<div class="dcard__head"><div class="dcard__titles"><h2 class="dcard__title">Cuentas por cobrar por producto</h2>' + deuLeyenda() + '</div>' +
+      select('dash-deu-sede', 150, v.f.value, v.f.opts, 'dash.set:dDeuSede') + '</div>' +
+      deuTotal(v) +
+      '<div class="deu-view"><div class="deu-scroll" tabindex="0" role="region" aria-label="Productos con mayor deuda">' + deuFilas(top, v.max) + '</div></div>' +
+      verTodos('deu', top.length, n)
     );
   }
 
+  /** Matriculados por producto de la modalidad elegida en la tarjeta, de mayor a menor. */
+  function productosVm(s, r) {
+    // Filtro propio de la tarjeta: no toca los demás gráficos ni los filtros generales.
+    const mods = D().modalidad.map((m) => m[0]);
+    const mi = mods.indexOf(s.dProdMod);
+    const rows = D().carreras.slice(1)
+      .map((c, i) => ({ name: c, n: mi < 0 ? r.carreras[i] : r.carrerasMod[i][mi] }))
+      .sort((a, b) => b.n - a.n);
+    return { mods: mods, mod: mi < 0 ? 'Todas' : mods[mi], rows: rows, tot: rows.reduce((a, x) => a + x.n, 0), max: rows[0].n || 1 };
+  }
+  function prodPct(n, tot) {
+    const p = tot ? (n / tot) * 100 : 0;
+    return n && p < 0.5 ? '<1%' : Math.round(p) + '%';
+  }
+  const prodFilas = (v) =>
+    '<ul class="pm-rows">' + v.rows.map((x) =>
+      '<li class="pm-row"><span class="pm-row__name" title="' + esc(x.name) + '">' + esc(x.name) + '</span>' +
+      '<span class="pm-row__track" aria-hidden="true"><span class="pm-row__bar" style="width:' + ((x.n / v.max) * 100).toFixed(2) + '%"></span></span>' +
+      '<span class="pm-row__value">' + num(x.n) + '</span><span class="pm-row__pct">' + esc(prodPct(x.n, v.tot)) + '</span></li>'
+    ).join('') + '</ul>';
+  const prodTotal = (v) => '<div class="prod-total">Total matriculados: <span class="prod-total__value">' + num(v.tot) + '</span></div>';
+
   function productos(s, r) {
-    const P = D().carreras.slice(1).map((c, i) => [c, r.carreras[i]]);
-    const pMax = Math.max.apply(null, P.map((p) => p[1]));
-    const sel = s.dashBar == null ? P.findIndex((p) => p[1] === pMax) : s.dashBar;
-    const total = num(P.reduce((a, p) => a + p[1], 0));
-    return card('dcard--prod dcard--fill',
-      '<div class="dcard__head prod-head"><div class="dcard__titles"><h2 class="dcard__title">Estudiantes por producto</h2><span class="dcard__sub">matriculados</span></div></div>' +
-      '<div class="prod-list">' +
-      P.map((p, i) => {
-        const on = i === sel;
-        const hov = s.dashHover === i;
-        return (
-          '<button type="button" class="' + App.cx('prod-row', on ? 'is-on' : hov && 'is-hover') + '" aria-pressed="' + on + '" aria-label="' + esc(p[0] + ': ' + num(p[1]) + ' matriculados') + '"' +
-          ' data-click="dash.bar:' + i + '" data-enter="dash.hov:dashHover" data-leave="dash.unhov:dashHover" data-idx="' + i + '">' +
-          '<span class="prod-row__name">' + esc(p[0]) + '</span>' +
-          '<span class="prod-row__track"><span class="prod-row__bar" style="width:' + ((p[1] / pMax) * 100).toFixed(1) + '%"></span></span>' +
-          '<span class="prod-row__value">' + num(p[1]) + '</span></button>'
-        );
-      }).join('') +
-      '</div><div class="prod-total"><span>Total matriculados</span><span class="prod-total__value">' + total + '</span></div>'
+    const v = productosVm(s, r);
+    return card('dcard--deu dcard--fill',
+      '<div class="dcard__head"><div class="dcard__titles"><h2 class="dcard__title">Estudiantes matriculados por producto</h2></div>' +
+      '<label class="prod-filter">Modalidad' + select('dash-prod-mod', 180, v.mod, App.PSelect.options('Todas', v.mods), 'dash.set:dProdMod') + '</label></div>' +
+      '<div class="pm-view"><div class="pm-scroll" tabindex="0" role="region" aria-label="Estudiantes matriculados por producto">' + prodFilas(v) + '</div></div>' +
+      prodTotal(v) + verTodos('prod', Math.min(TOP, v.rows.length), v.rows.length)
     );
+  }
+
+  /** Listado completo de una tarjeta. Se pinta fuera de la página, junto a los demás modales. */
+  function modalTodos(titulo, sub, resumenHtml, filas) {
+    return (
+      '<div class="backdrop" data-key="dash-modal" data-keydown="dash.verTecla"><div class="modal modal--plain deu-modal" id="dash-modal" tabindex="-1" role="dialog" aria-modal="true" aria-labelledby="dash-modal-t">' +
+      '<div class="modal__head"><div class="dcard__titles"><span id="dash-modal-t" class="modal__title">' + esc(titulo) + '</span>' +
+      '<span class="modal__sub">' + esc(sub) + '</span></div>' +
+      '<button type="button" class="close-btn close-btn--sm" title="Cerrar" aria-label="Cerrar" data-click="dash.verCerrar">' + App.icon('close', 18) + '</button></div>' +
+      '<div class="deu-modal__sum">' + resumenHtml + '</div>' +
+      '<div class="deu-modal__body" tabindex="0" role="region" aria-label="Todos los productos">' + filas + '</div></div></div>'
+    );
+  }
+  function renderOverlay(s) {
+    if (s.tab !== 'Dashboard' || !s.dTodos) return '';
+    if (s.dTodos === 'prod') {
+      const p = productosVm(s, resumen(sedesSel(s)));
+      const sede = s.dashSede === 'Todas' ? 'Todas las sedes' : s.dashSede;
+      const mod = p.mod === 'Todas' ? 'Todas las modalidades' : p.mod;
+      return modalTodos('Estudiantes matriculados por producto', p.rows.length + ' productos · ' + sede + ' · ' + mod, prodTotal(p), prodFilas(p));
+    }
+    const v = deudasVm(s);
+    return modalTodos('Cuentas por cobrar por producto', v.rows.length + ' productos · ' + (v.f.value === 'Todas' ? 'Todas las sedes' : v.f.value),
+      deuTotal(v) + deuLeyenda(), deuFilas(v.rows, v.max));
   }
 
   function sedes(s, r) {
@@ -263,7 +357,7 @@
         ).join('') + '</div>'
       : null;
     return card('dcard--fill',
-      head('Matrículas por sede', total + ' matriculados en ' + s.dashPeriodo, select('dash-sede-car', 200, s.dSedeCar || 'Todas', d.carreraOpts, 'dash.set:dSedeCar')) +
+      head('Matrículas por sede', total + ' matriculados en ' + s.dashPeriodo, select('dash-sede-car', 200, s.dSedeCar || 'Todas', App.PSelect.options('Todas=Todas las carreras', d.carreras.slice(1)), 'dash.set:dSedeCar')) +
       (barras || '<div class="sede-bars">' +
       r.sedes.map((x, i) =>
         '<div class="' + App.cx('sede-col', i === hi && 'is-on') + '" data-enter="dash.hov:dSedeHov" data-leave="dash.unhov:dSedeHov" data-idx="' + i + '">' +
@@ -320,7 +414,7 @@
     return (
       '<div class="dash" data-key="dashboard">' +
       hero(s) +
-      '<div class="dash-top"><div class="dash-main">' + kpis(r) + ingresos(s, r) + '</div><aside class="dash-aside">' + embudo(r) + '</aside></div>' +
+      '<div class="dash-top"><div class="dash-main">' + kpis(r) + ingresos(s, r) + '</div><aside class="dash-aside">' + embudo(s, r) + '</aside></div>' +
       '<div class="dash-bento dash-bento--cobranza">' + pagos(s) + deudas(s) + '</div>' +
       '<div class="dash-bento dash-bento--matricula"><div class="dash-cell">' + productos(s, r) + '</div><div class="dash-cell">' + sedes(s, r) + '</div></div>' +
       '<div class="dash-bento dash-bento--oferta"><div class="dash-cell">' + llenarse(r) + '</div><div class="dash-cell">' + modalidad(s, r) + '</div></div>' +
@@ -328,9 +422,54 @@
     );
   }
 
+  function embMostrar(i, g) {
+    const h = store().get().dEmb;
+    if (!h || !h.on || h.i !== i || h.g !== g) store().set({ dEmb: { i: i, g: g, on: true } });
+  }
+  /** Oculta el detalle conservando etapa y posición, para que se desvanezca en su sitio. */
+  function embOcultar(i) {
+    const h = store().get().dEmb;
+    if (h && h.on && (i == null || h.i === i)) store().set({ dEmb: Object.assign({}, h, { on: false }) });
+  }
+  // Táctil: tocar fuera de los segmentos cierra el detalle.
+  document.addEventListener('pointerdown', (e) => {
+    if (e.pointerType !== 'mouse' && !(e.target.closest && e.target.closest('.ring__hit'))) embOcultar();
+  });
+
+  const foco = (id) => requestAnimationFrame(() => { const el = document.getElementById(id); if (el) el.focus(); });
+  /** Cierra el listado completo y devuelve el foco al botón que lo abrió. */
+  function verCerrar() {
+    const id = store().get().dTodos;
+    store().set({ dTodos: null });
+    foco(id + '-ver');
+  }
+
   App.actions.register({
+    'dash.verTodos': (ctx) => {
+      store().set({ dTodos: ctx.arg });
+      foco('dash-modal');
+    },
+    'dash.verCerrar': verCerrar,
+    'dash.verTecla': (ctx) => {
+      if (ctx.ev.key === 'Escape') return verCerrar();
+      if (ctx.ev.key !== 'Tab') return;
+      // El foco no sale del modal: alterna entre «Cerrar» y el listado.
+      const f = document.querySelectorAll('#dash-modal .close-btn, #dash-modal .deu-modal__body');
+      ctx.ev.preventDefault();
+      f[document.activeElement === f[0] ? 1 : 0].focus();
+    },
+    // Cursor o toque sobre un segmento: el detalle sigue el arco en pasos de 10°.
+    'dash.emb': (ctx) => {
+      const b = ctx.el.ownerSVGElement.getBoundingClientRect();
+      const g = (Math.atan2(ctx.ev.clientX - b.left - b.width / 2, b.top + b.height / 2 - ctx.ev.clientY) * 180) / Math.PI;
+      embMostrar(Number(ctx.data.idx), (Math.round(g / 10) * 10 + 360) % 360);
+    },
+    'dash.embFoco': (ctx) => {
+      if (ctx.el.matches(':focus-visible')) embMostrar(Number(ctx.data.idx), Math.round(Number(ctx.data.fin) / 2));
+    },
+    'dash.embOut': (ctx) => embOcultar(Number(ctx.data.idx)),
     // Al cambiar la sede general, los filtros y resaltados de cada tarjeta vuelven a su valor inicial.
-    'dash.sede': (ctx) => store().set({ dashSede: ctx.value, dPagSede: 'Todas', dDeuSede: 'Todas', dPagHov: null, dSedeHov: null, dashBar: null, dashHover: null }),
+    'dash.sede': (ctx) => store().set({ dashSede: ctx.value, dPagSede: 'Todas', dDeuSede: 'Todas', dPagHov: null, dSedeHov: null }),
     'dash.set': (ctx) => store().set({ [ctx.arg]: ctx.value }),
     'dash.kpi': (ctx) => store().set(D().kpis[Number(ctx.arg)].go),
     'dash.incCmp': (ctx) => store().set({ dIncCmp: ctx.arg === 'true' }),
@@ -342,8 +481,7 @@
     'dash.unhov': (ctx) => {
       if (store().get()[ctx.arg] === Number(ctx.data.idx)) store().set({ [ctx.arg]: null });
     },
-    'dash.bar': (ctx) => store().set({ dashBar: Number(ctx.arg) }),
   });
 
-  App.dashboard = { render };
+  App.dashboard = { render, renderOverlay };
 })();

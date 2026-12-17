@@ -22,6 +22,7 @@ sin conexión el navegador usará una fuente de sistema.
 2. `seleccion-institucion.html` · **Selección de institución** → transición de marca → el sistema de la
    institución se carga en un iframe (`gestion-academica.html?inst=zegel|idat|ca|its`).
    El botón «Malla» de la barra superior (antes «Volver a la malla» al pie del menú lateral) regresa al selector; «Dashboard de dirección» abre el sistema con el tema Zegel.
+   El login, «Dashboard de dirección» y «Configuración» usan la misma transición con la marca inLearning (`js/components/ingreso.js`).
 3. `gestion-academica.html` · **Gestión académica**:
    - Dashboard (Inicio): filtros generales Sede y Periodo. Sede actualiza todos los indicadores, gráficos y tablas.
    - Programación: Promociones (filtros, búsqueda, paginación, nueva / editar / duplicar promoción),
@@ -41,13 +42,17 @@ sin conexión el navegador usará una fuente de sistema.
      Con traslados pendientes, la promoción y los grupos quedan bloqueados.
    - Matrícula › Cambio de Horario / Frecuencia: alumno por código, DNI o apellidos; cursos con horario editable desde un panel
      lateral (bloquea los bloques sin vacantes o con cruce de horario); cambio de sección completa; barra fija con Descartar y Guardar.
+   - Matrícula › Consultas › Alumnos Matriculados en Extensión: pantalla «Seguimiento de Retiros y Retención por Aula». Filtros en una
+     fila (se aplican con «Aplicar filtros»; el rango de fechas filtra por fecha de retiro), tres tarjetas de resumen, tabla ordenada por
+     tasa de retiro, panel lateral con los alumnos retirados del aula y exportación a CSV. Los umbrales de alerta (6 % y 12 %) están en
+     `NIVELES` de `js/modules/matricula/retiros-aula.js`.
    - Menú lateral único (P3): Dashboard (sin encabezado) y secciones DESCUENTOS (Descuentos y Beneficios),
      MATRÍCULA (Matrícula, GUPTA, R.Académicos, Consultas e Interface) y PROGRAMACIÓN (Programación y Reportes), con submódulos desplegables (› cerrado / ⌄ abierto) y vistas internas
      con círculo (○), relleno en la vista activa.
    - Descuentos, Beneficios y Reportes: submódulos simulados con opciones de ejemplo; cada una abre la pantalla
      «no forma parte de este prototipo».
    - Configuración (desde el desplegable de perfil del navbar; ya no está en el menú lateral, la barra
-     de íconos ni las pestañas) › Formularios: estilo de color, navegación (P1 / P2 / P3),
+     de íconos ni las pestañas) › Formularios: estilo de color, estilo de contenedores (con o sin sombras), navegación (P1 / P2 / P3),
      y variante del formulario de permisos. Se guardan en `localStorage`.
 
 Los datos son de demostración (`js/data/*.mock.js`) y viven en memoria: al recargar se restauran.
@@ -87,7 +92,7 @@ prototipo/
 │  ├─ data/        datos mock (sustituibles por servicios HTTP)
 │  ├─ components/  PSelect (opción `search`: buscador dentro del desplegable), Paginator, feedback (notificaciones: toast, in-line, alert banner),
 │  │               studentSearch (búsqueda de alumno + ficha, compartida por Interface y Pre-Matrícula), tooltip, piezas UI
-│  ├─ layout/      navegación, rail, sidebar, navbar
+│  ├─ layout/      navegación, rail, sidebar, navbar, notificaciones
 │  ├─ modules/     dashboard · programacion · matricula · configuracion · otros
 │  ├─ app/         estado inicial y arranque de gestion-academica.html
 │  └─ pages/       lógica de login y selector
@@ -98,6 +103,7 @@ prototipo/
 | Prototipo | Angular |
 |---|---|
 | `App.createStore` (`js/core/store.js`) con el estado de `js/app/gestion-state.js` | Servicio de estado (signals / BehaviorSubject / NgRx) |
+| `css/components/surface.css` (`--surface-*`) + `data-sombras`: superficie única de los contenedores de todas las vistas | Mismo CSS global + `HostBinding` |
 | Cada módulo expone `render(state)` que devuelve HTML | Componente con su plantilla |
 | `data-click="accion:arg"`, `data-input`, … + `App.actions.register` | `(click)="accion(arg)"`, `(input)` … |
 | `App.morph` (actualiza solo lo que cambió del DOM) | Detección de cambios de Angular |

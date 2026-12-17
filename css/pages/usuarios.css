@@ -1,0 +1,50 @@
+/* Configuración general: logo del menú lateral, Usuarios y modal de usuario */
+
+/* Menú lateral inLearning: texto oscuro sobre el naranja activo (contraste AA) */
+[data-theme="inlearning"] .sb__item.is-on { color: var(--color-inlearning-violet-900); }
+.sb__brand--inl { justify-content: space-between; }
+.sb__logo-inl { width: 136px; height: 46px; flex-shrink: 0; }
+/* Menú plegado: solo el símbolo del logo */
+.sb__brand--inl.is-mini { justify-content: center; padding: 0; }
+.is-mini .sb__logo-inl { width: 45px; object-fit: cover; object-position: left center; }
+
+/* Barra de herramientas */
+.usr-card { margin-top: var(--spacing-x-big); }
+.usr-toolbar { display: flex; align-items: flex-end; justify-content: space-between; gap: var(--spacing-md); flex-wrap: wrap; padding: var(--spacing-md) var(--spacing-big); }
+.usr-filters { display: flex; align-items: flex-end; gap: var(--spacing-sm); flex-wrap: wrap; }
+.usr-filter { color: var(--zg-ink); }
+.usr-filter--app { width: 168px; }
+.usr-filter--rol { width: 200px; }
+.usr-filter--estado { width: 128px; }
+.usr-search { width: 240px; }
+
+/* Tabla */
+.tbl th.usr-th--first { padding-left: var(--spacing-big); }
+.tbl th.usr-th--last { padding-right: var(--spacing-big); text-align: center; }
+.usr-td { padding: var(--spacing-md) var(--spacing-sm) var(--spacing-md) 0; font: var(--text-md-regular); letter-spacing: var(--letter-spacing-text-md); color: var(--zg-ink); }
+.usr-td--first { padding-left: var(--spacing-big); }
+.usr-td--last { padding-right: var(--spacing-big); }
+.usr-mail { overflow-wrap: anywhere; }
+.usr-name__text { font: var(--text-md-bold); letter-spacing: var(--letter-spacing-text-md); }
+
+/* Modal */
+.usr-modal { width: 560px; max-height: 100%; overflow: auto; }
+.usr-modal__body { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; gap: var(--spacing-md); padding: var(--spacing-big) var(--spacing-x-big); }
+.usr-modal__apps { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--spacing-x-sm); }
+
+/* ---------- Responsive ---------- */
+@media (max-width: 767px) {
+  .usr-card { margin-top: var(--spacing-big); }
+  .usr-toolbar { flex-direction: column; align-items: stretch; padding: var(--spacing-md); }
+  .usr-filters { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .usr-filter--app,
+  .usr-filter--rol,
+  .usr-filter--estado,
+  .usr-search { width: auto; }
+  .usr-filter--rol { grid-column: 1 / -1; grid-row: 2; }
+  .usr-filters .btn { grid-column: 1 / -1; }
+  .usr-modal { display: flex; flex-direction: column; overflow: hidden; }
+  .usr-modal__body { flex: 1; min-height: 0; overflow-y: auto; align-content: start; grid-template-columns: minmax(0, 1fr); padding: var(--spacing-md); }
+  .usr-modal__apps { grid-template-columns: minmax(0, 1fr); }
+  .usr-modal .modal__foot { border-top: 1px solid var(--zg-soft); }
+}

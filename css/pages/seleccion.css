@@ -30,7 +30,6 @@ body.sel a:hover { color: var(--color-inlearning-orange-200); }
   align-items: center;
   gap: var(--spacing-x-sm);
   padding: 0 var(--spacing-md) 0 var(--spacing-sm);
-  margin-right: var(--spacing-xx-big);
   border: 1px solid var(--color-alpha-white-24);
   background: var(--color-alpha-white-8);
   border-radius: 8px;
@@ -43,9 +42,7 @@ body.sel a:hover { color: var(--color-inlearning-orange-200); }
   transition: background 0.15s ease, border-color 0.15s ease;
 }
 .sel-dir:hover { background: var(--color-alpha-white-16); border-color: var(--color-alpha-white-32); color: var(--color-white); text-decoration: none; }
-.sel-bell { position: relative; width: 20px; height: 20px; color: var(--color-gray-300); }
-.sel-bell__badge { position: absolute; top: -8px; right: -8px; width: 17px; height: 17px; border-radius: 9px; background: var(--color-inlearning-orange-500); color: var(--color-white); font: var(--text-brand-tab-label); letter-spacing: var(--letter-spacing-brand-tab-label); display: flex; align-items: center; justify-content: center; }
-.sel-vsep { width: 1px; height: 32px; background: var(--color-gray-700); margin: 0 var(--spacing-big) 0 var(--spacing-xxx-big); }
+.sel-vsep { width: 1px; height: 32px; background: var(--color-gray-700); margin: 0 var(--spacing-big) 0 var(--spacing-x-big); }
 .sel-user { position: relative; z-index: 6; display: flex; align-items: center; gap: var(--spacing-sm); cursor: pointer; padding: var(--spacing-xx-sm) var(--spacing-x-sm) var(--spacing-xx-sm) var(--spacing-xx-sm); border-radius: 999px; }
 .sel-user:hover { background: var(--color-alpha-white-8); }
 .sel-user__avatar { width: 40px; height: 40px; border-radius: 20px; background: var(--color-inlearning-orange-50); color: var(--color-inlearning-orange-500); font: var(--text-brand-caption-2xs); letter-spacing: var(--letter-spacing-brand-2xs); display: flex; align-items: center; justify-content: center; }
@@ -105,18 +102,6 @@ body.sel a:hover { color: var(--color-inlearning-orange-200); }
 .inst-card__foot:hover .inst-card__circle { background: var(--col); color: var(--color-white); }
 .inst-card__foot:hover .inst-card__circle svg { transform: translateX(2px); }
 
-/* Transición de ingreso */
-.sel-ov { position: absolute; inset: 0; z-index: 3; opacity: 0; pointer-events: none; display: none; }
-.sel-ov.is-live { display: block; }
-.sel-ov__glow { position: absolute; left: 50%; top: calc(50% - 44px); width: 420px; height: 420px; border-radius: 50%; opacity: 0; transform: translate(-50%, -50%); filter: blur(8px); }
-.sel-ov__content { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--spacing-lg); }
-.sel-ov__logo-box { width: 168px; height: 140px; display: flex; align-items: center; justify-content: center; overflow: visible; }
-.sel-ov__logo { display: block; opacity: 0; }
-.sel-ov__bottom { display: flex; flex-direction: column; align-items: center; gap: var(--spacing-md); }
-.sel-ov__label { font: var(--text-brand-caption-2xs); letter-spacing: var(--letter-spacing-brand-2xs); color: var(--color-white); opacity: 0; }
-.sel-ov__track { width: 112px; height: 2px; border-radius: 1px; background: var(--color-alpha-white-16); overflow: hidden; opacity: 0; }
-.sel-ov__fill { width: 100%; height: 2px; transform-origin: left center; transform: scaleX(0); }
-
 /* ---------- Responsive ----------
    Desde 1200px se conserva el escenario 1366 × 768 (escalado si la ventana es menor).
    Por debajo, o en ventanas muy bajas, el escenario se reemplaza por una página fluida que se desplaza. */
@@ -127,8 +112,8 @@ body.sel a:hover { color: var(--color-inlearning-orange-200); }
   .sel-stage { position: relative; left: auto; width: 100%; height: auto; min-height: 100%; transform: none; }
 
   .sel-head { padding: 0 var(--spacing-xxx-big); }
-  .sel-dir { height: 44px; margin-right: var(--spacing-x-big); }
-  .sel-vsep { margin: 0 var(--spacing-sm) 0 var(--spacing-x-big); }
+  .sel-dir { height: 44px; }
+  .sel-vsep { margin: 0 var(--spacing-sm) 0 var(--spacing-md); }
   .sel-scrim { inset: 0; }
   .sel-menu { right: var(--spacing-xxx-big); }
   .sel-menu__item { height: 44px; }
@@ -157,9 +142,8 @@ body.sel a:hover { color: var(--color-inlearning-orange-200); }
   .sel-line { top: 64px; }
   .sel-bg { height: 400px; }
   .sel-head { height: 64px; padding: 0 var(--spacing-md); }
-  .sel-bell { margin: 0 var(--spacing-md); flex-shrink: 0; }
   .sel-head__logo { width: auto; height: 36px; }
-  .sel-dir { width: 44px; flex-shrink: 0; justify-content: center; padding: 0; margin-right: 0; }
+  .sel-dir { width: 44px; flex-shrink: 0; justify-content: center; padding: 0; }
   .sel-dir__text { display: none; } /* conserva su nombre accesible */
   .sel-vsep,
   .sel-user__text { display: none; }

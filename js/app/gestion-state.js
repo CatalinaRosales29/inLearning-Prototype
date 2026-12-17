@@ -40,7 +40,7 @@
       tab: 'Dashboard', view: 'promos', matItem: 'perm', mview: 'list',
       navQ: '', openGroup: undefined, collapsed: false, navOpen: false, tip: null, railTip: null,
       // Paginación
-      pg: { perm: pg(), promos: pg(), secs: pg(), chStu: pg(), chRes: pg() },
+      pg: { perm: pg(), promos: pg(), secs: pg(), chStu: pg(), chRes: pg(), ra: pg() },
       // Permisos
       pTipo: 'Todos', pPeriodo: 'Todos', pSede: 'Todas', pSearch: '', pFiltOpen: false, wiz: null, delId: null, tabInd: null,
       formVariant: loadVariant(),
@@ -49,13 +49,14 @@
       secPromo: 'Todas', horPromo: 1,
       modal: null, editId: null, form: null, formError: '',
       // Navbar / mensajes
-      notifOpen: false, userOpen: false, unread: App.data.notificaciones.length, toast: null, toastOut: false, banner: null, psOpen: null,
+      ...App.notificaciones.inicial(), userOpen: false, toast: null, toastOut: false, banner: null, psOpen: null,
       // Dashboard
-      dashPeriodo: '2026-II', dashSede: App.access.sedes.length === 1 ? App.access.sedes[0] : 'Todas', dashBar: null, dashHover: null,
+      dashPeriodo: '2026-II', dashSede: App.access.sedes.length === 1 ? App.access.sedes[0] : 'Todas',
       // Preferencias de interfaz
       theme: pickTheme(),
       navMode: nav === 'p2' || nav === 'p3' ? nav : 'p1',
       flat: ls(K.flat) !== '0',
+      sombras: ls(K.sombras) !== '0',
     };
   }
 

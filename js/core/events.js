@@ -7,6 +7,7 @@
  *   <div    data-enter="dash.ingresosHover" data-leave="...">      (mouseenter / mouseleave)
  *   <div    data-keydown="..." data-focus="..." data-blur="...">   (teclado / foco)
  *   <div    data-mousedown="...">                                  (mousedown)
+ *   <path   data-move="...">                                       (mousemove)
  *
  * Cada módulo registra sus acciones con App.actions.register({ 'nombre': fn }).
  * Una acción puede llevar un argumento fijo: data-click="pg.go:perm"  -> ctx.arg = 'perm'.
@@ -80,6 +81,7 @@
       bindClosest('change', 'data-change');
       bindClosest('keydown', 'data-keydown');
       bindClosest('mousedown', 'data-mousedown');
+      bindClosest('mousemove', 'data-move');
       bindClosest('submit', 'data-submit');
       bindClosest('focusin', 'data-focus');
       bindClosest('focusout', 'data-blur');

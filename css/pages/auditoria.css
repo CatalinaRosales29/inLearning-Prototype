@@ -1,0 +1,47 @@
+/* Configuración › Auditoría. Reutiliza celdas de usuarios.css y botones y modal de roles.css */
+
+/* Exportar: botón primario con menú de formatos */
+.aud-exp { position: relative; flex-shrink: 0; }
+.aud-exp__chev { transition: transform 0.2s ease; }
+[aria-expanded="true"] > .aud-exp__chev { transform: rotate(180deg); }
+.aud-menu {
+  position: absolute;
+  top: calc(100% + var(--spacing-xx-sm));
+  right: 0;
+  z-index: 30;
+  width: 180px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: var(--spacing-x-sm);
+  border: 1px solid var(--zg-line);
+  border-radius: 12px;
+  background: var(--color-white);
+  box-shadow: 0 12px 32px var(--color-alpha-black-16);
+}
+
+/* Aviso de exportación: en esta vista va arriba a la derecha */
+.zg-app:has(.aud) .toast { left: auto; right: var(--spacing-x-big); margin: 0; max-width: min(480px, calc(100% - 2 * var(--spacing-md))); }
+
+/* Filtros y tabla */
+.aud-filter--fecha { width: 148px; }
+.aud-on { background: var(--color-gray-100); } /* neutro: los círculos de color siguen visibles */
+.aud-ck--mix::after { content: ''; width: 8px; height: 2px; border-radius: 1px; background: var(--color-white); }
+.aud-fecha { font-variant-numeric: tabular-nums; }
+.aud-ip { font-family: ui-monospace, Consolas, monospace; font-size: var(--font-size-text-sm); font-weight: var(--font-weight-regular); color: var(--zg-ink2); }
+
+.aud .tbl.is-cards td[data-label="IP"]::before { text-transform: none; }
+
+/* Detalle */
+.aud-foot { grid-template-columns: 1fr; }
+.aud-cambio { display: flex; align-items: center; flex-wrap: wrap; justify-content: flex-end; gap: var(--spacing-x-sm); }
+.aud-cambio svg { flex-shrink: 0; color: var(--zg-muted); }
+.aud-cambio__antes { color: var(--zg-muted); }
+
+/* ---------- Responsive ---------- */
+@media (max-width: 767px) {
+  .aud-filter--fecha { width: auto; }
+  .aud-exp .btn { width: 100%; }
+  .aud-menu { left: 0; width: auto; }
+  .zg-app:has(.aud) .toast { right: var(--spacing-md); }
+}

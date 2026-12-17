@@ -32,7 +32,7 @@
 }
 
 /* Roles comunes a las cuatro instituciones: neutros y textos del sidebar (el fondo, --zg-side, va en cada institución) */
-[data-theme="zegel"], [data-theme="idat"], [data-theme="ca"], [data-theme="its"] {
+[data-theme="zegel"], [data-theme="idat"], [data-theme="ca"], [data-theme="its"], [data-theme="inlearning"] {
   --zg-ink: var(--color-gray-900);
   --zg-ink2: var(--color-gray-700);
   --zg-title: var(--color-gray-900);
@@ -121,7 +121,7 @@
   --zg-f3: var(--color-idat-400);
   --zg-new-logo: none;
   --zg-alt-logo: block;
-  --zg-logo-img: url(../../assets/img/logo-idat.png);
+  --zg-logo-img: url(../../assets/img/sidebar-idat.svg);
   --zg-logo-w: 26px;
 }
 
@@ -150,7 +150,7 @@
   --zg-f3: var(--color-corriente-300);
   --zg-new-logo: none;
   --zg-alt-logo: block;
-  --zg-logo-img: url(../../assets/img/logo-corriente.png);
+  --zg-logo-img: url(../../assets/img/sidebar-corriente.svg);
   --zg-logo-w: 32px;
 }
 
@@ -184,6 +184,27 @@
 }
 
 /*
+ * inLearning: Configuración general (configuracion.html), sin institución.
+ * Fondo oscuro inlearning-violet-900 y naranja de marca. El acento de texto usa 700 porque
+ * 500 y 600 no llegan a 4.5:1 sobre blanco.
+ */
+[data-theme="inlearning"] {
+  --zg-side: var(--color-inlearning-violet-900);
+  --zg-primary: linear-gradient(90deg, var(--color-inlearning-orange-500) 0%, var(--color-inlearning-orange-600) 100%);
+  --zg-primary-h: linear-gradient(90deg, var(--color-inlearning-orange-400) 0%, var(--color-inlearning-orange-500) 100%);
+  --zg-accent: var(--color-inlearning-orange-700);
+  --zg-accent-h: var(--color-inlearning-orange-600);
+  --zg-active: var(--color-inlearning-orange-500);
+  --zg-search-focus: var(--color-inlearning-orange-500);
+  --zg-tint: var(--color-alpha-inlearning-orange-16);
+  --zg-tint2: var(--color-inlearning-orange-50);
+  --zg-hov1: var(--color-alpha-inlearning-orange-16);
+  --zg-hov2: var(--color-inlearning-orange-50);
+  --zg-glow: var(--color-alpha-inlearning-orange-16);
+  --zg-shade: var(--color-alpha-inlearning-orange-32);
+}
+
+/*
  * Portadas del dashboard para IDAT / CA / ITS: mismo tratamiento que Zegel (foto a todo el ancho,
  * mismo filtro, desenfoque y velo). Cada archivo extiende hacia la izquierda la fachada original,
  * que es vertical; solo se define la foto y su encuadre.
@@ -193,6 +214,7 @@
 [data-theme="its"] { --zg-hero-img: url(../../assets/img/portada-its.jpg); --zg-hero-size: 124% auto; --zg-hero-pos: right 27%; }
 
 /* Modo «Colores sólidos» */
+[data-theme="inlearning"][data-flat="1"]{--zg-primary:var(--color-inlearning-orange-500);--zg-primary-h:var(--color-inlearning-orange-400);--zg-glow:transparent;--zg-shade:transparent}
 [data-theme="zegel"][data-flat="1"]{--zg-primary:var(--color-zegel-500);--zg-primary-h:var(--color-zegel-400)}
 [data-theme="idat"][data-flat="1"]{--zg-primary:var(--color-idat-500);--zg-primary-h:var(--color-idat-400)}
 [data-theme="ca"][data-flat="1"]{--zg-primary:var(--color-corriente-500);--zg-primary-h:var(--color-corriente-400)}

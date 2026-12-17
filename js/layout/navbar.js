@@ -1,6 +1,6 @@
 /**
  * Barra superior: botón de menú, pestañas de módulos (Propuesta 1), «Malla» (volver a la malla),
- * notificaciones y menú de perfil. En Angular: <app-navbar>.
+ * notificaciones (notificaciones.js) y menú de perfil. En Angular: <app-navbar>.
  */
 (function () {
   'use strict';
@@ -24,19 +24,6 @@
         esc(t) + '<span class="nb__tab-line"></span></button>'
       ).join('') +
       '</nav>'
-    );
-  }
-
-  function notifPanel(s) {
-    return (
-      '<div class="notif" data-key="notif">' +
-      '<div class="notif__head"><span class="notif__title">Notificaciones</span>' +
-      '<button type="button" class="notif__mark" data-click="navbar.markRead">Marcar como leídas</button></div>' +
-      App.data.notificaciones.map((n, i) =>
-        '<div class="' + App.cx('notif__item', i < s.unread && 'is-unread') + '"><span class="notif__dot"></span>' +
-        '<div class="notif__body"><span class="notif__text">' + esc(n.text) + '</span><span class="notif__time">' + esc(n.time) + '</span></div></div>'
-      ).join('') +
-      '</div>'
     );
   }
 
@@ -68,15 +55,13 @@
       // «Volver a la malla» vive aquí (antes al pie del menú lateral): secundario y discreto.
       '<button type="button" class="nb__malla" aria-label="Volver a la malla" title="Volver a la malla" data-click="nav.back">' + App.icon('malla', 18) + '<span>Malla</span></button>' +
       '<span class="nb__sep" aria-hidden="true"></span>' +
-      '<button type="button" class="nb__icon-btn" title="Notificaciones" data-click="navbar.toggleNotif">' + App.icon('bell', 19, { sw: 1.7 }) +
-      (s.unread > 0 ? '<span class="nb__badge">' + s.unread + '</span>' : '') + '</button>' +
+      App.notificaciones.render(s) +
       '<button type="button" class="' + App.cx('nb__user', s.userOpen && 'is-open') + '" aria-label="Menú de perfil de ' + esc(u.name) + '" aria-haspopup="menu" aria-expanded="' + !!s.userOpen + '" data-click="navbar.toggleUser">' +
       '<span class="nb__avatar">' + esc(initials) + '</span>' +
       App.icon('chevDown', 14, { stroke: 'var(--color-gray-600)', cls: 'nb__chev' }) +
       '</button>' +
       '</div>' +
       (s.notifOpen || s.userOpen ? '<div class="nb__overlay" data-click="navbar.close"></div>' : '') +
-      (s.notifOpen ? notifPanel(s) : '') +
       (s.userOpen ? userMenu(s) : '') +
       '</header>'
     );
@@ -84,11 +69,9 @@
 
   App.actions.register({
     'navbar.close': () => store().set(closeAll),
-    'navbar.toggleNotif': () => store().set(Object.assign({}, closeAll, { notifOpen: !store().get().notifOpen })),
     'navbar.toggleUser': () => store().set(Object.assign({}, closeAll, { userOpen: !store().get().userOpen })),
     // Configuración (formularios, navegación, tema…) vive en este desplegable, no en el menú lateral.
     'navbar.config': () => store().set(Object.assign({}, closeAll, { tab: 'Configuración', tip: null })),
-    'navbar.markRead': () => store().set({ unread: 0 }),
     'navbar.menuKey': (ctx) => {
       if (ctx.ev.key === 'Escape') store().set(closeAll);
     },

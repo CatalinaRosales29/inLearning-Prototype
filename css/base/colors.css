@@ -272,4 +272,7 @@
   --gradient-sel-its-bg:                       var(--gradient-sel-bg-base);
   --gradient-sel-its-glow:                     radial-gradient(circle, var(--color-alpha-its-32) 0%, var(--color-alpha-its-8) 42%, transparent 70%);
   --gradient-sel-its-fill:                     linear-gradient(90deg, var(--color-its-100), var(--color-its-300) 50%, var(--color-its-500));
+  --gradient-sel-inl-bg:                       var(--gradient-sel-bg-base);
+  --gradient-sel-inl-glow:                     radial-gradient(circle, var(--color-alpha-inlearning-orange-32) 0%, var(--color-alpha-inlearning-orange-8) 42%, transparent 70%);
+  --gradient-sel-inl-fill:                     linear-gradient(90deg, var(--color-inlearning-orange-100), var(--color-inlearning-orange-500) 50%, var(--color-inlearning-orange-600));
 }

@@ -1,0 +1,39 @@
+/* ==========================================================================
+   SUPERFICIE · fondo, borde, radio y sombra de los contenedores de todas las vistas
+   --------------------------------------------------------------------------
+   Única definición: es la superficie de las tarjetas del Dashboard (KPI y gráficos).
+   Para cambiarla en todo el sistema se editan solo estas variables.
+
+   Configuración › Estilo de contenedores pone data-sombras en .zg-app:
+     1  con sombras (por defecto)
+     0  sin sombras: mismo fondo, borde y radio
+
+   La llevan solo los contenedores de primer nivel de cada vista. Las cajas que van dentro
+   de ellos (.tbl-box, .rv-box…), los modales, los paneles laterales, los menús flotantes
+   y las barras de guardado no la usan: no se pone una tarjeta dentro de otra.
+   Vista nueva: usar .module-card, que ya la incluye.
+   ========================================================================== */
+
+:root {
+  --surface-bg: var(--color-white);
+  --surface-border: none;
+  --surface-radius: 6px;
+  --surface-shadow: 0 4px 10px 0 var(--color-alpha-black-24);
+}
+[data-sombras="0"] { --surface-shadow: none; }
+
+.dcard,                 /* Dashboard: gráficos y tablas */
+.kpi,                   /* Dashboard: indicadores */
+.module-card,           /* contenedor estándar de los módulos */
+.filters,               /* Programación: bloque de filtros */
+.ra-kpi,                /* Retiros por aula: tarjetas de resumen */
+.cfg-card,              /* Configuración */
+.wp-steps,              /* Permiso, asistente en página: pasos */
+.sp-grid .sec-card,     /* Permiso, página con secciones (en modal y panel lateral siguen siendo cajas internas) */
+.sum,                   /* Permiso, página con secciones: resumen */
+.placeholder {          /* opciones fuera del prototipo */
+  background: var(--surface-bg);
+  border: var(--surface-border);
+  border-radius: var(--surface-radius);
+  box-shadow: var(--surface-shadow);
+}

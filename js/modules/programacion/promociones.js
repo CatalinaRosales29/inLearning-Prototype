@@ -35,9 +35,9 @@
       '<td class="td-pr16">' + App.programacion.occ(p.mat, p.cap, true) + '</td>' +
       '<td><span class="chip" style="background:' + badge[0] + ';color:' + badge[1] + '"><span class="chip__dot" style="background:' + badge[1] + '"></span>' + esc(p.estado) + '</span></td>' +
       '<td class="td-pr20"><div class="row-actions">' +
-      '<button type="button" class="icon-btn icon-btn--blue" title="Ver horario" aria-label="Ver horario" data-click="promo.sched:' + p.id + '">' + App.icon('calendar', 17) + '</button>' +
-      App.when(App.access.can('promo.crear'), '<button type="button" class="icon-btn icon-btn--blue" title="Duplicar" aria-label="Duplicar" data-click="promo.dup:' + p.id + '">' + App.icon('duplicate', 17) + '</button>') +
-      '<button type="button" class="icon-btn icon-btn--blue" title="Editar" aria-label="Editar" data-click="promo.edit:' + p.id + '">' + App.icon('edit', 17) + '</button>' +
+      App.ui.accion('horario', { nombre: D.codeOf(p), click: 'promo.sched:' + p.id }) +
+      App.when(App.access.can('promo.crear'), App.ui.accion('duplicar', { nombre: D.codeOf(p), click: 'promo.dup:' + p.id })) +
+      App.ui.accion('editar', { nombre: D.codeOf(p), click: 'promo.edit:' + p.id }) +
       '</div></td></tr>'
     );
   }

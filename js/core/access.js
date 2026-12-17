@@ -127,6 +127,10 @@
     const hor = d.cambioHorario;
     replace(hor.ALUMNOS, hor.ALUMNOS.map(mover).filter((a) => ok(a.sede)));
 
+    // Retiros por aula
+    const ret = d.retirosAula;
+    replace(ret.AULAS, ret.AULAS.map(mover).filter((a) => ok(a.sede)));
+
     // Carga hábil: cada alumno pertenece a una sede, en proporción a su tamaño
     const ch = d.cargaHabil;
     const base = ch.porDivision;
@@ -149,8 +153,10 @@
     };
 
     // Notificaciones
-    replace(d.notificaciones, d.notificaciones.filter((n) => ok(tr.nombre(n.sede)))
-      .map((n) => Object.assign({}, n, { text: n.text.replace('-' + n.cod + '-', '-' + tr.codigo(n.cod) + '-') })));
+    const abre = { auditoria: 'Configuración', intUpd: 'Interface' }; // el resto de enlaces son de módulos que todos los perfiles tienen
+    replace(d.notificaciones, d.notificaciones
+      .filter((n) => (!n.sede || ok(tr.nombre(n.sede))) && (!abre[n.ir] || canTab(abre[n.ir])))
+      .map((n) => (n.sede ? Object.assign({}, n, { desc: n.desc.replace('-' + n.cod + '-', '-' + tr.codigo(n.cod) + '-') }) : n)));
 
     // Menú de Matrícula
     replace(d.matItems, d.matItems.filter((i) => canItem(i[0])));

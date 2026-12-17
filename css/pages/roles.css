@@ -1,0 +1,42 @@
+/* Configuración › Roles: tabla, detalle y formulario. Reutiliza celdas y encabezados de usuarios.css */
+
+.rol-tbl th:first-child { border-top-left-radius: var(--surface-radius); }
+.rol-tbl th:last-child { border-top-right-radius: var(--surface-radius); }
+/* «Sistema» va debajo del nombre, alineado a la izquierda */
+.rol-name { display: flex; flex-direction: column; align-items: flex-start; gap: var(--spacing-xx-sm); min-width: 0; }
+.rol-desc { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+/* Modales: encabezado y pie fijos, se desplaza el contenido */
+.rol-modal { width: 640px; max-height: 100%; display: flex; flex-direction: column; overflow: hidden; }
+.rol-modal__body { flex: 1; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; gap: var(--spacing-md); padding: var(--spacing-big) var(--spacing-x-big); }
+.rol-modal__body > * { flex-shrink: 0; }
+.rol-modal .modal__foot { border-top: 1px solid var(--zg-soft); }
+.rol-input:disabled { background: var(--zg-soft); color: var(--zg-muted); cursor: not-allowed; }
+.rol-note { display: flex; align-items: flex-start; gap: var(--spacing-sm); padding: var(--spacing-sm) var(--spacing-md); border-radius: 8px; background: var(--color-gray-100); color: var(--zg-ink2); font: var(--text-md-regular); letter-spacing: var(--letter-spacing-text-md); }
+.rol-note svg { flex-shrink: 0; margin-top: 2px; }
+
+/* Detalle: permisos por sección */
+.rol-sec__title { margin: 0; padding-bottom: var(--spacing-x-sm); border-bottom: 1px solid var(--zg-line); font: var(--text-md-bold); letter-spacing: var(--letter-spacing-text-md); color: var(--zg-title); }
+.rol-sec__row { display: flex; align-items: center; justify-content: space-between; gap: var(--spacing-sm); padding: var(--spacing-x-sm) 0; font: var(--text-md-regular); letter-spacing: var(--letter-spacing-text-md); color: var(--zg-ink); }
+.rol-sec__chips { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: var(--spacing-xx-sm); }
+
+/* Formulario: matriz módulo × acción */
+.rol-mx__bar { display: flex; align-items: center; justify-content: space-between; gap: var(--spacing-sm); }
+.rol-mx { border: 1px solid var(--zg-line); border-radius: 10px; overflow: hidden; }
+.rol-mx__row { display: grid; grid-template-columns: minmax(0, 1fr) repeat(5, 64px); align-items: center; justify-items: center; padding: var(--spacing-xx-sm) var(--spacing-md); border-top: 1px solid var(--zg-line); font: var(--text-md-regular); letter-spacing: var(--letter-spacing-text-md); color: var(--zg-ink); }
+.rol-mx__row > :first-child { justify-self: start; }
+.rol-mx__row .ck-btn { margin: 0; }
+.rol-mx__row--head { border-top: none; padding-top: var(--spacing-sm); padding-bottom: var(--spacing-sm); background: var(--zg-surface2); font: var(--text-sm-semibold); letter-spacing: var(--letter-spacing-text-sm); color: var(--zg-ink2); }
+.rol-mx__sec { padding: var(--spacing-x-sm) var(--spacing-md); border-top: 1px solid var(--zg-line); background: var(--color-gray-50); font: var(--text-sm-bold); letter-spacing: var(--letter-spacing-text-sm); color: var(--zg-ink2); }
+
+/* ---------- Responsive ---------- */
+@media (max-width: 1199px) {
+  .rol-desc { white-space: normal; }
+}
+@media (max-width: 767px) {
+  .rol-modal__body { padding: var(--spacing-md); }
+  .rol-mx__row { grid-template-columns: minmax(0, 1fr) repeat(5, 46px); padding-left: var(--spacing-sm); padding-right: 0; }
+  .rol-mx__sec { padding-left: var(--spacing-sm); }
+}
+/* Sobre el resumen gris del detalle, los chips neutros van en blanco para distinguirse */
+.rol-modal .confirm__summary .chip--neutral { background: var(--color-white); }

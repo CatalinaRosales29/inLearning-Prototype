@@ -35,6 +35,11 @@
   perfil.value = PERFILES[0].id;
   elegirPerfil();
 
+  const capa = document.getElementById('il-ingreso');
+  capa.innerHTML = App.ingreso.html('inl');
+  // Al volver con «Atrás» el navegador puede restaurar la página con la transición puesta.
+  window.addEventListener('pageshow', (ev) => { if (ev.persisted) window.location.reload(); });
+
   const state = { show: false, loading: false, tried: false };
 
   function errors() {
@@ -86,10 +91,11 @@
     if (er.email || er.pass) return render();
     state.loading = true;
     render();
+    App.ingreso.animar(capa, 'inl', true);
     setTimeout(() => {
       App.access.login(perfil.value);
-      window.location.href = 'seleccion-institucion.html';
-    }, 1200);
+      window.location.href = 'seleccion-institucion.html#ingreso';
+    }, App.ingreso.SALIDA);
   });
 
   render();

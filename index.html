@@ -10,6 +10,7 @@
   <link rel="stylesheet" href="css/base/colors.css">
   <link rel="stylesheet" href="css/base/spacing.css">
   <link rel="stylesheet" href="css/base/typography.css">
+  <link rel="stylesheet" href="css/components/ingreso.css">
   <link rel="stylesheet" href="css/pages/login.css">
 </head> 
 <body class="login">
@@ -66,10 +67,9 @@
 
     <!-- Formulario de acceso -->
     <main class="lg-main">
-      <div class="lg-main__logo"><img src="assets/img/logo-inlearning.png" alt="inLearning"></div>
       <div class="lg-main__center">
         <form class="lg-form" id="login-form" novalidate>
-          <h1 class="lg-form__title">Bienvenido de nuevo</h1>
+          <h1 class="lg-form__title">Iniciar Sesión</h1>
           <p class="lg-form__desc">Ingresa tus credenciales para acceder al sistema administrativo</p>
 
           <label for="il-perfil" class="lg-label">Perfil de acceso</label>
@@ -105,12 +105,16 @@
     </main>
   </div>
 
+  <!-- Transición de ingreso a inLearning -->
+  <div class="ingreso-capa" id="il-ingreso"></div>
+
   <script src="js/core/dom.js"></script>
   <script src="js/core/icons.js"></script>
   <script src="js/core/storage.js"></script>
   <script src="js/data/catalogos.mock.js"></script>
   <script src="js/data/accesos.mock.js"></script>
   <script src="js/core/access.js"></script>
+  <script src="js/components/ingreso.js"></script>
   <script src="js/pages/login.js"></script>
 </body>
 </html>

@@ -181,14 +181,12 @@
 
   function confirmDialog(v) {
     if (!App.ctx.store.get().chConfirm) return '';
-    return (
-      '<div class="backdrop" data-key="ch-confirm"><div class="confirm" role="alertdialog" aria-modal="true" aria-labelledby="ch-q">' +
-      '<span class="confirm__icon">' + App.icon('question', 28, { sw: 1.9 }) + '</span>' +
-      '<div class="confirm__text"><span id="ch-q" class="confirm__title">¿Está seguro de ejecutar el proceso de la carga hábil?</span>' +
-      '<span class="confirm__desc">Se procesarán ' + num(v.selCount) + ' alumnos de ' + v.selP.length + (v.selP.length === 1 ? ' producto' : ' productos') + ' con el criterio «' + esc(v.critLabel) + '». Esto puede tardar algunos minutos.</span></div>' +
-      '<div class="confirm__actions"><button type="button" class="btn btn--secondary" data-click="ch.cancelRun">No</button>' +
-      '<button type="button" class="btn btn--primary" data-click="ch.startRun">Sí, ejecutar</button></div></div></div>'
-    );
+    return App.ui.dialogo({
+      key: 'ch-confirm', tipo: 'marca', icon: 'question', titulo: '¿Está seguro de ejecutar el proceso de la carga hábil?',
+      desc: '<strong>' + num(v.selCount) + ' alumnos</strong> de ' + v.selP.length + (v.selP.length === 1 ? ' producto' : ' productos'),
+      nota: 'Se procesarán con el criterio «' + esc(v.critLabel) + '». Esto puede tardar algunos minutos.',
+      no: ['No', 'ch.cancelRun'], si: ['Sí, ejecutar', 'ch.startRun'],
+    });
   }
 
   function render(s) {

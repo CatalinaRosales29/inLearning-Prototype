@@ -31,12 +31,11 @@
 .hf-col-cod { width: 92px; }
 .hf-col-cond { width: 156px; }
 .hf-col-hor { width: 320px; }
-.hf-col-acc { width: 164px; }
+.hf-col-acc { width: 112px; }
 .hf-tbl .tbl__cell { white-space: normal; }
 .hf-tbl .is-mod > td:first-child { box-shadow: inset 3px 0 0 var(--color-info-main); }
 .hf-curso__name { display: block; font-weight: var(--font-weight-semibold); }
 .hf-curso .chip { margin-top: var(--spacing-xx-sm); }
-.hf-acc { justify-content: flex-start; }
 
 .hf-sch { display: flex; flex-direction: column; gap: 2px; }
 .hf-sch__when { font: var(--text-md-semibold); letter-spacing: var(--letter-spacing-text-md); font-variant-numeric: tabular-nums; }
@@ -100,6 +99,5 @@
   .hf-ctx__top { flex-direction: column; align-items: stretch; }
   .hf-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .tbl.is-cards td:has(> .hf-sch) { grid-column: 1 / -1; }
-  .hf-acc .btn { flex: 1; }
   .hf-dr__body { padding: var(--spacing-md); }
 }

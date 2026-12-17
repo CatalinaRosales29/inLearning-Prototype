@@ -70,13 +70,18 @@
   padding: var(--spacing-xx-sm);
   list-style: none;
   max-height: min(240px, var(--ps-max, 240px)); /* --ps-max: alto libre en la ventana (pselect.js) */
-  overflow: auto;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain; /* al llegar al tope no desplaza la página */
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-gray-300) transparent;
   display: flex;
   flex-direction: column;
   gap: 2px;
 }
 
 .ps__opt {
+  flex-shrink: 0; /* conserva su alto: si no caben todas, la lista se desplaza */
   padding: var(--spacing-x-sm) var(--spacing-sm);
   border-radius: 4px;
   font: var(--text-md-regular);

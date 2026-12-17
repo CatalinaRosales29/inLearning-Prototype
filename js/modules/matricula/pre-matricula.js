@@ -194,14 +194,12 @@
 
   function confirmDialog(pm, v) {
     if (!pm.confirm) return '';
-    return (
-      '<div class="backdrop" data-key="pm-confirm"><div class="confirm" role="alertdialog" aria-modal="true" aria-labelledby="pm-q" aria-describedby="pm-q-d">' +
-      '<span class="confirm__icon">' + App.icon('question', 28) + '</span>' +
-      '<div class="confirm__text"><span id="pm-q" class="confirm__title">¿Ejecutar la pre-matrícula masiva?</span>' +
-      '<span id="pm-q-d" class="confirm__desc">Se pre-matricularán ' + num(v.total) + ' alumnos en ' + v.sel.length + (v.sel.length === 1 ? ' sección' : ' secciones') + ' del periodo ' + esc(pm.res.filtros.per) + '.</span></div>' +
-      '<div class="confirm__actions"><button type="button" class="btn btn--secondary" data-click="pm.confirmNo">No</button>' +
-      '<button type="button" class="btn btn--primary" data-click="pm.run">Sí, ejecutar</button></div></div></div>'
-    );
+    return App.ui.dialogo({
+      key: 'pm-confirm', tipo: 'marca', icon: 'question', titulo: '¿Ejecutar la pre-matrícula masiva?',
+      desc: '<strong>' + num(v.total) + ' alumnos</strong> en ' + v.sel.length + (v.sel.length === 1 ? ' sección' : ' secciones'),
+      nota: 'Se pre-matricularán en el periodo ' + esc(pm.res.filtros.per) + '.',
+      no: ['No', 'pm.confirmNo'], si: ['Sí, ejecutar', 'pm.run'],
+    });
   }
 
   function render(s) {

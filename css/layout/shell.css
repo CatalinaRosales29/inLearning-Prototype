@@ -464,49 +464,6 @@ body.gestion #app {
 .nb__user.is-open .nb__chev { transform: rotate(180deg); }
 .nb__overlay { position: fixed; inset: 0; z-index: 40; }
 
-/* Panel de notificaciones */
-.notif {
-  position: absolute;
-  top: 58px;
-  right: 190px;
-  width: 340px;
-  background: var(--color-white);
-  border: 1px solid var(--zg-line);
-  border-radius: 12px;
-  box-shadow: 0 12px 32px var(--color-alpha-black-16);
-  z-index: 50;
-  overflow: hidden;
-}
-.notif__head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: var(--spacing-md) var(--spacing-md);
-  border-bottom: 1px solid var(--zg-soft);
-}
-.notif__title { font: var(--text-md-semibold); letter-spacing: var(--letter-spacing-text-md); }
-.notif__mark {
-  border: none;
-  background: none;
-  color: var(--zg-accent);
-  font: var(--text-sm-semibold);
-  letter-spacing: var(--letter-spacing-text-sm);
-  cursor: pointer;
-}
-.notif__item {
-  display: flex;
-  gap: var(--spacing-sm);
-  padding: var(--spacing-sm) var(--spacing-md);
-  border-bottom: 1px solid var(--zg-soft);
-  background: var(--color-white);
-}
-.notif__item.is-unread { background: var(--zg-tint); }
-.notif__dot { width: 8px; height: 8px; border-radius: 50%; background: var(--color-gray-300); margin-top: var(--spacing-x-sm); flex-shrink: 0; }
-.notif__item.is-unread .notif__dot { background: var(--zg-accent); }
-.notif__body { display: flex; flex-direction: column; gap: 3px; }
-.notif__text { font: var(--text-md-regular); letter-spacing: var(--letter-spacing-text-md); color: var(--zg-ink); }
-.notif__time { font: var(--text-sm-regular); letter-spacing: var(--letter-spacing-text-sm); color: var(--zg-muted2); }
-
 /* Menú de perfil */
 .umenu {
   position: absolute;
@@ -639,8 +596,6 @@ body.gestion #app {
     color: var(--zg-title);
   }
   .nb__actions { flex-shrink: 0; }
-  .notif { right: var(--spacing-md); }
-  .notif__mark { min-height: 40px; }
   .umenu__item { min-height: 44px; }
 }
 
@@ -649,12 +604,6 @@ body.gestion #app {
   .nb { height: 60px; padding: 0 var(--spacing-x-sm) 0 var(--spacing-md); }
   .nb__actions { gap: var(--spacing-xx-sm); }
   .nb__user { padding-right: var(--spacing-xx-sm); }
-  .notif {
-    left: var(--spacing-md);
-    width: auto;
-    max-height: calc(100dvh - 80px);
-    overflow-y: auto;
-  }
 }
 
 /* Móvil: «Malla» queda en su ícono (conserva su nombre accesible) */

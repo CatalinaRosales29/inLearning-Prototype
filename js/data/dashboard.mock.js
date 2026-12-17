@@ -35,11 +35,23 @@
     /** [mes, índice de mes, pagado, pendiente, vencido] */
     pagos: [['Ago', 7, 455, 0, 13], ['Set', 8, 392, 0, 21], ['Oct', 9, 360, 6, 28], ['Nov', 10, 318, 22, 34], ['Dic', 11, 96, 188, 12]],
 
-    deudas: [['Desarrollo de sistemas', 98400], ['Contabilidad', 76200], ['Administración', 64900], ['Marketing', 51300], ['Extensión y talleres', 33800]],
+    /** Cuentas por cobrar: [producto, vencido, por vencer] en soles. */
+    deudas: [
+      ['Desarrollo de sistemas', 58200, 40200], ['Contabilidad', 43800, 32400], ['Administración', 37100, 27800], ['Marketing', 29500, 21800],
+      ['Extensión y talleres', 19400, 14400], ['Gastronomía', 15900, 11700], ['Negocios internacionales', 13600, 10500], ['Diseño gráfico', 11800, 9200],
+      ['Administración bancaria', 10100, 7600], ['Recursos humanos', 8300, 6500], ['Hotelería y turismo', 6900, 5200], ['Logística', 5400, 4300],
+      ['Diseño de interiores', 4100, 3200], ['Idiomas', 2600, 2100],
+    ],
 
-    carreras: ['Todas', 'Desarrollo de sistemas', 'Contabilidad', 'Administración', 'Marketing', 'Extensión y talleres'],
-    carreraFactor: [1, 0.287, 0.255, 0.226, 0.162, 0.07],
-    carreraOpts: 'Todas=Todas las carreras|Desarrollo de sistemas=Desarrollo de sistemas|Contabilidad=Contabilidad|Administración=Administración|Marketing=Marketing|Extensión y talleres=Extensión y talleres',
+    /** Productos con matrícula: los mismos 14 de `deudas`. */
+    carreras: [
+      'Todas', 'Desarrollo de sistemas', 'Contabilidad', 'Administración', 'Marketing', 'Extensión y talleres', 'Gastronomía', 'Negocios internacionales',
+      'Diseño gráfico', 'Administración bancaria', 'Recursos humanos', 'Hotelería y turismo', 'Logística', 'Diseño de interiores', 'Idiomas',
+    ],
+    /** Peso de los cuatro productos principales y, al final, del conjunto de los demás. */
+    carreraFactor: [0.287, 0.255, 0.226, 0.162, 0.07],
+    /** Reparto de ese conjunto, de «Extensión y talleres» a «Idiomas». */
+    carreraResto: [24, 17, 13, 11, 9, 8, 6, 5, 4, 3],
     /** Promociones por llenarse: [producto, código de sede, ciclo, secciones, matriculados, capacidad] */
     llenarse: [
       ['CON', 'LCE', 'I', 5, 187, 200],
@@ -78,6 +90,37 @@
     return out;
   }
 
+  /**
+   * Cruce producto × modalidad de una sede. Cada fila suma los matriculados del producto
+   * y cada columna los de la modalidad, para que «Todas» coincida con las demás tarjetas.
+   */
+  function cruce(filas, columnas, clave) {
+    const resto = columnas.slice();
+    return filas.map((n, i) => {
+      if (i === filas.length - 1) return resto.slice();
+      const out = reparte(n, resto.map((r, c) => r * vario(clave + i, c, 0.2)), true);
+      // El redondeo o la variación no pueden superar lo que queda en la modalidad.
+      out.forEach((v, c) => {
+        let sobra = v - resto[c];
+        for (let k = 0; sobra > 0 && k < out.length; k++) {
+          const cabe = Math.min(sobra, Math.max(0, resto[k] - out[k]));
+          out[k] += cabe;
+          out[c] -= cabe;
+          sobra -= cabe;
+        }
+      });
+      out.forEach((v, c) => { resto[c] -= v; });
+      return out;
+    });
+  }
+
+  /** Matriculados de una sede por producto, en el orden de `carreras`. */
+  function productos(inst, mat, i) {
+    const grupos = reparte(mat, d.carreraFactor.map((f, c) => f * vario(inst + 'car' + c, i, 0.15)), true);
+    const resto = reparte(grupos.pop(), d.carreraResto.map((f, c) => f * vario(inst + 'res' + c, i, 0.15)), true);
+    return grupos.concat(resto);
+  }
+
   /** Todas las sedes de una institución con sus indicadores. */
   const cache = {};
   function porSede(inst) {
@@ -96,7 +139,8 @@
     const pTot = d.pagos.map((p) => rep(p[2] + p[3] + p[4], 'pag', 0));
     const pPe = d.pagos.map((p) => rep(p[3], 'pag', 0));
     const pVe = d.pagos.map((p) => rep(p[4], 'pag', 0, false, true));
-    const deu = d.deudas.map((x, i) => rep(x[1], 'deu' + i, 0.12, false, true));
+    const deuVe = d.deudas.map((x, i) => rep(x[1], 'deu' + i, 0.12, true, true));
+    const deuPv = d.deudas.map((x, i) => rep(x[2], 'dpv' + i, 0.12, true));
 
     // Promociones: las del diseño (trasladadas a las sedes de la institución) y tres más por sede
     const Z = App.data.accesos.SEDES.zegel;
@@ -117,11 +161,12 @@
       i26: i26.map((m) => m[i]), i25: i25.map((m) => m[i]),
       embudo: emb.map((e) => e[i]),
       pagos: pTot.map((t, m) => [t[i] - pPe[m][i] - pVe[m][i], pPe[m][i], pVe[m][i]]),
-      deudas: deu.map((x) => x[i]),
-      carreras: reparte(s[2], d.carreraFactor.slice(1).map((f, c) => f * vario(inst + 'car' + c, i, 0.15)), true),
+      deuVencido: deuVe.map((x) => x[i]), deuPorVencer: deuPv.map((x) => x[i]),
+      carreras: productos(inst, s[2], i),
       modalidad: reparte(s[2], d.modalidad.map((m, c) => m[1] * vario(inst + 'mod' + c, i, 0.15)), true),
       llenarse: llen[i].map((r) => ({ code: r[0] + '-2026II-' + s[0] + '-' + r[1], meta: s[1] + ' · ' + r[2] + ' secciones', mat: r[3], cap: r[4] })),
     }));
+    cache[inst].forEach((r) => { r.carrerasMod = cruce(r.carreras, r.modalidad, inst + r.nombre + 'cm'); });
     return cache[inst];
   }
 
@@ -133,7 +178,9 @@
       sedes: R,
       kpis: col('kpis'), ingresos2026: col('i26'), ingresos2025: col('i25'), embudo: col('embudo'),
       pagos: d.pagos.map((p, m) => [0, 1, 2].map((c) => suma(R.map((r) => r.pagos[m][c])))),
-      deudas: col('deudas'), carreras: col('carreras'), modalidad: col('modalidad'),
+      deuVencido: col('deuVencido'), deuPorVencer: col('deuPorVencer'), carreras: col('carreras'), modalidad: col('modalidad'),
+      /** [producto][modalidad]: matriculados sumados entre las sedes. */
+      carrerasMod: d.carreras.slice(1).map((_, p) => d.modalidad.map((_m, m) => suma(R.map((r) => r.carrerasMod[p][m])))),
       llenarse: R.reduce((a, r) => a.concat(r.llenarse), []).sort((a, b) => b.mat / b.cap - a.mat / a.cap).slice(0, 5),
     };
   };

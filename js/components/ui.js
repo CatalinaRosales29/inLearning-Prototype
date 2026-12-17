@@ -6,6 +6,11 @@
  *   App.ui.cardHead('filter', 'Filtros de búsqueda')                  -> título de tarjeta con ícono
  *   App.ui.ck(on)                                                    -> casilla de verificación
  *   App.ui.ckBtn(on, { label, click, attrs, disabled })              -> casilla accionable (tablas)
+ *   App.ui.accion('editar', { nombre, click, label, attrs })         -> botón estándar de la columna ACCIONES
+ *   App.ui.avatares([{ id, nombre, sigla | icon }])                  -> Avatar Group: institutos en círculos apilados
+ *   App.ui.modulo({ id, nombre, icon? })                             -> un solo instituto: círculo con su logo + nombre
+ *   App.ui.dialogo({ key, tipo, icon, titulo, desc, nota, no, si })  -> diálogo de confirmación, igual en toda la plataforma
+ *   App.ui.estado('Activo')                                         -> estado Activo / Inactivo con ícono
  *   App.ui.radio(on)                                                 -> botón de opción
  *   App.ui.placeholder(...)                                          -> módulo fuera del prototipo
  *   App.ui.saveBar({ text, hint, discard, save })                    -> barra fija de cambios pendientes
@@ -95,6 +100,75 @@
     );
   }
 
+  /**
+   * Estándar global de la columna ACCIONES: cada tipo de acción tiene siempre el mismo ícono, color y nombre.
+   * Índigo: ver detalle · azul: editar, duplicar y horario · rojo: eliminar o quitar · naranja: contraseña · verde / gris: activo / inactivo.
+   * Una acción nueva se agrega aquí; los módulos no definen botones propios. Van dentro de .row-actions.
+   */
+  const ACCIONES = {
+    ver: ['eye', 'indigo', 'Ver detalle'],
+    horario: ['calendar', 'blue', 'Ver horario'],
+    duplicar: ['duplicate', 'blue', 'Duplicar'],
+    editar: ['edit', 'blue', 'Editar'],
+    contrasena: ['lock', 'amber', 'Restablecer contraseña'],
+    desactivar: ['power', 'green', 'Desactivar'],
+    activar: ['ban', 'gray', 'Activar'],
+    protegido: ['lock', 'gray', 'Protegido'],
+    eliminar: ['trash', 'red', 'Eliminar'],
+    quitar: ['close', 'red', 'Quitar'],
+  };
+
+  /** o: { nombre (registro, para lectores de pantalla), click, label (si cambia el nombre), attrs }. Sin click queda deshabilitado. */
+  function accion(tipo, o) {
+    const [icon, tono, nombre] = ACCIONES[tipo];
+    const label = o.label || nombre;
+    return (
+      '<button type="button" class="icon-btn icon-btn--' + tono + '" title="' + esc(label) + '" aria-label="' + esc(label + (o.nombre ? ': ' + o.nombre : '')) + '"' +
+      (o.click ? ' data-click="' + o.click + '"' : ' disabled') + (o.attrs || '') + '>' + App.icon(icon, 17) + '</button>'
+    );
+  }
+
+  /**
+   * Avatar Group: un círculo por instituto o ámbito, con su sigla o ícono y su color (.avatar--<id>).
+   * El nombre completo sale al pasar el mouse; en tablet y móvil no hay tooltip propio y se usa title.
+   */
+  function avatares(lista) {
+    const nativo = App.responsive.menuPanel();
+    return '<div class="avatars" role="img" aria-label="' + esc(lista.map((a) => a.nombre).join(', ')) + '">' + lista.map((a) =>
+      '<span class="avatar avatar--' + a.id + '"' + (nativo ? ' title="' + esc(a.nombre) + '"' : ' data-tip="' + esc(a.nombre) + '" data-enter="tip.show" data-leave="tip.hide"') + '>' +
+      (a.icon ? App.icon(a.icon, 14) : esc(a.sigla)) + '</span>').join('') + '</div>';
+  }
+
+  /** Un solo instituto o ámbito: círculo con su logo (o ícono, si no tiene) y su nombre al lado. */
+  function modulo(m) {
+    return '<span class="modulo"><span class="avatar avatar--' + m.id + '" aria-hidden="true">' + (m.icon ? App.icon(m.icon, 14) : '<span class="avatar__logo"></span>') + '</span>' + esc(m.nombre) + '</span>';
+  }
+
+  /**
+   * Diálogo de confirmación: degradado e ícono según el tipo, tres niveles de texto y dos botones.
+   * o: { key, tipo: 'marca' | 'warning' | 'success' | 'error', icon, titulo,
+   *      desc: HTML, el dato afectado (lo importante en <strong>) · nota: HTML, la consecuencia,
+   *      extra: HTML opcional antes de los botones · ancho: true con resumen · no, si: [etiqueta, acción] }
+   */
+  function dialogo(o) {
+    const id = o.key + '-dlg';
+    return (
+      '<div class="backdrop" data-key="' + o.key + '"><div class="' + App.cx('confirm confirm--' + o.tipo, o.ancho && 'confirm--wide') + '" role="alertdialog" aria-modal="true" aria-labelledby="' + id + '-t" aria-describedby="' + id + '-d ' + id + '-n">' +
+      '<span class="confirm__icon">' + App.icon(o.icon, 28) + '</span>' +
+      '<span id="' + id + '-t" class="confirm__title">' + o.titulo + '</span>' +
+      '<span id="' + id + '-d" class="confirm__desc">' + o.desc + '</span>' +
+      '<span id="' + id + '-n" class="confirm__note">' + o.nota + '</span>' + (o.extra || '') +
+      '<div class="confirm__actions"><button type="button" id="' + id + '-no" class="btn btn--secondary" data-click="' + o.no[1] + '">' + o.no[0] + '</button>' +
+      '<button type="button" class="btn ' + (o.tipo === 'error' ? 'btn--danger' : 'btn--primary') + '" data-click="' + o.si[1] + '">' + o.si[0] + '</button></div></div></div>'
+    );
+  }
+
+  /** Estado Activo / Inactivo, igual en todas las tablas y modales. */
+  function estado(valor) {
+    const on = valor === 'Activo';
+    return '<span class="chip chip--estado ' + (on ? 'chip--ok' : 'chip--neutral') + '">' + App.icon(on ? 'okCircle' : 'xCircle', 14) + esc(valor) + '</span>';
+  }
+
   /** Barra fija de cambios pendientes. text: HTML · discard, save: [etiqueta, acción] */
   function saveBar(o) {
     return (
@@ -105,5 +179,5 @@
     );
   }
 
-  App.ui = { crumbs, pageHead, pageBar, cardHead, ck, ckBtn, radio, placeholder, saveBar };
+  App.ui = { crumbs, pageHead, pageBar, cardHead, ck, ckBtn, radio, placeholder, saveBar, accion, avatares, modulo, dialogo, estado };
 })();

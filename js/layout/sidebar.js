@@ -85,7 +85,7 @@
       (s.navOpen ? '<div class="nav-scrim" data-key="nav-scrim" data-click="nav.closePanel"></div>' : '') +
       '<aside class="' + App.cx('sb', s.navOpen && 'is-panel-open') + '" id="menu-lateral" data-key="sidebar" style="--sb-w:' + width(s) + '">' +
       '<div class="sb__brand">' +
-      '<img class="sb__logo-new" src="assets/img/zegel-white.svg" alt="Zegel">' +
+      '<img class="sb__logo-new" src="assets/img/sidebar-zegel.svg" alt="Zegel">' +
       '<div class="sb__logo-alt" aria-hidden="true"></div>' +
       (labels ? '<div class="sb__brand-text"><span class="sb__inst">' + esc(App.ctx.instName) + '</span><span class="sb__app">Gestión académica</span></div>' : '') +
       '<button type="button" class="sb__close" aria-label="Cerrar menú" data-click="nav.closePanel">' + App.icon('close', 18) + '</button>' +

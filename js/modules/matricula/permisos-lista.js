@@ -53,8 +53,8 @@
       '<td class="perm-td-pr12"><div class="stack"><span class="perm-first">' + esc(n ? p.permisos[0].name : '—') + '</span>' +
       (n > 1 ? '<span class="perm-more">+' + (n - 1) + (n > 2 ? ' permisos más' : ' permiso más') + '</span>' : '') + '</div></td>' +
       '<td class="perm-actions-cell"><div class="row-actions">' +
-      '<button type="button" class="icon-btn icon-btn--blue" title="Ver / editar" data-click="permForm.open" data-id="' + p.id + '">' + App.icon('edit', 17) + '</button>' +
-      App.when(App.access.can('perm.eliminar'), '<button type="button" class="icon-btn icon-btn--red" title="Eliminar" data-click="perm.askDel" data-id="' + p.id + '">' + App.icon('trash', 17) + '</button>') +
+      App.ui.accion('editar', { label: 'Ver / editar', nombre: p.numero, click: 'permForm.open', attrs: ' data-id="' + p.id + '"' }) +
+      App.when(App.access.can('perm.eliminar'), App.ui.accion('eliminar', { nombre: p.numero, click: 'perm.askDel', attrs: ' data-id="' + p.id + '"' })) +
       '</div></td></tr>'
     );
   }
@@ -62,15 +62,12 @@
   function deleteDialog(s) {
     const del = s.permisos.find((p) => p.id === s.delId);
     if (!del) return '';
-    return (
-      '<div class="backdrop" data-key="perm-del"><div class="danger-dialog" role="alertdialog" aria-modal="true" aria-labelledby="del-title" aria-describedby="del-desc">' +
-      '<span class="danger-dialog__icon">' + App.icon('trashLg', 28, { sw: 1.9 }) + '</span>' +
-      '<span id="del-title" class="danger-dialog__title">¿Eliminar este permiso?</span>' +
-      '<span id="del-desc" class="danger-dialog__desc"><strong>' + esc(del.numero) + '</strong> · ' + esc(del.solName) + '</span>' +
-      '<span class="danger-dialog__note" role="note">Esta acción es permanente y no podrás recuperar el registro.</span>' +
-      '<div class="danger-dialog__actions"><button type="button" class="btn btn--secondary" data-click="perm.cancelDel">Cancelar</button>' +
-      '<button type="button" class="btn btn--danger" data-click="perm.confirmDel">Sí, eliminar</button></div></div></div>'
-    );
+    return App.ui.dialogo({
+      key: 'perm-del', tipo: 'error', icon: 'trashLg', titulo: '¿Eliminar este permiso?',
+      desc: '<strong>' + esc(del.numero) + '</strong>&nbsp;· ' + esc(del.solName),
+      nota: 'Esta acción es permanente y no podrás recuperar el registro.',
+      no: ['Cancelar', 'perm.cancelDel'], si: ['Sí, eliminar', 'perm.confirmDel'],
+    });
   }
 
   function render(s) {
@@ -98,8 +95,8 @@
       (s.pFiltOpen ? filterPopover(s) : '') +
       '</div></div>' +
       '<table class="tbl tbl--ancha perm-tbl"><thead><tr class="tbl__head">' +
-      '<th class="th-pl" style="width:12%">NÚMERO</th><th style="width:24%">SOLICITANTE</th><th style="width:20%">PROGRAMA</th><th style="width:8%">PERIODO</th>' +
-      '<th style="width:13%">SEDE</th><th style="width:15%">PERMISOS</th><th class="th-actions" style="width:8%">ACCIONES</th></tr></thead><tbody>' +
+      '<th class="th-pl" style="width:11.5%">NÚMERO</th><th style="width:23%">SOLICITANTE</th><th style="width:19%">PROGRAMA</th><th style="width:8%">PERIODO</th>' +
+      '<th style="width:13%">SEDE</th><th style="width:15%">PERMISOS</th><th class="th-actions" style="width:10.5%">ACCIONES</th></tr></thead><tbody>' +
       paged.rows.map(row).join('') +
       '</tbody></table>' +
       (list.length ? '' : '<div class="empty-state">No hay permisos registrados con los filtros aplicados.</div>') +
