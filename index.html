@@ -16,52 +16,26 @@
 <body class="login">
   <div class="lg" data-screen-label="Login">
 
-    <!-- Panel visual (decorativo) -->
-    <aside class="lg-art" aria-hidden="true">
-      <div class="lg-art__grad"></div>
-      <div class="lg-art__dots"></div>
-      <div class="lg-blob lg-blob--1"></div>
-      <div class="lg-blob lg-blob--2"></div>
-      <div class="lg-blob lg-blob--3"></div>
-      <div class="lg-blob lg-blob--4"></div>
-      <div class="lg-blob lg-blob--5"></div>
+    <!-- Panel visual: foto del campus con degradado corporativo, marcas e instituciones -->
+    <aside class="lg-art" aria-label="inLearning · Grupo Intercorp">
+      <div class="lg-art__circle" aria-hidden="true"></div>
 
-      <div class="lg-art__center">
-        <div class="lg-art__stage">
-          <div class="lg-glass">
-            <div class="lg-chart">
-              <div class="lg-chart__top">
-                <div class="lg-chart__kpi">
-                  <span class="lg-chart__label">Matriculados</span>
-                  <span class="lg-chart__value"><span class="lg-chart__num">12 480</span><span class="lg-chart__delta">+4,2%</span></span>
-                </div>
-                <span class="lg-chart__seg"><span class="is-on">2026-I</span><span>2025-II</span></span>
-              </div>
-              <div class="lg-chart__bars">
-                <span style="height:38%;background:var(--color-inlearning-orange-50)"></span>
-                <span style="height:52%;background:var(--color-inlearning-orange-50)"></span>
-                <span style="height:46%;background:var(--color-inlearning-orange-50)"></span>
-                <span style="height:64%;background:var(--color-inlearning-orange-200)"></span>
-                <span style="height:58%;background:var(--color-inlearning-orange-200)"></span>
-                <span style="height:76%;background:var(--color-inlearning-orange-400)"></span>
-                <span style="height:70%;background:var(--color-inlearning-orange-400)"></span>
-                <span style="height:92%;background:var(--color-inlearning-orange-500)"></span>
-              </div>
-            </div>
-          </div>
-          <div class="lg-float lg-float--bl">
-            <span class="lg-float__ic lg-float__ic--ok"><i data-icon="loginCheck" data-size="18"></i></span>
-            <span class="lg-float__text"><span class="lg-float__title">Carga hábil generada</span><span class="lg-float__sub">1 248 alumnos procesados</span></span>
-          </div>
-          <div class="lg-float lg-float--tr">
-            <span class="lg-float__ic lg-float__ic--cap"><i data-icon="gradCap" data-size="18"></i></span>
-            <span class="lg-float__text"><span class="lg-float__title">4 instituciones</span><span class="lg-float__sub">Un solo acceso</span></span>
-          </div>
-        </div>
-        <div class="lg-art__copy">
-          <span class="lg-art__title">Gestión académica y financiera en un solo lugar</span>
-          <span class="lg-art__sub">Zegel IPAE, IDAT, Corriente Alterna e ITS</span>
-        </div>
+      <div class="lg-brand">
+        <span class="lg-brand__inl"><span class="lg-brand__name">inLearning</span><span class="lg-brand__tag">Escuelas de Educación Superior</span></span>
+        <span class="lg-brand__sep" aria-hidden="true"></span>
+        <span class="lg-brand__group"><span class="lg-brand__mark" aria-hidden="true"></span>Grupo Intercorp</span>
+      </div>
+
+      <ul class="lg-insts" aria-label="Instituciones">
+        <li class="lg-inst"><img src="assets/img/zegel-white.svg" alt="Zegel IPAE" class="lg-inst__img lg-inst__img--zegel"></li>
+        <li class="lg-inst"><img src="assets/img/logo-idat-white.png" alt="IDAT" class="lg-inst__img lg-inst__img--idat"></li>
+        <li class="lg-inst"><img src="assets/img/logo-corriente.png" alt="Corriente Alterna" class="lg-inst__img lg-inst__img--ca"></li>
+        <li class="lg-inst"><img src="assets/img/logo-its-innova-white.png" alt="ITS - Innova Teaching School" class="lg-inst__img lg-inst__img--ci"></li>
+      </ul>
+
+      <div class="lg-art__copy">
+        <h2 class="lg-art__title">Gestión académica y financiera en un solo lugar</h2>
+        <p class="lg-art__sub">Zegel IPAE, IDAT, Corriente Alterna, Centro de la Imagen e ITS</p>
       </div>
     </aside>
 
@@ -70,7 +44,7 @@
       <div class="lg-main__center">
         <form class="lg-form" id="login-form" novalidate>
           <h1 class="lg-form__title">Iniciar Sesión</h1>
-          <p class="lg-form__desc">Ingresa tus credenciales para acceder al sistema administrativo</p>
+          <p class="lg-form__desc">Ingresa tus credenciales corporativas para acceder al portal administrativo</p>
 
           <label for="il-perfil" class="lg-label">Perfil de acceso</label>
           <div class="lg-input-wrap lg-input-wrap--select">
@@ -87,7 +61,7 @@
           </div>
           <span id="il-email-err" class="lg-err"></span>
 
-          <label for="il-pass" class="lg-label">Contraseña</label>
+          <div class="lg-label-row"><label for="il-pass" class="lg-label">Contraseña</label><a class="lg-forgot" href="mailto:soporte@inlearning.edu.pe?subject=Restablecer%20contrase%C3%B1a">¿Olvidaste tu contraseña?</a></div>
           <div class="lg-input-wrap">
             <i data-icon="lockLogin" data-size="17" data-stroke="var(--color-gray-500)"></i>
             <input id="il-pass" class="lg-input lg-input--pass" type="password" autocomplete="current-password" value="inlearning2026" placeholder="Ingresa tu contraseña" aria-invalid="false" aria-describedby="il-pass-err">
@@ -96,11 +70,13 @@
           <span id="il-pass-err" class="lg-err lg-err--pass"></span>
 
           <button type="submit" class="lg-submit" id="il-submit">Iniciar sesión</button>
+
+          
         </form>
       </div>
       <div class="lg-foot">
         <span>© 2026 inLearning. Todos los derechos reservados.</span>
-        <span>¿Problemas para ingresar? Escribe a <a href="mailto:soporte@inlearning.edu.pe">soporte@inlearning.edu.pe</a></span>
+        <span>¿Problemas para ingresar? <a href="mailto:soporte@inlearning.edu.pe"><strong>soporte@inlearning.edu.pe</strong></a></span>
       </div>
     </main>
   </div>

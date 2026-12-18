@@ -57,6 +57,7 @@
       navMode: nav === 'p2' || nav === 'p3' ? nav : 'p1',
       flat: ls(K.flat) !== '0',
       sombras: ls(K.sombras) !== '0',
+      vistaModo: App.vistaModo.inicial(),
     };
   }
 

@@ -76,6 +76,9 @@
     elegirPerfil();
     render();
   });
+  // Cuenta institucional (SSO simulado): mismo ingreso que el formulario.
+  const sso = document.getElementById('il-sso');
+  if (sso) sso.addEventListener('click', () => form.requestSubmit());
   email.addEventListener('input', render);
   pass.addEventListener('input', render);
   eye.addEventListener('click', () => {

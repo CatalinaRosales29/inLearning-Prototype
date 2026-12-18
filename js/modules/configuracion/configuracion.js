@@ -48,13 +48,18 @@
     return (
       App.ui.crumbs(['Inicio', 'Configuración'], 'Formularios') +
       App.ui.pageHead('Configuración', 'Preferencias de los formularios. Los cambios se guardan en este navegador.') +
+      App.vistaModo.selector(s) +
       PREFS.map((p) => prefCard(s, p)).join('') +
       '<div class="cfg-card cfg-card--split"><div class="cfg-card__head"><div class="cfg-card__text">' +
       '<span class="cfg-card__label">Diseño del formulario de permisos</span>' +
-      '<span class="cfg-card__desc">Define cómo se abre “Nuevo permiso de matrícula”. Se aplica al instante.</span></div>' +
+      '<span class="cfg-card__desc">Define cómo se abre “Nuevo permiso de matrícula” en la Propuesta UX. Se aplica al instante.</span></div>' +
       '<div class="cfg-card__actions"><div class="cfg-card__ctrl">' +
       App.PSelect.render({ id: 'cfg-variant', value: s.formVariant, options: V.map((v, i) => ({ value: v.id, label: (i + 1) + '. ' + v.name })), height: 44, onChange: 'cfg.variant' }) +
-      '</div><button type="button" class="cfg-try" data-click="permForm.new">Probar ahora</button></div></div>' +
+      '</div>' +
+      (App.vistaModo.esUX(s)
+        ? '<button type="button" class="cfg-try" data-click="permForm.new">Probar ahora</button>'
+        : '<button type="button" class="cfg-try" disabled aria-disabled="true" title="Disponible con el modo Propuesta UX">Probar ahora</button>') +
+      '</div></div>' +
       '<div class="cfg-variants">' + V.map((v, i) => variantCard(s, v, i)).join('') + '</div></div>'
     );
   }

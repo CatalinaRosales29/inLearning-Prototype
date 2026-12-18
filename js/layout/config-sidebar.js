@@ -1,6 +1,6 @@
 /**
  * Menú lateral de Configuración general: misma estructura que el del sistema (sidebar.js),
- * con el logo de inLearning en lugar de la institución y tres secciones.
+ * con el logo de inLearning en lugar de la institución y cuatro secciones.
  * En Angular: <app-config-sidebar>.
  */
 (function () {
@@ -13,6 +13,7 @@
     { id: 'usuarios', label: 'Usuarios', icon: 'user' },
     { id: 'roles', label: 'Roles', icon: 'perm' },
     { id: 'auditoria', label: 'Auditoría', icon: 'cambioHor' },
+    { id: 'visualizacion', label: 'Visualización', icon: 'conf' },
   ];
 
   const found = (s) => {

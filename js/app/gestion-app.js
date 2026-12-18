@@ -48,7 +48,36 @@
   /* ------------------------------------------------------------------ */
   /* Enrutado del contenido principal                                     */
   /* ------------------------------------------------------------------ */
+  /** Módulo y opción activos del menú (título del estado vacío de la Vista mejorada). */
+  function actual(s) {
+    if (s.tab === 'Dashboard') return { modulo: 'Inicio', label: 'Dashboard' };
+    const g = App.nav.groups(s).find((x) => x.kids.some((k) => k[2]));
+    const k = g && g.kids.find((x) => x[2]);
+    return k ? { modulo: g.label, label: k[0] } : { modulo: s.tab, label: s.tab };
+  }
+
+  /**
+   * Modo de visualización: el flujo construido solo se muestra con «Propuesta UX».
+   * Con «Vista mejorada» (por defecto) el área de contenido muestra un estado vacío;
+   * Configuración se muestra siempre porque ahí se elige el modo.
+   */
   function content(s) {
+    if (s.tab !== 'Configuración' && !App.vistaModo.esUX(s)) {
+      // Vistas mejoradas ya construidas
+      if (s.tab === 'Dashboard') return App.dashboard.render(s); // mismo Dashboard que la Propuesta UX
+      if (s.tab === 'Matrícula' && s.matItem === 'genCarga') return App.cargaHabilMejorada.render(s);
+      if (s.tab === 'Matrícula' && s.matItem === 'genCargaExt') return App.cargaHabilExtMejorada.render(s);
+      if (s.tab === 'Matrícula' && s.matItem === 'batch') return App.preMatriculaMejorada.render(s);
+      if (s.tab === 'Matrícula' && s.matItem === 'preInsc') return App.preInscripcionMejorada.render(s);
+      if (s.tab === 'Matrícula' && s.matItem === 'preMat') return App.preMatMejorada.render(s);
+      const a = actual(s);
+      return App.vistaModo.vacio(App.ui.crumbs(['Inicio', a.modulo], a.label), a.label, a.modulo);
+    }
+    return flujo(s);
+  }
+
+  /** Flujo interno construido (Propuesta UX). */
+  function flujo(s) {
     switch (s.tab) {
       case 'Dashboard':
         return App.dashboard.render(s);
@@ -77,6 +106,16 @@
     }
   }
 
+  /** Modales y paneles del flujo construido (Propuesta UX). En Vista mejorada solo se usa el del Dashboard. */
+  function overlays(s) {
+    return (
+      App.permisoForm.renderOverlay(s) +
+      App.promocionModal.render(s) +
+      App.dashboard.renderOverlay(s) +
+      App.permisosLista.deleteDialog(s)
+    );
+  }
+
   function view(s) {
     const nav = App.responsive.vistaNav(s);
     return (
@@ -90,10 +129,7 @@
       '<main class="main" data-key="main"><div class="main__inner">' +
       content(s) +
       '</div></main></div>' +
-      App.permisoForm.renderOverlay(s) +
-      App.promocionModal.render(s) +
-      App.dashboard.renderOverlay(s) +
-      App.permisosLista.deleteDialog(s) +
+      (App.vistaModo.esUX(s) ? overlays(s) : App.dashboard.renderOverlay(s)) +
       App.feedback.renderToast(s) +
       '</div>'
     );

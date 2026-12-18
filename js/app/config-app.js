@@ -33,14 +33,23 @@
     ...App.notificaciones.inicial(), userOpen: false, toast: null, toastOut: false, psOpen: null,
     // Preferencias de interfaz guardadas
     flat: ls('flat') !== '0', sombras: ls('sombras') !== '0',
+    vistaModo: App.vistaModo.inicial(),
   });
   // Con el menú oculto (tablet y móvil) el navbar muestra este nombre.
   App.ctx = { store: store, instName: 'Configuración' };
 
-  const VISTAS = { usuarios: App.usuarios, roles: App.roles, auditoria: App.auditoria };
+  /** Visualización: selector del modo de visualización (siempre disponible). */
+  const visualizacion = {
+    render: (s) =>
+      App.ui.crumbs(['Inicio', 'Configuración'], 'Visualización') +
+      App.ui.pageHead('Visualización', 'Preferencias de visualización del sistema. Los cambios se guardan en este navegador.') +
+      App.vistaModo.selector(s),
+  };
+  const VISTAS = { usuarios: App.usuarios, roles: App.roles, auditoria: App.auditoria, visualizacion: visualizacion };
   // ?vista= : enlace directo desde una notificación de Gestión Académica.
   const pedida = new URLSearchParams(window.location.search).get('vista');
   if (Object.keys(VISTAS).includes(pedida)) store.set({ confView: pedida });
+  /** Usuarios, Roles y Auditoría se muestran igual en «Vista mejorada» y en «Propuesta UX». */
   const content = (s) => VISTAS[s.confView].render(s);
 
   function view(s) {

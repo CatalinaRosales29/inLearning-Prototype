@@ -55,6 +55,12 @@ sin conexión el navegador usará una fuente de sistema.
      de íconos ni las pestañas) › Formularios: estilo de color, estilo de contenedores (con o sin sombras), navegación (P1 / P2 / P3),
      y variante del formulario de permisos. Se guardan en `localStorage`.
 
+- **Modo de visualización** (Configuración › Formularios en cada institución y Configuración general › Visualización; `js/components/vista-modo.js`):
+  *Vista mejorada* (por defecto) muestra en el área de contenido un estado vacío «pendiente de estructura funcional», sin tocar
+  menú lateral, barra superior ni navegación; *Propuesta UX* muestra todo el flujo construido. Se guarda en `localStorage`
+  (`inlearning.ui.vistaModo`) y lo comparten ambas páginas. Excepción: el Dashboard y las vistas de administración
+  (Usuarios, Roles y Auditoría) se muestran y funcionan igual en ambos modos.
+
 Los datos son de demostración (`js/data/*.mock.js`) y viven en memoria: al recargar se restauran.
 
 ## Perfiles y permisos
