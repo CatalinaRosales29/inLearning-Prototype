@@ -40,12 +40,13 @@
   // Al volver con «Atrás» el navegador puede restaurar la página con la transición puesta.
   window.addEventListener('pageshow', (ev) => { if (ev.persisted) window.location.reload(); });
 
-  const state = { show: false, loading: false, tried: false };
+  // auth: mensaje de la última validación de la cuenta (correo no registrado, cuenta o rol inactivos…).
+  const state = { show: false, loading: false, tried: false, auth: '' };
 
   function errors() {
     const e = email.value.trim();
     return {
-      email: !e ? 'Ingresa tu correo electrónico.' : !/^\S+@\S+\.\S+$/.test(e) ? 'Ingresa un correo válido.' : '',
+      email: !e ? 'Ingresa tu correo electrónico.' : !/^\S+@\S+\.\S+$/.test(e) ? 'Ingresa un correo válido.' : state.auth,
       pass: !pass.value ? 'Ingresa tu contraseña.' : '',
     };
   }
@@ -79,7 +80,7 @@
   // Cuenta institucional (SSO simulado): mismo ingreso que el formulario.
   const sso = document.getElementById('il-sso');
   if (sso) sso.addEventListener('click', () => form.requestSubmit());
-  email.addEventListener('input', render);
+  email.addEventListener('input', () => { state.auth = ''; render(); });
   pass.addEventListener('input', render);
   eye.addEventListener('click', () => {
     state.show = !state.show;
@@ -90,14 +91,26 @@
     ev.preventDefault();
     if (state.loading) return;
     state.tried = true;
+    state.auth = '';
     const er = errors();
     if (er.email || er.pass) return render();
+    // La cuenta debe existir en inlearning_usuarios, estar activa y tener un rol activo.
+    const res = App.access.autenticar(email.value, pass.value);
+    if (res.error) {
+      state.auth = res.error;
+      render();
+      email.focus();
+      return;
+    }
     state.loading = true;
     render();
     App.ingreso.animar(capa, 'inl', true);
+    App.access.login(res); // guarda inlearning_sesion (usuario y rolId) antes de salir
+    // El fade-out del contenido termina en App.ingreso.SALIDA: en ese instante se cambia de página.
+    // El fondo del documento toma el color de la transición por si el navegador muestra un cuadro intermedio.
     setTimeout(() => {
-      App.access.login(perfil.value);
-      window.location.href = 'seleccion-institucion.html#ingreso';
+      document.documentElement.style.background = '#171717';
+      window.location.replace('seleccion-institucion.html#ingreso');
     }, App.ingreso.SALIDA);
   });
 

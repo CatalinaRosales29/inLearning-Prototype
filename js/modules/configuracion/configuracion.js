@@ -49,6 +49,7 @@
       App.ui.crumbs(['Inicio', 'Configuración'], 'Formularios') +
       App.ui.pageHead('Configuración', 'Preferencias de los formularios. Los cambios se guardan en este navegador.') +
       App.vistaModo.selector(s) +
+      App.loginDiseno.selector(s) +
       PREFS.map((p) => prefCard(s, p)).join('') +
       '<div class="cfg-card cfg-card--split"><div class="cfg-card__head"><div class="cfg-card__text">' +
       '<span class="cfg-card__label">Diseño del formulario de permisos</span>' +

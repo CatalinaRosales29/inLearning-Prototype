@@ -1,0 +1,142 @@
+/* ==========================================================================
+   Login · Diseño 3 — pantalla dividida 50 / 50 de borde a borde.
+   Se activa con html.login-d2.login-d3: hereda del Diseño 2 los campos, el carrusel y la
+   lógica, y aquí define el lienzo, el banner institucional y el formulario centrado,
+   de modo que todo calce en 100vh sin desplazar la página.
+   ========================================================================== */
+
+html:not(.login-d3) .l3-only { display: none !important; }
+
+/* Paleta del Diseño 3: naranja vibrante, carbón y grises cálidos */
+html.login-d3 {
+  --l3-orange: #F25C05;
+  --l3-ink: #18181B;
+  --zg-accent: #E4570A;
+  --zg-accent-h: #C94A06;
+}
+
+/* ---------- Lienzo: 100vw × 100vh, sin márgenes ni radios ---------- */
+html.login-d3,
+html.login-d3 body.login { height: 100%; overflow: hidden; }
+html.login-d3 body.login { margin: 0; padding: 0; min-height: 0; display: block; background: var(--color-white); }
+/* Sin la trama de puntos del fondo crema */
+html.login-d3 body.login::before,
+html.login-d3 body.login::after { content: none; }
+
+html.login-d3 .lg {
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  width: 100vw; max-width: none; height: 100vh; height: 100dvh; min-height: 0;
+  margin: 0; padding: 0; border: 0; border-radius: 0; box-shadow: none; overflow: hidden;
+  /* Iluminación naranja difusa en la esquina inferior derecha */
+  background:
+    radial-gradient(46vw 60vh at 104% 108%, var(--color-alpha-inlearning-orange-24) 0%, var(--color-alpha-inlearning-orange-8) 45%, transparent 75%),
+    radial-gradient(24vw 28vh at 98% 100%, rgba(254, 241, 237, 0.85) 0%, transparent 70%),
+    var(--color-white);
+}
+
+/* ---------- Panel izquierdo: banner institucional ---------- */
+html.login-d3 .l2-art { min-width: 0; height: 100%; border-radius: 0; background: #121214; }
+/* Degradado arquitectónico envolvente: carbón arriba, matiz terracota al centro, carbón profundo abajo */
+html.login-d3 .l2-art::before {
+  inset: 0; height: auto; z-index: 1; /* por encima de las fotos del carrusel */
+  background: linear-gradient(180deg, rgba(18, 18, 20, 0.82) 0%, rgba(234, 88, 12, 0.12) 50%, rgba(18, 18, 20, 0.88) 100%);
+}
+html.login-d3 .l2-art::after { content: none; }
+
+/* Logo blanco flotando libre (sin caja), con sombra suave */
+html.login-d3 .l2-art__logo { display: none; }
+html.login-d3 .l3-logo {
+  position: absolute; z-index: 2; top: 3.5rem; left: 3.5rem;
+  display: block; width: clamp(190px, 16vw, 236px); height: auto;
+  filter: drop-shadow(0 4px 14px rgba(0, 0, 0, 0.45));
+}
+
+/* Título y subtítulo con barra de acento naranja; los indicadores del carrusel debajo */
+html.login-d3 .l2-art__copy { z-index: 2; left: 3.5rem; right: 3.5rem; bottom: clamp(28px, 5vh, 3.5rem); padding-left: 18px; }
+html.login-d3 .l2-art__copy::before {
+  content: ''; position: absolute; left: 0; top: 2px; width: 3px; border-radius: 2px; background: var(--l3-orange);
+  bottom: calc(8px + 22px); /* alto de los indicadores + su margen */
+}
+html.login-d3 .l2-art__title { max-width: 420px; font-size: clamp(22px, 1.9vw, 26px); text-shadow: 0 1px 12px rgba(0, 0, 0, 0.35); }
+html.login-d3 .l2-art__sub { font-size: 15px; opacity: 0.9; }
+html.login-d3 .l2-dots { margin: 22px 0 0 -18px; }
+
+/* ---------- Panel derecho: formulario con alineación vertical equilibrada ---------- */
+html.login-d3 .lg-main { min-width: 0; height: 100%; padding: 0 clamp(24px, 4vw, 64px); overflow-y: auto; overscroll-behavior: contain; }
+html.login-d3 .lg-main__center { min-height: 100%; align-items: center; justify-content: center; padding: clamp(24px, 5vh, 56px) 0; }
+html.login-d3 .lg-form { width: 100%; max-width: 420px; }
+
+/* Encabezado centrado */
+html.login-d3 .l3-eyebrow {
+  margin: 0 0 clamp(8px, 1.4vh, 12px); text-align: center;
+  font: var(--text-sm-semibold); letter-spacing: 0.12em; text-transform: uppercase; color: var(--color-gray-500);
+}
+html.login-d3 .l2-title {
+  margin: 0 0 clamp(8px, 1.4vh, 12px); text-align: center;
+  font: 800 clamp(36px, 5.4vh, 46px)/1.08 'Urbanist', var(--font-family-body); letter-spacing: -0.02em; color: var(--l3-ink);
+}
+html.login-d3 .l2-lead { display: none; }
+html.login-d3 .l2-desc { margin: 0 0 clamp(20px, 4vh, 36px); text-align: center; font-size: 15px; color: var(--color-gray-600); }
+
+/* Campos y acciones: ritmo vertical uniforme */
+html.login-d3 .lg-label { margin-bottom: 8px; color: var(--l3-ink); }
+html.login-d3 .lg-input { height: clamp(44px, 5.6vh, 48px); }
+html.login-d3 .lg-hint { margin-bottom: clamp(4px, 1.2vh, 12px); }
+html.login-d3 .lg-err { margin-bottom: clamp(4px, 1vh, 10px); }
+html.login-d3 .l2-opts { margin-bottom: clamp(14px, 2.4vh, 22px); }
+html.login-d3 body.login a.l2-forgot { color: var(--zg-accent); }
+html.login-d3 body.login a.l2-forgot:hover { color: var(--zg-accent-h); }
+
+/* Soporte: texto simple, sin caja ni borde */
+html.login-d3 .l3-help {
+  margin: clamp(16px, 3vh, 28px) 0 0; padding: 0; border: 0; background: none; text-align: center;
+  font: 400 14px/1.45 'Mulish', var(--font-family-body); color: var(--color-gray-700);
+}
+html.login-d3 body.login .l3-help a { font-weight: var(--font-weight-semibold); color: var(--zg-accent); text-decoration: none; }
+html.login-d3 body.login .l3-help a:hover { color: var(--zg-accent-h); text-decoration: underline; }
+html.login-d3 body.login .l3-help a:focus-visible { outline: 2px solid var(--color-info-main); outline-offset: 2px; border-radius: 2px; }
+
+/* Línea divisoria muy tenue, logos de las escuelas y derechos */
+html.login-d3 .l2-foot { margin-top: clamp(16px, 3vh, 28px); padding-top: clamp(14px, 2.4vh, 22px); border-top: 1px solid #f1f1f3; }
+html.login-d3 .l2-logos { gap: 24px; }
+html.login-d3 .l2-logo--zegel { height: 30px; }
+html.login-d3 .l2-logo--idat { height: 36px; }
+html.login-d3 .l2-logo--ca { width: 94px; }
+html.login-d3 .l2-logo--its { width: 76px; }
+html.login-d3 .l2-copy { margin-top: clamp(8px, 1.4vh, 14px); }
+
+/* ---------- Pantallas bajas (≤ 720 px de alto): todo más compacto ---------- */
+@media (max-height: 720px) and (min-width: 1024px) {
+  html.login-d3 .l3-logo { top: 2.25rem; left: 2.5rem; }
+  html.login-d3 .l2-art__copy { left: 2.5rem; right: 2.5rem; }
+  html.login-d3 .l3-help { font-size: 13px; }
+  html.login-d3 .l2-logo--zegel { height: 26px; }
+  html.login-d3 .l2-logo--idat { height: 30px; }
+  html.login-d3 .l2-logo--ca { width: 84px; }
+  html.login-d3 .l2-logo--its { width: 66px; }
+}
+
+/* ---------- Tablet y móvil: banner arriba a todo el ancho, formulario debajo con scroll ---------- */
+@media (max-width: 1023px) {
+  html.login-d3,
+  html.login-d3 body.login { height: auto; overflow: auto; }
+  html.login-d3 body.login { padding: 0; }
+  html.login-d3 .lg { display: flex; width: 100%; height: auto; min-height: 100vh; min-height: 100dvh; padding: 0; border-radius: 0; flex-direction: column; overflow: visible; }
+  html.login-d3 .l2-art { flex: none; height: 340px; border-radius: 0; }
+  html.login-d3 .l3-logo { top: 28px; left: 32px; width: 180px; }
+  html.login-d3 .l2-art__copy { left: 32px; right: 32px; bottom: 24px; }
+  html.login-d3 .lg-main { height: auto; overflow: visible; padding: 0 32px; }
+  html.login-d3 .lg-main__center { min-height: 0; padding: 32px 0 28px; }
+}
+@media (max-width: 767px) {
+  html.login-d3 .lg { padding: 0; }
+  html.login-d3 .l2-art { height: 280px; border-radius: 0; }
+  html.login-d3 .l3-logo { top: 20px; left: 20px; width: 150px; }
+  html.login-d3 .l2-art__copy { left: 20px; right: 20px; bottom: 18px; }
+  html.login-d3 .l2-art__title { font-size: 19px; }
+  html.login-d3 .l2-art__sub { font-size: 13px; }
+  html.login-d3 .lg-main { padding: 0 20px; }
+  html.login-d3 .lg-main__center { padding: 24px 0 20px; }
+  html.login-d3 .l2-title { font-size: 34px; }
+  html.login-d3 .l3-help { font-size: 13px; }
+}

@@ -1,7 +1,9 @@
 /**
  * Control de acceso: sesión, alcance (instituciones y sedes) y permisos del perfil.
  *
- *   App.access.login(id) / logout()      sesión (localStorage)
+ *   App.access.autenticar(correo, clave) valida la cuenta contra inlearning_usuarios / inlearning_roles
+ *   App.access.login(res) / logout()     sesión (inlearning_sesion, ver js/core/db.js)
+ *   App.access.perfil()                  perfil efectivo: usuario de la sesión + permisos de su rol
  *   App.access.instituciones()           instituciones autorizadas
  *   App.access.sedesDe(inst)             sedes autorizadas de una institución
  *   App.access.abrir(instPedida)         resuelve la institución de la URL y recorta los datos
@@ -14,16 +16,90 @@
 (function () {
   'use strict';
   const App = (window.App = window.App || {});
-  const KEY = 'inl.session.perfil';
   const A = () => App.data.accesos;
+  const K = () => App.db.KEYS;
   const ORDEN = ['zegel', 'idat', 'ca', 'its'];
 
-  const perfil = () => A().PERFILES.find((p) => p.id === App.storage.get(KEY)) || null;
-
-  function login(id) {
-    if (A().PERFILES.some((p) => p.id === id)) App.storage.set(KEY, id);
+  /** 'Andrea Arcela' -> 'ARCELA ANDREA' (usuario como figura en los registros). */
+  function auditDe(nombre) {
+    const w = nombre.trim().split(/\s+/);
+    return (w.length > 1 ? w.slice(-1).concat(w.slice(0, -1)) : w).join(' ').toUpperCase();
   }
-  const logout = () => App.storage.remove(KEY);
+
+  /**
+   * Traduce los permisos del rol (submódulo × Ver/Crear/Editar/Eliminar) al perfil que consume el sistema:
+   *   alcance      instituciones del usuario que también están en el alcance del rol (y sus sedes, si las tiene limitadas)
+   *   modulos      pestañas con al menos un submódulo con «Ver»
+   *   sinOpciones  opciones del menú Matrícula sin «Ver» (Matrícula Batch tampoco para quien opera por sede)
+   *   acciones     permisos de escritura usados por las pantallas (crear promoción, eliminar permiso)
+   *   permisos     letras por submódulo, para App.access.can('submódulo.letra')
+   */
+  function perfilDe(u, r) {
+    const p = r.permisos || {};
+    const has = (id, l) => (p[id] || '').includes(l);
+    const subs = {};
+    App.data.roles.SECCIONES.forEach(([nombre, mods]) => { subs[nombre] = mods.map((m) => m[0]); });
+    const ver = (ids) => (ids || []).some((id) => has(id, 'v'));
+
+    const alcance = {};
+    ORDEN.filter((i) => (u.apps || []).includes(i) && (r.insts || []).includes(i))
+      .forEach((i) => { alcance[i] = u.sedes && u.sedes[i] ? u.sedes[i].slice() : '*'; });
+    const porSede = Object.keys(alcance).some((i) => alcance[i] !== '*');
+
+    const modulos = ['Dashboard'];
+    if (ver(subs['Programación'])) modulos.push('Programación');
+    if (ver(subs['Matrícula'])) modulos.push('Matrícula');
+    if (has('int', 'v') && !porSede) modulos.push('Interface'); // proceso de toda la institución
+    if (has('desc', 'v')) modulos.push('Descuentos');
+    if (ver(subs['Configuración'])) modulos.push('Configuración');
+
+    const sinOpciones = subs['Matrícula'].filter((id) => !has(id, 'v'));
+    if (porSede) sinOpciones.push('batch');
+    const acciones = [];
+    if (has('promos', 'c')) acciones.push('promo.crear');
+    if (has('perm', 'd')) acciones.push('perm.eliminar');
+
+    return {
+      id: 'u' + u.id, userId: u.id, rolId: r.id, label: r.nombre, nombre: u.nombre, email: u.correo, audit: auditDe(u.nombre),
+      alcance: alcance, modulos: modulos, sinOpciones: sinOpciones, acciones: acciones, permisos: p,
+    };
+  }
+
+  /** Perfil de la sesión. Se recalcula solo si cambian la sesión, los roles o los usuarios guardados. */
+  let cache = { firma: null, perfil: null };
+  function perfil() {
+    const firma = [K().sesion, K().roles, K().usuarios].map((k) => App.storage.get(k)).join('\u0001');
+    if (firma !== cache.firma) cache = { firma: firma, perfil: construir() };
+    return cache.perfil;
+  }
+  function construir() {
+    const ses = App.db.sesion();
+    if (!ses) return null;
+    const roles = App.db.roles();
+    const u = App.db.usuarios(roles).find((x) => x.id === ses.userId);
+    const r = u && roles.find((x) => x.id === u.rolId);
+    // Una cuenta desactivada, o con su rol desactivado, pierde el acceso aunque tenga sesión abierta.
+    if (!u || u.estado !== 'Activo' || !r || r.estado !== 'Activo') return null;
+    return perfilDe(u, r);
+  }
+
+  /** Valida el ingreso: devuelve { user, rol } o { error } con un mensaje para el formulario. */
+  function autenticar(correo, clave) {
+    const c = String(correo || '').trim().toLowerCase();
+    const roles = App.db.roles();
+    const u = App.db.usuarios(roles).find((x) => x.correo.toLowerCase() === c);
+    if (!u) return { error: 'No existe una cuenta registrada con este correo.' };
+    if (u.estado !== 'Activo') return { error: 'Esta cuenta está inactiva. Comunícate con el administrador.' };
+    if (u.password && u.password !== clave) return { error: 'La contraseña no es correcta.' };
+    const r = roles.find((x) => x.id === u.rolId);
+    if (!r) return { error: 'Esta cuenta no tiene un rol asignado.' };
+    if (r.estado !== 'Activo') return { error: 'El rol de esta cuenta (' + r.nombre + ') está desactivado.' };
+    if (!Object.keys(perfilDe(u, r).alcance).length) return { error: 'Esta cuenta no tiene instituciones habilitadas para su rol.' };
+    return { user: u, rol: r };
+  }
+
+  const login = (res) => { if (res && res.user && res.rol) App.db.iniciarSesion(res.user, res.rol); };
+  const logout = () => App.db.cerrarSesion();
 
   function sedesDe(inst) {
     const p = perfil();
@@ -37,10 +113,22 @@
 
   const canTab = (tab) => !!perfil() && perfil().modulos.includes(tab);
   const canItem = (id) => !!perfil() && !perfil().sinOpciones.includes(id);
-  const can = (permiso) => !!perfil() && perfil().acciones.includes(permiso);
+  /** can('promo.crear') (acción de pantalla) o can('usuarios.c') (submódulo + letra v/c/e/d del rol). */
+  function can(permiso) {
+    const p = perfil();
+    if (!p) return false;
+    if (p.acciones.includes(permiso)) return true;
+    const m = /^(\w+)\.([vced])$/.exec(permiso);
+    return !!m && (p.permisos[m[1]] || '').includes(m[2]);
+  }
 
   /** Permiso que exige cada acción de escritura restringida. */
-  const REQUIERE = { 'promo.new': 'promo.crear', 'promo.dup': 'promo.crear', 'perm.askDel': 'perm.eliminar', 'perm.confirmDel': 'perm.eliminar' };
+  const REQUIERE = {
+    'promo.new': 'promo.crear', 'promo.dup': 'promo.crear', 'perm.askDel': 'perm.eliminar', 'perm.confirmDel': 'perm.eliminar',
+    // Configuración › Usuarios y Roles
+    'usr.new': 'usuarios.c', 'usr.edit': 'usuarios.e', 'usr.askReset': 'usuarios.e', 'usr.reset': 'usuarios.e', 'usr.askDel': 'usuarios.d', 'usr.del': 'usuarios.d',
+    'rol.new': 'roles.c', 'rol.edit': 'roles.e', 'rol.askEstado': 'roles.e', 'rol.estado': 'roles.e',
+  };
   const avisar = (text) => App.feedback.show('error', text);
 
   function guard(accion) {
@@ -153,7 +241,7 @@
     };
 
     // Notificaciones
-    const abre = { auditoria: 'Configuración', intUpd: 'Interface' }; // el resto de enlaces son de módulos que todos los perfiles tienen
+    const abre = { auditoria: 'Configuración', usuarios: 'Configuración', intUpd: 'Interface' }; // el resto de enlaces son de módulos que todos los perfiles tienen
     replace(d.notificaciones, d.notificaciones
       .filter((n) => (!n.sede || ok(tr.nombre(n.sede))) && (!abre[n.ir] || canTab(abre[n.ir])))
       .map((n) => (n.sede ? Object.assign({}, n, { desc: n.desc.replace('-' + n.cod + '-', '-' + tr.codigo(n.cod) + '-') }) : n)));
@@ -186,12 +274,12 @@
   /** Si la sesión cambia en otra pestaña, se recarga para no mezclar perfiles. */
   function vigilarSesion() {
     window.addEventListener('storage', (e) => {
-      if (e.key === KEY || e.key === null) window.location.reload();
+      if (e.key === K().sesion || e.key === null) window.location.reload();
     });
   }
 
   App.access = {
     inst: null, sedes: [], denegada: false,
-    perfil, login, logout, sedesDe, instituciones, canInst, canTab, canItem, can, guard, middleware, abrir, vigilarSesion,
+    perfil, autenticar, login, logout, sedesDe, instituciones, canInst, canTab, canItem, can, guard, middleware, abrir, vigilarSesion,
   };
 })();

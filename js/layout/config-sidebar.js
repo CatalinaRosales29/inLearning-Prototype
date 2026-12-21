@@ -18,7 +18,8 @@
 
   const found = (s) => {
     const q = App.format.norm(s.navQ);
-    return ITEMS.filter((i) => App.format.norm(i.label).includes(q));
+    const ok = (i) => !App.configVistas || App.configVistas.permitida(i.id);
+    return ITEMS.filter((i) => ok(i) && App.format.norm(i.label).includes(q));
   };
 
   function item(s, i) {
@@ -52,7 +53,7 @@
           ' placeholder="Buscar módulos" aria-label="Buscar módulos" data-input="nav.search" data-keydown="conf.searchKey"></span></div>' +
           '<div class="sb__section"><span class="sb__section-rule"></span><span>' + title + '</span><span class="sb__section-rule sb__section-rule--fill"></span></div>') +
       '<nav class="sb__nav" aria-label="Configuración">' +
-      (s.collapsed ? ITEMS : list).map((i) => item(s, i)).join('') +
+      (s.collapsed ? found(Object.assign({}, s, { navQ: '' })) : list).map((i) => item(s, i)).join('') +
       (!s.collapsed && !list.length ? '<div class="sb__empty">Sin resultados para “' + esc(s.navQ) + '”</div>' : '') +
       '</nav></aside>'
     );

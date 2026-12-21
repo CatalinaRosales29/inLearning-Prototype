@@ -34,9 +34,10 @@
       '<td class="usr-td">' + App.ui.avatares(D().APLICATIVOS.filter((a) => u.apps.includes(a.id))) + '</td>' +
       '<td class="usr-td">' + App.ui.estado(u.estado) + '</td>' +
       '<td class="usr-td usr-td--last"><div class="row-actions">' +
-      App.ui.accion('editar', { nombre: u.nombre, click: 'usr.edit:' + u.id }) +
-      App.ui.accion('contrasena', { nombre: u.nombre, click: 'usr.askReset:' + u.id }) +
-      App.ui.accion('eliminar', { nombre: u.nombre, click: 'usr.askDel:' + u.id }) +
+      // Acciones según los permisos del rol de quien inició sesión (Configuración › Usuarios).
+      (App.access.can('usuarios.e') ? App.ui.accion('editar', { nombre: u.nombre, click: 'usr.edit:' + u.id }) +
+        App.ui.accion('contrasena', { nombre: u.nombre, click: 'usr.askReset:' + u.id }) : '') +
+      (App.access.can('usuarios.d') ? App.ui.accion('eliminar', { nombre: u.nombre, click: 'usr.askDel:' + u.id }) : '') +
       '</div></td></tr>'
     );
   }
@@ -58,11 +59,11 @@
       App.ui.pageHead(
         'Usuarios',
         'Administra las cuentas de la plataforma, su rol y los aplicativos a los que pueden ingresar.',
-        '<button type="button" class="btn btn--primary page-head__action" data-click="usr.new">' + App.icon('plus', 16) + 'Nuevo usuario</button>'
+        App.access.can('usuarios.c') ? '<button type="button" class="btn btn--primary page-head__action" data-click="usr.new">' + App.icon('plus', 16) + 'Nuevo usuario</button>' : ''
       ) +
       '<div class="module-card usr-card"><div class="usr-toolbar"><div class="usr-filters">' +
       filter('Aplicativo', 'uApp', s.uApp, 'usr-filter--app', o('Todos=Todos', D().APLICATIVOS, 'id', 'nombre')) +
-      filter('Rol', 'uRol', s.uRol, 'usr-filter--rol', o('Todos=Todos', D().ROLES)) +
+      filter('Rol', 'uRol', s.uRol, 'usr-filter--rol', o('Todos=Todos', s.roles.map((r) => r.nombre))) +
       filter('Estado', 'uEstado', s.uEstado, 'usr-filter--estado', o('Todos=Todos', D().ESTADOS)) +
       '<button type="button" class="btn btn--secondary" data-click="usr.clear">' + App.icon('Sync', 16) + 'Limpiar</button></div>' +
       '<div class="search usr-search"><span class="search__icon">' + App.icon('search', 17, { stroke: 'var(--color-gray-500)' }) + '</span>' +

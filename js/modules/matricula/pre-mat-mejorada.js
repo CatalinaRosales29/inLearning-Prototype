@@ -387,7 +387,7 @@
   /* ------------------------- Acciones ------------------------- */
   const enfocar = (sel) => window.requestAnimationFrame(() => window.requestAnimationFrame(() => {
     const el = document.querySelector(sel);
-    if (el) el.focus();
+    if (el) el.focus({ preventScroll: true });
   }));
   const snapshot = (s) => EDITABLES.reduce((o, k) => Object.assign(o, { [k]: s[k] }), {});
   const cerrar = () => store().set({ pmaModal: null, pmaBecaSel: null, pmaTk: null, pmaTkObs: '' });

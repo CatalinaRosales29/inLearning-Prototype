@@ -1,0 +1,336 @@
+/* Login inLearning · Diseño 2 (index.html con html.login-d2).
+   Se elige en Configuración › Diseño del inicio de sesión. Todo va bajo html.login-d2 salvo el
+   ocultamiento de los elementos propios de cada diseño, así el Diseño 1 (login.css) no cambia. */
+
+/* Elementos exclusivos de cada diseño */
+html:not(.login-d2) .l2-only { display: none !important; }
+html.login-d2 .l1-only { display: none !important; }
+
+/* Neutros y acentos del Design System (colors.css + tema inLearning de themes.css, activado con data-theme) */
+html.login-d2 {
+  --l2-ink: var(--color-gray-900);
+  --l2-text: var(--color-gray-700);
+  --l2-muted: var(--color-gray-600);
+  --l2-cream: #FBF6F0;            /* fondo crema de la propuesta */
+  --l2-line: var(--color-gray-200);
+}
+
+/* ---------- Fondo crema con decoración de puntos y contenedor central ---------- */
+html.login-d2 body.login {
+  min-height: 100vh; min-height: 100dvh; overflow: auto; padding: 32px;
+  display: flex; align-items: center; justify-content: center;
+  background: var(--l2-cream); font-family: 'Mulish', var(--font-family-body); color: var(--l2-text);
+}
+html.login-d2 body.login::before,
+html.login-d2 body.login::after {
+  content: ''; position: fixed; width: 300px; height: 240px; pointer-events: none; z-index: 0;
+  background-image: radial-gradient(circle, #E3D5C6 1.3px, transparent 1.6px); background-size: 16px 16px;
+}
+html.login-d2 body.login::before { top: 0; right: 0; -webkit-mask-image: linear-gradient(225deg, #000 20%, transparent 75%); mask-image: linear-gradient(225deg, #000 20%, transparent 75%); }
+html.login-d2 body.login::after { bottom: 0; left: 0; -webkit-mask-image: linear-gradient(45deg, #000 20%, transparent 75%); mask-image: linear-gradient(45deg, #000 20%, transparent 75%); }
+
+html.login-d2 .lg {
+  position: relative; z-index: 1; width: 100%; max-width: 1072px;
+  height: min(680px, calc(100vh - 64px)); min-height: 600px; padding: 18px; gap: 0;
+  border: 1px solid #F1E9E1; border-radius: 26px; overflow: hidden;
+  box-shadow: 0 30px 70px rgba(122, 74, 30, 0.10), 0 2px 6px rgba(0, 0, 0, 0.04);
+  /* Iluminación difusa en la esquina inferior derecha: esfera muy suave con el naranja de marca */
+  background:
+    radial-gradient(620px 460px at 104% 108%, var(--color-alpha-inlearning-orange-32) 0%, var(--color-alpha-inlearning-orange-16) 34%, var(--color-alpha-inlearning-orange-8) 56%, transparent 76%),
+    radial-gradient(320px 240px at 96% 100%, rgba(254, 241, 237, 0.9) 0%, transparent 70%),
+    var(--color-white);
+}
+
+/* ---------- Panel izquierdo: carrusel institucional ---------- */
+html.login-d2 .l2-art { display: block; position: relative; flex: 0 0 48.5%; border-radius: 18px; overflow: hidden; background: #2A1B12; color: var(--color-white); }
+.l2-slides { position: absolute; inset: 0; }
+.l2-slide { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 0.8s ease; }
+.l2-slide.is-on { opacity: 1; }
+/* Velo superior suave para el logo y degradado inferior oscuro-cálido para el texto: progresivo, sin cortes */
+.l2-art::before { content: ''; position: absolute; inset: 0 0 auto; height: 38%; z-index: 0; pointer-events: none; background: linear-gradient(180deg, rgba(34, 16, 6, 0.55) 0%, rgba(34, 16, 6, 0.32) 32%, rgba(34, 16, 6, 0.12) 64%, rgba(34, 16, 6, 0) 100%); }
+.l2-art::after {
+  content: ''; position: absolute; inset: auto 0 0; height: 62%; z-index: 0; pointer-events: none;
+  background: linear-gradient(180deg,
+    rgba(58, 24, 6, 0) 0%, rgba(58, 24, 6, 0.06) 14%, rgba(62, 25, 7, 0.16) 28%, rgba(66, 26, 8, 0.32) 44%,
+    rgba(64, 25, 8, 0.50) 60%, rgba(56, 22, 8, 0.68) 76%, rgba(46, 18, 7, 0.82) 90%, rgba(40, 16, 6, 0.88) 100%);
+}
+.l2-art__logo { position: absolute; z-index: 1; top: 26px; left: 26px; width: 200px; height: auto; filter: drop-shadow(0 1px 6px rgba(20, 10, 4, 0.45)); }
+.l2-art__copy { position: absolute; z-index: 1; left: 26px; right: 26px; bottom: 24px; }
+.l2-art__title { margin: 0; font: 700 22px/1.25 'Mulish', var(--font-family-body); letter-spacing: -0.01em; text-wrap: balance; }
+.l2-art__sub { margin: 8px 0 0; font: 400 14px/1.4 'Mulish', var(--font-family-body); opacity: 0.85; }
+.l2-dots { display: flex; align-items: center; gap: 6px; margin-top: 20px; }
+.l2-dot { width: 8px; height: 8px; padding: 0; border: none; border-radius: 999px; background: rgba(255, 255, 255, 0.5); cursor: pointer; transition: width 0.3s ease, background-color 0.3s ease; }
+.l2-dot.is-on { width: 28px; background: var(--color-white); }
+.l2-dot:focus-visible { outline: 2px solid var(--color-white); outline-offset: 2px; }
+
+/* ---------- Panel derecho: formulario ---------- */
+html.login-d2 .lg-main { padding: 0 clamp(28px, 5vw, 64px); overflow-y: auto; }
+html.login-d2 .lg-main__center { align-items: center; padding: 24px 0; }
+html.login-d2 .lg-form { max-width: 464px; }
+.l2-title { margin: 0 0 14px; font: 700 40px/1.1 'Urbanist', var(--font-family-body); letter-spacing: -0.02em; color: var(--l2-ink); }
+.l2-lead { margin: 0 0 4px; font: 400 17px/1.4 'Mulish', var(--font-family-body); color: var(--l2-text); }
+.l2-desc { margin: 0 0 22px; font: 400 14px/1.4 'Mulish', var(--font-family-body); color: var(--l2-muted); }
+
+/* Campos: superficie blanca, borde gris del sistema, sombra interior muy leve y anillo de foco de marca */
+html.login-d2 .lg-label { margin-bottom: 8px; font: var(--text-md-semibold); letter-spacing: var(--letter-spacing-text-md); color: var(--l2-text); }
+html.login-d2 .lg-input-wrap { margin-bottom: 4px; }
+html.login-d2 .lg-input {
+  height: 48px; padding: 0 var(--spacing-md) 0 48px; border: 1px solid var(--color-gray-300); border-radius: 10px;
+  background: linear-gradient(180deg, var(--color-white) 0%, var(--color-gray-50) 100%);
+  box-shadow: inset 0 1px 2px rgba(23, 23, 23, 0.05);
+  color: var(--l2-ink); font: var(--text-md-regular); font-size: 15px; letter-spacing: 0.01em;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
+}
+html.login-d2 .lg-input::placeholder { color: var(--color-gray-500); }
+html.login-d2 .lg-input:hover:not(:focus) { border-color: var(--color-gray-400); }
+html.login-d2 .lg-input:focus {
+  background: var(--color-white); border-color: var(--color-inlearning-orange-500);
+  box-shadow: 0 0 0 4px var(--color-alpha-inlearning-orange-32), inset 0 1px 2px rgba(23, 23, 23, 0.04);
+}
+html.login-d2 .lg-input.is-error { border-color: var(--color-error-main); box-shadow: 0 0 0 4px var(--color-error-surface); }
+html.login-d2 .lg-input--pass { padding-right: 52px; letter-spacing: 0.08em; }
+html.login-d2 .lg-input--pass[type="text"] { letter-spacing: 0.01em; }
+html.login-d2 .lg-input--select { padding-right: 44px; }
+/* Iconos: alineados a 16 px del borde, en gris; el del campo toma el naranja de marca con el foco */
+html.login-d2 .lg-input-wrap > svg { left: 16px; transition: stroke 0.15s ease; }
+html.login-d2 .lg-input-wrap:focus-within > svg:first-child { stroke: var(--color-inlearning-orange-600); }
+html.login-d2 .lg-input-wrap > .lg-select__chev { left: auto; right: 16px; }
+html.login-d2 .lg-eye { right: 6px; width: 36px; height: 36px; border-radius: 8px; color: var(--color-gray-500); transition: background-color 0.15s ease, color 0.15s ease; }
+html.login-d2 .lg-eye:hover { background: var(--color-gray-100); color: var(--color-gray-900); }
+html.login-d2 .lg-eye:focus-visible { outline: 2px solid var(--color-info-main); outline-offset: 1px; }
+
+/* Perfil de acceso: en el Diseño 1 no altera el flujo (display: contents); en el Diseño 2 inicia oculto
+   (display: none, no reserva espacio) y la tecla B lo muestra u oculta (js/pages/login-diseno.js) */
+.lg-perfil { display: contents; }
+html.login-d2 .lg-perfil { display: none; }
+html.login-d2 .lg-perfil.is-open { display: flex; flex-direction: column; }
+html.login-d2 .lg-hint { min-height: 16px; margin-bottom: 10px; }
+html.login-d2 .lg-err { min-height: 16px; margin-bottom: 6px; }
+html.login-d2 .lg-err--pass { margin-bottom: 4px; }
+
+/* Recordar sesión · ¿Olvidaste tu contraseña? */
+.l2-opts { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 20px; }
+.l2-check { position: relative; display: inline-flex; align-items: center; gap: 8px; font: 400 14px/1 'Mulish', var(--font-family-body); color: var(--l2-text); cursor: pointer; user-select: none; }
+.l2-check input { position: absolute; opacity: 0; width: 18px; height: 18px; margin: 0; cursor: pointer; }
+.l2-check__box { width: 18px; height: 18px; flex-shrink: 0; border: 1.5px solid #B8C1CE; border-radius: 4px; background: var(--color-white); display: inline-flex; align-items: center; justify-content: center; transition: background-color 0.15s, border-color 0.15s; }
+.l2-check__box { border-color: var(--color-gray-400); }
+.l2-check:hover .l2-check__box { border-color: var(--color-gray-500); }
+.l2-check input:checked + .l2-check__box { background: var(--color-inlearning-orange-500); border-color: var(--color-inlearning-orange-500); }
+.l2-check input:checked + .l2-check__box::after { content: ''; width: 9px; height: 5px; border: 2px solid var(--color-white); border-top: 0; border-right: 0; transform: translateY(-1px) rotate(-45deg); }
+.l2-check input:focus-visible + .l2-check__box { box-shadow: 0 0 0 3px var(--color-inlearning-orange-50); border-color: var(--color-inlearning-orange-500); }
+/* Enlace con el acento de texto del tema inLearning (orange-700, contraste ≥ 4.5:1) */
+html.login-d2 body.login a.l2-forgot { font: var(--text-md-semibold); letter-spacing: var(--letter-spacing-text-md); color: var(--zg-accent); }
+html.login-d2 body.login a.l2-forgot:hover { color: var(--zg-accent-h); }
+
+/* Botón principal = .btn .btn--primary .btn--lg del Design System con el tema inLearning:
+   degradado --zg-primary (orange-500 → 600), hover --zg-primary-h, radio --zg-btn-r, sombra --zg-btn-sh,
+   tipografía text-md-semibold, alto 44 px, deshabilitado al 50 % y foco con contorno info. */
+html.login-d2 .lg-submit {
+  height: 44px; padding: 0 var(--spacing-big); border: none; border-radius: var(--zg-btn-r);
+  background: var(--zg-primary); color: var(--color-white); box-shadow: var(--zg-btn-sh);
+  font: var(--text-md-semibold); letter-spacing: var(--letter-spacing-text-md); transition: none;
+}
+html.login-d2 .lg-submit:hover { background: var(--zg-primary-h); }
+html.login-d2 .lg-submit:active { background: var(--zg-primary); }
+html.login-d2 .lg-submit:disabled { opacity: 0.5; cursor: default; }
+html.login-d2 .lg-submit:focus-visible { outline: 2px solid var(--color-info-main); outline-offset: 2px; box-shadow: var(--zg-btn-sh); }
+html.login-d2 .lg-submit:not(:disabled)::after {
+  content: ''; width: 18px; height: 18px; background: currentColor;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14M13 6l6 6-6 6'/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14M13 6l6 6-6 6'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+
+/* Separador, logos institucionales y soporte */
+.l2-foot { margin-top: 28px; padding-top: 20px; border-top: 1px solid var(--l2-line); }
+.l2-logos { list-style: none; margin: 0; padding: 0; display: flex; align-items: center; justify-content: center; gap: 26px; flex-wrap: wrap; }
+.l2-logos li { display: flex; align-items: center; }
+.l2-logo { display: block; filter: brightness(0); opacity: 0.82; }
+.l2-logo--zegel { height: 34px; width: auto; }
+.l2-logo--idat { height: 40px; width: auto; }
+.l2-logo--ca { width: 104px; height: auto; }
+.l2-logo--its { width: 84px; height: auto; }
+.l2-copy { margin: 14px 0 0; text-align: center; font: 400 12px/1.4 'Mulish', var(--font-family-body); color: var(--l2-muted); }
+html.login-d2 body.login .l2-copy a { color: var(--l2-muted); }
+
+/* ---------- Pantallas bajas: el formulario se desplaza dentro de su panel ---------- */
+@media (max-height: 780px) and (min-width: 1024px) {
+  html.login-d2 body.login { padding: 16px; }
+  html.login-d2 .lg { height: calc(100vh - 32px); min-height: 0; }
+  html.login-d2 .lg-main__center { padding: 8px 0; }
+  .l2-title { font-size: 32px; margin-bottom: 8px; }
+  .l2-lead { font-size: 15px; }
+  .l2-desc { margin-bottom: 12px; font-size: 13px; }
+  html.login-d2 .lg-input { height: 44px; }
+  html.login-d2 .lg-hint { margin-bottom: 4px; }
+  html.login-d2 .lg-err { margin-bottom: 2px; }
+  .l2-opts { margin-bottom: 14px; }
+  .l2-foot { margin-top: 16px; padding-top: 12px; }
+  .l2-copy { margin-top: 8px; }
+  .l2-logo--zegel { height: 28px; }
+  .l2-logo--idat { height: 32px; }
+  .l2-logo--ca { width: 90px; }
+  .l2-logo--its { width: 72px; }
+}
+
+/* ---------- Tablet: panel de imagen arriba, formulario debajo ---------- */
+@media (max-width: 1023px) {
+  html.login-d2 body.login { display: block; padding: 24px; }
+  html.login-d2 .lg { height: auto; min-height: 0; margin: 0 auto; flex-direction: column; }
+  html.login-d2 .l2-art { flex: none; height: 320px; }
+  html.login-d2 .lg-main { overflow: visible; padding: 8px 24px 8px; }
+  html.login-d2 .lg-main__center { padding: 24px 0 16px; }
+}
+
+/* ---------- Móvil ---------- */
+@media (max-width: 767px) {
+  html.login-d2 body.login { padding: 12px; }
+  html.login-d2 .lg { padding: 10px; border-radius: 20px; }
+  html.login-d2 .l2-art { height: 240px; border-radius: 14px; }
+  .l2-art__logo { top: 18px; left: 18px; width: 150px; }
+  .l2-art__copy { left: 18px; right: 18px; bottom: 16px; }
+  .l2-art__title { font-size: 18px; }
+  .l2-art__sub { font-size: 13px; }
+  .l2-dots { margin-top: 12px; }
+  /* Anula la hoja superpuesta del Diseño 1 en móvil */
+  html.login-d2 .lg-main { margin-top: 0; border-radius: 0; box-shadow: none; background: transparent; padding: 4px 8px 4px; }
+  html.login-d2 .lg-main__center { padding: 20px 0 8px; }
+  .l2-title { font-size: 32px; }
+  .l2-lead { font-size: 16px; }
+  html.login-d2 .lg-input { font-size: 16px; }
+  .l2-logos { gap: 18px; }
+  .l2-logo--zegel { height: 26px; }
+  .l2-logo--idat { height: 30px; }
+  .l2-logo--ca { width: 80px; }
+  .l2-logo--its { width: 64px; }
+}
+@media (max-width: 360px) {
+  .l2-opts { flex-wrap: wrap; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .l2-slide, .l2-dot { transition: none; }
+}
+
+
+/* ==========================================================================
+   Diseño 2 · versión 2 (solo Diseño 2: el Diseño 3 también lleva html.login-d2 y no cambia).
+   Atmósfera arena con ondas y micropuntos, tarjeta bento centrada, foto enmarcada con
+   degradado arquitectónico y formulario con ritmo vertical en múltiplos de 4 / 8 px.
+   ========================================================================== */
+
+/* 1. Fondo exterior: degradado alabastro → arena, destellos durazno en las esquinas */
+html.login-d2:not(.login-d3) body.login {
+  background:
+    radial-gradient(42vw 38vh at 0% 0%, rgba(253, 230, 212, 0.75) 0%, rgba(253, 230, 212, 0) 70%),
+    radial-gradient(46vw 44vh at 100% 100%, rgba(253, 230, 212, 0.85) 0%, rgba(253, 230, 212, 0) 72%),
+    radial-gradient(36vw 30vh at 100% 0%, rgba(253, 230, 212, 0.45) 0%, rgba(253, 230, 212, 0) 70%),
+    linear-gradient(135deg, #FAF7F2 0%, #F6F0E8 50%, #F3ECE2 100%);
+}
+/* Textura de micropuntos muy tenue sobre toda la superficie */
+html.login-d2:not(.login-d3) body.login::before {
+  inset: 0; width: auto; height: auto; top: 0; right: 0;
+  background-image: radial-gradient(circle, rgba(160, 128, 96, 0.16) 0.8px, transparent 1.2px); background-size: 12px 12px;
+  -webkit-mask-image: none; mask-image: none;
+}
+/* Ondas geométricas translúcidas y retícula arquitectónica suave */
+html.login-d2:not(.login-d3) body.login::after {
+  inset: 0; width: auto; height: auto; bottom: 0; left: 0;
+  -webkit-mask-image: none; mask-image: none;
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 900' preserveAspectRatio='none'%3E%3Cg fill='none' stroke='%23FFFFFF' stroke-width='1.5' opacity='0.85'%3E%3Cpath d='M-40 640 C 260 520 520 760 860 640 S 1340 470 1500 560'/%3E%3Cpath d='M-40 700 C 300 590 560 820 900 700 S 1360 540 1500 630' opacity='0.7'/%3E%3Cpath d='M-40 210 C 240 120 520 300 820 200 S 1300 60 1500 130' opacity='0.6'/%3E%3C/g%3E%3Cg fill='none' stroke='%23E9DFD2' stroke-width='1' opacity='0.55'%3E%3Cpath d='M330 0 V900 M1110 0 V900 M0 230 H1440 M0 690 H1440'/%3E%3C/g%3E%3C/svg%3E") center / 100% 100% no-repeat;
+}
+
+/* 2. Tarjeta bento: blanca, radio 24, sombra ambiental difusa */
+html.login-d2:not(.login-d3) .lg {
+  max-width: 1200px; padding: 16px; border-radius: 24px; border: 1px solid rgba(255, 255, 255, 0.8);
+  background: var(--color-white);
+  box-shadow: 0 32px 80px rgba(120, 84, 48, 0.12), 0 8px 24px rgba(120, 84, 48, 0.06), 0 1px 2px rgba(0, 0, 0, 0.04);
+}
+
+/* 3. Foto enmarcada (radio 16) con degradado oscuro arquitectónico de arriba hacia abajo */
+/* La foto crece con la tarjeta; la columna del formulario conserva su ancho (554 px, el mismo de antes) */
+html.login-d2:not(.login-d3) .l2-art { flex: 0 0 calc(100% - 554px); border-radius: 16px; }
+html.login-d2:not(.login-d3) .l2-art::before {
+  inset: 0; height: auto; z-index: 1; /* por encima de las fotos del carrusel */
+  background: linear-gradient(180deg, rgba(18, 18, 20, 0.62) 0%, rgba(18, 18, 20, 0.18) 30%, rgba(18, 18, 20, 0.12) 50%, rgba(18, 18, 20, 0.55) 76%, rgba(18, 18, 20, 0.86) 100%);
+}
+html.login-d2:not(.login-d3) .l2-art::after { content: none; }
+html.login-d2:not(.login-d3) .l2-art__logo { z-index: 2; top: 32px; left: 32px; width: 208px; filter: drop-shadow(0 4px 12px rgba(0, 0, 0, 0.4)); }
+/* Barra de acento naranja junto al título y subtítulo; indicadores del carrusel debajo */
+html.login-d2:not(.login-d3) .l2-art__copy { z-index: 2; left: 32px; right: 32px; bottom: 32px; padding-left: 16px; }
+html.login-d2:not(.login-d3) .l2-art__copy::before {
+  content: ''; position: absolute; left: 0; top: 4px; width: 3px; border-radius: 2px; background: #F25C05;
+  bottom: calc(8px + 24px); /* alto de los indicadores + su margen */
+}
+html.login-d2:not(.login-d3) .l2-art__title { max-width: 380px; font-size: 24px; text-shadow: 0 1px 12px rgba(0, 0, 0, 0.3); }
+html.login-d2:not(.login-d3) .l2-art__sub { margin-top: 8px; opacity: 0.9; }
+html.login-d2:not(.login-d3) .l2-dots { margin: 24px 0 0 -16px; }
+
+/* 4. Formulario: respiro de 40–48 px y escala de 4 / 8 px */
+html.login-d2:not(.login-d3) .lg-main { padding: 0 clamp(40px, 4vw, 48px); }
+html.login-d2:not(.login-d3) .lg-main__center { padding: 32px 0; }
+html.login-d2:not(.login-d3) .lg-form { max-width: 420px; }
+/* Cabecera centrada: 8 px entre título y subtítulo, 28 px hasta los campos */
+html.login-d2:not(.login-d3) .l2-title { margin: 0 0 8px; text-align: center; font: 700 36px/1.1 'Urbanist', var(--font-family-body); letter-spacing: -0.02em; color: #18181B; }
+html.login-d2:not(.login-d3) .l2-lead,
+html.login-d2:not(.login-d3) .l2-desc { margin: 0; text-align: center; font: 400 15px/1.5 'Mulish', var(--font-family-body); color: var(--color-gray-600); }
+html.login-d2:not(.login-d3) .l2-desc { margin-bottom: 28px; }
+/* Etiqueta → campo: 8 px · campo → campo: 24 px (16 de mensaje + 8) */
+html.login-d2:not(.login-d3) .lg-label { margin-bottom: 8px; }
+html.login-d2:not(.login-d3) .lg-input { height: 48px; border-radius: 10px; }
+html.login-d2:not(.login-d3) .lg-hint { min-height: 16px; margin-bottom: 8px; }
+html.login-d2:not(.login-d3) .lg-err { min-height: 16px; margin-bottom: 8px; }
+html.login-d2:not(.login-d3) .lg-err--pass { margin-bottom: 8px; }
+/* Opciones → botón: 16 px */
+html.login-d2:not(.login-d3) .l2-opts { margin-bottom: 16px; }
+html.login-d2:not(.login-d3) body.login a.l2-forgot { color: #F25C05; }
+html.login-d2:not(.login-d3) body.login a.l2-forgot:hover { color: #D94F03; }
+/* Pie: ayuda a 24 px del botón, divisoria y logos con el copyright */
+html.login-d2:not(.login-d3) .l3-help { margin: 24px 0 0; text-align: center; font: 400 14px/1.4 'Mulish', var(--font-family-body); color: var(--color-gray-700); }
+html.login-d2:not(.login-d3) body.login .l3-help a { font-weight: var(--font-weight-semibold); color: #F25C05; text-decoration: none; }
+html.login-d2:not(.login-d3) body.login .l3-help a:hover { color: #D94F03; text-decoration: underline; }
+html.login-d2:not(.login-d3) body.login .l3-help a:focus-visible { outline: 2px solid var(--color-info-main); outline-offset: 2px; border-radius: 2px; }
+html.login-d2:not(.login-d3) .l2-foot { margin-top: 24px; padding-top: 24px; border-top: 1px solid var(--color-gray-200); }
+html.login-d2:not(.login-d3) .l2-logos { gap: 24px; }
+html.login-d2:not(.login-d3) .l2-logo--zegel { height: 28px; }
+html.login-d2:not(.login-d3) .l2-logo--idat { height: 32px; }
+html.login-d2:not(.login-d3) .l2-logo--ca { width: 88px; }
+html.login-d2:not(.login-d3) .l2-logo--its { width: 72px; }
+html.login-d2:not(.login-d3) .l2-copy { margin-top: 12px; }
+
+/* Pantallas bajas: se compacta el ritmo (siempre en múltiplos de 4) para que la tarjeta no desborde */
+@media (max-height: 780px) and (min-width: 1024px) {
+  html.login-d2:not(.login-d3) .lg-main__center { padding: 16px 0; }
+  html.login-d2:not(.login-d3) .l2-title { font-size: 32px; }
+  html.login-d2:not(.login-d3) .l2-lead,
+  html.login-d2:not(.login-d3) .l2-desc { font-size: 14px; }
+  html.login-d2:not(.login-d3) .l2-desc { margin-bottom: 20px; }
+  html.login-d2:not(.login-d3) .lg-input { height: 44px; }
+  html.login-d2:not(.login-d3) .lg-hint,
+  html.login-d2:not(.login-d3) .lg-err,
+  html.login-d2:not(.login-d3) .lg-err--pass { margin-bottom: 4px; }
+  html.login-d2:not(.login-d3) .l3-help { margin-top: 16px; font-size: 13px; }
+  html.login-d2:not(.login-d3) .l2-foot { margin-top: 16px; padding-top: 16px; }
+  html.login-d2:not(.login-d3) .l2-copy { margin-top: 8px; }
+  html.login-d2:not(.login-d3) .l2-logo--zegel { height: 24px; }
+  html.login-d2:not(.login-d3) .l2-logo--idat { height: 28px; }
+  html.login-d2:not(.login-d3) .l2-logo--ca { width: 80px; }
+  html.login-d2:not(.login-d3) .l2-logo--its { width: 64px; }
+}
+/* Tablet y móvil: la foto arriba con su propio alto y textos algo menores */
+@media (max-width: 1023px) {
+  html.login-d2:not(.login-d3) .l2-art { flex: none; }
+  html.login-d2:not(.login-d3) .lg-main { padding: 0 24px; }
+}
+@media (max-width: 767px) {
+  html.login-d2:not(.login-d3) .lg { padding: 8px; border-radius: 20px; }
+  html.login-d2:not(.login-d3) .l2-art { border-radius: 14px; }
+  html.login-d2:not(.login-d3) .l2-art__logo { top: 20px; left: 20px; width: 156px; }
+  html.login-d2:not(.login-d3) .l2-art__copy { left: 20px; right: 20px; bottom: 20px; }
+  html.login-d2:not(.login-d3) .l2-art__title { font-size: 19px; }
+  html.login-d2:not(.login-d3) .lg-main { padding: 0 12px; }
+  html.login-d2:not(.login-d3) .lg-main__center { padding: 24px 0 8px; }
+  html.login-d2:not(.login-d3) .l2-title { font-size: 32px; }
+  html.login-d2:not(.login-d3) .lg-input { font-size: 16px; }
+  html.login-d2:not(.login-d3) .l3-help { font-size: 13px; }
+}

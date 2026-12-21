@@ -235,9 +235,7 @@
       '</label>' +
       '<div class="field chm-per"><label for="chm-per">Periodo</label><div class="chm-per__row">' +
       '<input id="chm-per" class="input chm-per__input" type="text" value="' + esc(v.per) + '" disabled aria-describedby="chm-per-h"' +
-      ' title="El sistema define el periodo automáticamente">' +
-      '<button type="button" class="btn btn--secondary chm-per__btn" aria-label="Consultar periodo" title="Consultar periodo"' +
-      (lleno && !v.running ? ' data-click="chm.periodo"' : ' disabled') + '>' + App.icon('calendar', 18) + '</button></div>' +
+      ' title="El sistema define el periodo automáticamente"></div>' +
       '<span id="chm-per-h" class="chm-per__hint">' + (lleno ? 'Definido automáticamente por el sistema' : 'Se completa al elegir División y Programa') + '</span>' +
       '</div></div></section>'
     );
@@ -322,7 +320,7 @@
       '</tbody></table>' +
       (v.list.length ? '' : '<div class="empty-state empty-state--sm">No hay productos con estos filtros.</div>') +
       '</div>' +
-      '<div class="chm-foot"><span class="chm-foot__info"># Registros: ' + num(v.list.length) + '</span>' +
+      '<div class="chm-foot">' +
       '<div class="chm-foot__actions">' + markAll(todos, 'chm.markAll', v.list.length > 0) + btnPrev + btnNext(v.datosOk) + '</div></div>'
     );
   }
@@ -488,7 +486,6 @@
     'chm.prog': (ctx) => {
       if (ctx.value !== store().get().chmProg) store().set(Object.assign({ chmProg: ctx.value }, reinicio()));
     },
-    'chm.periodo': () => App.feedback.show('success', 'Periodo vigente: ' + PERIODO),
     'chm.tab': (ctx) => {
       if (vm(store().get()).reach(tabIdx(ctx.arg))) store().set({ chmTab: ctx.arg, chmFOpen: null });
     },
@@ -555,7 +552,7 @@
       // El store pinta en el siguiente frame: se enfoca el campo después.
       window.requestAnimationFrame(() => window.requestAnimationFrame(() => {
         const input = document.getElementById('chm-f-' + id.replace('.', '-'));
-        if (input) { input.focus(); input.select(); }
+        if (input) { input.focus({ preventScroll: true }); input.select(); }
       }));
     },
     'chm.fClose': () => store().set({ chmFOpen: null }),

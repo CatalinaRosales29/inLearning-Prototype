@@ -21,12 +21,13 @@
     // Navegación (navMode p3: barra superior sin pestañas de módulos)
     tab: 'Configuración', confView: 'usuarios', navMode: 'p3', navQ: '', collapsed: false, navOpen: false, tip: null,
     // Usuarios
-    usuarios: App.data.usuarios.USUARIOS, nextUsrId: App.data.usuarios.USUARIOS.length + 1,
+    // Usuarios y Roles vienen de localStorage (js/core/db.js) y se guardan allí en cada cambio.
+    usuarios: App.data.usuarios.USUARIOS, nextUsrId: App.db.siguienteId(App.data.usuarios.USUARIOS),
     uApp: 'Todos', uRol: 'Todos', uEstado: 'Todos', uSearch: '', uConfirm: null, uForm: null, uErr: {},
     // Roles
-    roles: App.data.roles.ROLES, nextRolId: App.data.roles.ROLES.length + 1, rVer: null, rConfirm: null, rForm: null, rErr: {},
+    roles: App.data.roles.ROLES, nextRolId: App.db.siguienteId(App.data.roles.ROLES), rVer: null, rConfirm: null, rForm: null, rErr: {}, rOpen: [0],
     // Auditoría
-    aMod: 'Todos', aUsr: 'Todos', aFecha: 'Todas', aSearch: '',
+    aMod: 'Todos', aFecha: '', aSearch: '',
     audSel: [], audMenu: false, audVer: null,
     pg: { usr: { page: 1, size: 10 }, rol: { page: 1, size: 10 }, aud: { page: 1, size: 10 } },
     // Navbar / mensajes
@@ -43,12 +44,33 @@
     render: (s) =>
       App.ui.crumbs(['Inicio', 'Configuración'], 'Visualización') +
       App.ui.pageHead('Visualización', 'Preferencias de visualización del sistema. Los cambios se guardan en este navegador.') +
-      App.vistaModo.selector(s),
+      App.vistaModo.selector(s) +
+      App.loginDiseno.selector(s),
   };
   const VISTAS = { usuarios: App.usuarios, roles: App.roles, auditoria: App.auditoria, visualizacion: visualizacion };
+  // Usuarios y Roles solo se ven con el permiso «Ver» de su submódulo en el rol del usuario.
+  const permitida = (v) => (v === 'usuarios' || v === 'roles' ? App.access.can(v + '.v') : true);
   // ?vista= : enlace directo desde una notificación de Gestión Académica.
   const pedida = new URLSearchParams(window.location.search).get('vista');
-  if (Object.keys(VISTAS).includes(pedida)) store.set({ confView: pedida });
+  if (Object.keys(VISTAS).includes(pedida) && permitida(pedida)) store.set({ confView: pedida });
+  else if (!permitida(store.get().confView)) store.set({ confView: Object.keys(VISTAS).find(permitida) });
+  App.configVistas = { permitida };
+
+  /* Persistencia: cada cambio de roles o usuarios se escribe en inlearning_roles / inlearning_usuarios. */
+  let guardado = { roles: store.get().roles, usuarios: store.get().usuarios };
+  store.subscribe((s) => {
+    if (s.roles !== guardado.roles) App.db.guardarRoles(s.roles);
+    if (s.usuarios !== guardado.usuarios || s.roles !== guardado.roles) App.db.guardarUsuarios(s.usuarios, s.roles);
+    guardado = { roles: s.roles, usuarios: s.usuarios };
+  });
+  // Si otra pestaña cambia roles o usuarios, esta vista se actualiza con lo guardado.
+  window.addEventListener('storage', (e) => {
+    if (e.key !== App.db.KEYS.roles && e.key !== App.db.KEYS.usuarios) return;
+    const roles = App.db.roles();
+    const usuarios = App.db.usuarios(roles);
+    guardado = { roles: roles, usuarios: usuarios };
+    store.set({ roles: roles, usuarios: usuarios, nextRolId: App.db.siguienteId(roles), nextUsrId: App.db.siguienteId(usuarios) });
+  });
   /** Usuarios, Roles y Auditoría se muestran igual en «Vista mejorada» y en «Propuesta UX». */
   const content = (s) => VISTAS[s.confView].render(s);
 

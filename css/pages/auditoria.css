@@ -24,7 +24,20 @@
 .zg-app:has(.aud) .toast { left: auto; right: var(--spacing-x-big); margin: 0; max-width: min(480px, calc(100% - 2 * var(--spacing-md))); }
 
 /* Filtros y tabla */
-.aud-filter--fecha { width: 148px; }
+.aud-filter--fecha { width: 168px; }
+/* Calendario con la misma caja que el filtro «Módulo» (PSelect de 40 px) y foco naranja */
+.aud-date {
+  width: 100%; height: 40px; padding: 0 var(--spacing-sm);
+  border: 1px solid var(--zg-field); border-radius: 6px; background: var(--color-white);
+  box-shadow: 0 1px 2px 0 var(--color-alpha-black-8);
+  font: var(--text-md-regular); letter-spacing: var(--letter-spacing-text-md); color: var(--zg-ink);
+  color-scheme: light; outline: none; cursor: pointer;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+.aud-date:hover { border-color: var(--zg-field-h); }
+.aud-date:focus { border-color: #F25C05; box-shadow: 0 0 0 3px rgba(242, 92, 5, 0.16); }
+.aud-date::-webkit-calendar-picker-indicator { cursor: pointer; opacity: 0.6; }
+.aud-date::-webkit-calendar-picker-indicator:hover { opacity: 1; }
 .aud-on { background: var(--color-gray-100); } /* neutro: los círculos de color siguen visibles */
 .aud-ck--mix::after { content: ''; width: 8px; height: 2px; border-radius: 1px; background: var(--color-white); }
 .aud-fecha { font-variant-numeric: tabular-nums; }

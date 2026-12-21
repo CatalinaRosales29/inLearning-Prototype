@@ -8,8 +8,6 @@
 .chm-per__row { display: flex; gap: var(--spacing-x-sm); }
 .chm-per__input { height: 44px; flex: 1; min-width: 0; }
 .chm-per__input:disabled { background: var(--color-gray-100); border-color: var(--zg-line); color: var(--zg-ink2); cursor: not-allowed; opacity: 1; -webkit-text-fill-color: var(--zg-ink2); }
-.chm-per__btn { width: 44px; height: 44px; padding: 0; flex-shrink: 0; justify-content: center; }
-.chm-per__btn:disabled { opacity: 0.5; cursor: not-allowed; }
 .chm-per__hint { font: var(--text-sm-regular); letter-spacing: var(--letter-spacing-text-sm); color: var(--zg-muted); }
 
 /* Pestañas (componente .tabs) */
@@ -64,9 +62,10 @@
 .chm-fbtn:hover, .chm-fbtn.is-open { color: var(--zg-ink2); background: var(--zg-soft); }
 .chm-fbtn.is-active { color: var(--zg-accent); background: var(--zg-tint); }
 .chm-fbtn:focus-visible { outline: 2px solid var(--zg-accent); outline-offset: 1px; }
-.chm-scrim { position: fixed; inset: 0; z-index: 40; }
-.chm-fpop { position: absolute; top: calc(100% - 4px); left: 0; z-index: 41; width: 240px; padding: var(--spacing-sm); display: flex; flex-direction: column; gap: var(--spacing-sm); background: var(--color-white); border: 1px solid var(--zg-line); border-radius: 8px; box-shadow: 0 8px 24px var(--color-alpha-black-16); font: var(--text-md-regular); letter-spacing: var(--letter-spacing-text-md); color: var(--zg-ink); text-align: left; }
-.chm-fpop--end { left: auto; right: var(--spacing-md); width: 210px; gap: 0; padding: var(--spacing-x-sm); }
+.chm-scrim { position: fixed; inset: 0; z-index: 84; }
+/* Flota sobre la interfaz: js/components/float-pop.js le da top/left relativos al embudo (con flip y ajuste a la ventana) */
+.chm-fpop { position: fixed; max-height: calc(100vh - 16px); overflow-y: auto; z-index: 86; width: 240px; padding: var(--spacing-sm); display: flex; flex-direction: column; gap: var(--spacing-sm); background: var(--color-white); border: 1px solid var(--zg-line); border-radius: 8px; box-shadow: 0 8px 24px var(--color-alpha-black-16); font: var(--text-md-regular); letter-spacing: var(--letter-spacing-text-md); color: var(--zg-ink); text-align: left; }
+.chm-fpop--end { width: 210px; gap: 0; padding: var(--spacing-x-sm); }
 .chm-fpop__input { height: 38px; }
 .chm-fpop__foot { display: flex; align-items: center; justify-content: space-between; gap: var(--spacing-sm); }
 .chm-fpop__opt { display: flex; align-items: center; gap: var(--spacing-sm); width: 100%; padding: var(--spacing-x-sm) var(--spacing-sm); border: none; border-radius: 6px; background: transparent; cursor: pointer; text-align: left; font: var(--text-md-regular); letter-spacing: var(--letter-spacing-text-md); color: var(--zg-ink); }

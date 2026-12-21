@@ -2,44 +2,73 @@
  * Campana del navbar y su panel de notificaciones. Lo usan Gestión Académica y Configuración general.
  * En Angular: <app-notificaciones> + NotificacionesService.
  *
- * Estado: notifOpen · notifFiltro: 'todas' | 'noLeidas' | 'urgentes' · notifLeidas: ids leídos · notifTodo: panel a toda la altura.
+ * Estado: notifOpen · notifFiltro: 'todas' | 'noLeidas' | 'solicitudes' · notifLeidas: ids leídos · notifTodo: panel a toda la altura.
  */
 (function () {
   'use strict';
   const App = (window.App = window.App || {});
   const esc = App.esc;
   const store = () => App.ctx.store;
-  const LISTA = () => App.data.notificaciones;
+  /**
+   * Bandeja visible: dentro de una institución, sus avisos y los generales del sistema;
+   * en Configuración general, el consolidado de las instituciones al alcance del usuario.
+   */
+  const LISTA = () => {
+    const todas = App.data.notificaciones;
+    if (App.configSidebar) {
+      const p = App.access && App.access.perfil && App.access.perfil();
+      const a = p && p.alcance;
+      return !a || a === '*' ? todas : todas.filter((n) => !n.inst || a[n.inst]);
+    }
+    const inst = App.ctx && App.ctx.store && App.ctx.store.get().theme;
+    return todas.filter((n) => !n.inst || !inst || n.inst === inst);
+  };
 
-  /** Ícono por prioridad; el color sale de .notif__icon--<tipo>. */
-  const ICONO = { critica: 'errCircle', vence: 'clock', permiso: 'perm', ok: 'okCircle' };
-  const FILTROS = [['todas', 'Todas'], ['noLeidas', 'No leídas'], ['urgentes', 'Urgentes']];
-  const VACIO = { todas: 'No tienes notificaciones.', noLeidas: 'Estás al día: no tienes notificaciones sin leer.', urgentes: 'No hay notificaciones urgentes.' };
+  const FILTROS = [['todas', 'Todas'], ['noLeidas', 'No leídas'], ['solicitudes', 'Solicitudes']];
+  const VACIO = { todas: 'No tienes notificaciones.', noLeidas: 'Estás al día: no tienes notificaciones sin leer.', solicitudes: 'No hay solicitudes pendientes.' };
 
-  /** Parte del estado inicial de cada aplicación. */
-  const inicial = () => ({ notifOpen: false, notifFiltro: 'todas', notifTodo: false, notifLeidas: LISTA().filter((n) => n.leida).map((n) => n.id) });
+  /** Parte del estado inicial de cada aplicación. notifResueltas: solicitudes ya aprobadas. */
+  const inicial = () => ({ notifOpen: false, notifFiltro: 'todas', notifTodo: false, notifResueltas: [], notifLeidas: App.data.notificaciones.filter((n) => n.leida).map((n) => n.id) });
 
   const leida = (s, n) => s.notifLeidas.includes(n.id);
-  /** Urgente: alerta crítica o vencimiento próximo. */
+  const pendiente = (s, n) => !!n.solicitud && !(s.notifResueltas || []).includes(n.id);
   const PASA = {
     todas: () => true,
     noLeidas: (s, n) => !leida(s, n),
-    urgentes: (s, n) => n.tipo === 'critica' || n.tipo === 'vence',
+    solicitudes: (s, n) => !!n.solicitud,
   };
+
+  /** Avatar circular con iniciales (personas) o caja cuadrada con ícono (sistema); el punto marca lo no leído. */
+  function marca(n, nueva) {
+    const tono = n.tono === 'marca' ? 'marca' : 'neutro';
+    return (
+      '<span class="' + App.cx('notif__av', 'notif__av--' + n.clase, 'notif__av--' + tono) + '" aria-hidden="true">' +
+      (n.clase === 'persona' ? esc(n.iniciales) : App.icon(n.icono, 16, { sw: 1.7 })) +
+      (nueva ? '<span class="notif__dot"></span>' : '') +
+      '</span>'
+    );
+  }
 
   function item(s, n) {
     const nueva = !leida(s, n);
-    const bajar = n.ir === 'descargar';
+    const texto = (n.actor ? '<strong>' + esc(n.actor) + '</strong> ' : '') + esc(n.texto);
+    const plano = (n.actor ? n.actor + ' ' : '') + n.texto;
+    let acciones = '';
+    if (n.solicitud) {
+      acciones = pendiente(s, n)
+        ? '<div class="notif__acts">' +
+          '<button type="button" class="notif__btn notif__btn--pri" data-click="notif.aprobar:' + n.id + '">Aprobar</button>' +
+          '<button type="button" class="notif__btn" data-click="notif.ir:' + n.id + '">Revisar</button></div>'
+        : '<span class="notif__done">' + App.icon('check', 14, { sw: 2 }) + 'Aprobada</span>';
+    }
     return (
       '<li class="' + App.cx('notif__item', nueva && 'is-unread') + '" data-key="n-' + n.id + '">' +
-      '<span class="notif__icon notif__icon--' + n.tipo + '">' + App.icon(ICONO[n.tipo], 18) + '</span>' +
+      marca(n, nueva) +
       '<div class="notif__body">' +
-      '<button type="button" class="notif__name" data-click="notif.leer:' + n.id + '"' + (nueva ? ' aria-label="' + esc(n.titulo) + ' (sin leer)"' : '') + '>' + esc(n.titulo) + '</button>' +
-      '<span class="notif__desc">' + esc(n.desc) + '</span>' +
-      '<span class="notif__meta"><span class="notif__mod">' + esc(n.modulo) + '</span>' + esc(n.time) + '</span>' +
-      '<button type="button" class="notif__link" data-click="notif.ir:' + n.id + '">' + (bajar ? App.icon('download', 14) : '') + esc(n.enlace) + (bajar ? '' : App.icon('arrowRight', 14)) + '</button>' +
+      '<button type="button" class="notif__text" data-click="notif.ir:' + n.id + '" aria-label="' + esc(plano) + (nueva ? ' (sin leer)' : '') + '">' + texto + '</button>' +
+      '<span class="notif__meta">' + esc(n.ambito) + ' · ' + esc(n.time) + '</span>' +
+      acciones +
       '</div>' +
-      (nueva ? '<span class="notif__dot" aria-hidden="true"></span>' : '') +
       '</li>'
     );
   }
@@ -49,12 +78,12 @@
     return (
       '<div class="' + App.cx('notif', s.notifTodo && 'is-full') + '" role="dialog" aria-label="Notificaciones" data-key="notif">' +
       '<div class="notif__head"><span class="notif__title">Notificaciones</span>' +
-      (n ? '<span class="notif__count" aria-label="' + n + ' sin leer">' + n + '</span>' : '') +
-      '<button type="button" class="notif__link notif__mark" data-click="notif.leerTodas"' + (n ? '' : ' disabled') + '>Marcar leídas</button></div>' +
-      '<div class="notif__tabs" role="group" aria-label="Filtrar notificaciones">' + FILTROS.map(([id, label]) =>
-        '<button type="button" class="' + App.cx('notif__tab', s.notifFiltro === id && 'is-on') + '" aria-pressed="' + (s.notifFiltro === id) + '" data-click="notif.filtro:' + id + '">' + label + '</button>').join('') + '</div>' +
+      '<button type="button" class="notif__mark" data-click="notif.leerTodas"' + (n ? '' : ' disabled') + '>Marcar todas como leídas</button></div>' +
+      '<div class="notif__tabs" role="tablist" aria-label="Filtrar notificaciones">' + FILTROS.map(([id, label]) =>
+        '<button type="button" role="tab" class="' + App.cx('notif__tab', s.notifFiltro === id && 'is-on') + '" aria-selected="' + (s.notifFiltro === id) + '" data-click="notif.filtro:' + id + '">' + label +
+        (id === 'todas' && n ? '<span class="notif__count" aria-label="' + n + ' sin leer">' + n + '</span>' : '') + '</button>').join('') + '</div>' +
       (lista.length ? '<ul class="notif__list">' + lista.map((x) => item(s, x)).join('') + '</ul>' : '<p class="notif__empty">' + VACIO[s.notifFiltro] + '</p>') +
-      '<div class="notif__foot"><button type="button" class="notif__link" data-click="notif.todas">Ver todas las notificaciones' + App.icon('arrowRight', 14) + '</button></div>' +
+      '<div class="notif__foot"><button type="button" class="notif__all" data-click="notif.todas">Ver todas las notificaciones →</button></div>' +
       '</div>'
     );
   }
@@ -110,6 +139,12 @@
     'notif.leerTodas': () => marcar(LISTA().map((n) => n.id)),
     // No hay una página propia: muestra la lista completa y el panel crece hasta ocupar el alto de la ventana.
     'notif.todas': () => store().set({ notifFiltro: 'todas', notifTodo: true }),
+    'notif.aprobar': (ctx) => {
+      const id = Number(ctx.arg);
+      store().set((st) => ({ notifResueltas: Array.from(new Set((st.notifResueltas || []).concat(id))) }));
+      marcar([id]);
+      App.feedback.show('success', 'Solicitud aprobada');
+    },
     'notif.ir': (ctx) => {
       const n = LISTA().find((x) => x.id === Number(ctx.arg));
       marcar([n.id]);

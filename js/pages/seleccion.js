@@ -147,8 +147,14 @@
   });
 
   // Se llega desde el login: termina aquí la transición que empezó allí.
+  // El velo del <head> cubre desde el primer cuadro; aquí, ya pintada la pantalla, se desvanece (CSS, 300 ms).
   if (window.location.hash === '#ingreso') {
-    App.ingreso.llegada(root, 'inl');
+    const html = document.documentElement;
+    requestAnimationFrame(() => requestAnimationFrame(() => html.classList.add('sel-listo')));
+    html.addEventListener('animationend', function fin() {
+      html.classList.remove('sel-llegada', 'sel-listo');
+      html.removeEventListener('animationend', fin);
+    });
     try { window.history.replaceState(null, '', window.location.pathname); } catch (e) { window.location.hash = ''; }
   }
 })();

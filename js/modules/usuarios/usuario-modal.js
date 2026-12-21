@@ -2,7 +2,9 @@
  * Modal «Nuevo / Editar usuario» con validación por campo.
  * En Angular: UsuarioFormComponent (diálogo) con un FormGroup y validadores.
  *
- * Estado: uForm = { id, nombre, correo, rol, apps, estado } | null · uErr = { campo: mensaje }.
+ * Estado: uForm = { id, nombre, correo, rol, rolId, apps, estado } | null · uErr = { campo: mensaje }.
+ * El selector «Rol» se llena con los roles guardados en inlearning_roles (base y personalizados);
+ * al guardar, el usuario queda en inlearning_usuarios con su rolId (lo escribe config-app.js).
  */
 (function () {
   'use strict';
@@ -23,7 +25,9 @@
     if (f.nombre.split(' ').length < 2) err.nombre = 'Ingresa nombre y apellido.';
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(f.correo)) err.correo = 'Ingresa un correo válido.';
     else if (s.usuarios.some((u) => u.id !== f.id && u.correo === f.correo)) err.correo = 'Ya existe un usuario con este correo.';
-    if (!f.rol) err.rol = 'Selecciona un rol.';
+    const rol = s.roles.find((r) => r.nombre === f.rol);
+    if (!rol) err.rol = 'Selecciona un rol.';
+    else f.rolId = rol.id;
     if (!f.apps.length) err.apps = 'Selecciona al menos un aplicativo.';
     if (Object.keys(err).length) return store().set({ uErr: err });
     if (f.id) {
@@ -51,6 +55,11 @@
       error(s, key) + '</label>';
   }
 
+  /** Roles activos guardados; el rol actual del usuario se conserva aunque esté desactivado. */
+  function opcionesRol(s) {
+    return s.roles.filter((r) => r.estado === 'Activo' || r.nombre === s.uForm.rol).map((r) => r.nombre);
+  }
+
   function render(s) {
     const f = s.uForm;
     if (!f) return '';
@@ -61,7 +70,7 @@
       '<div class="usr-modal__body">' +
       text(s, 'Nombre y apellido', 'nombre', 'text', 'Ej. Lucía Fernández') +
       text(s, 'Correo electrónico', 'correo', 'text', 'nombre@inlearning.edu.pe') +
-      sel(s, 'Rol', 'rol', D().ROLES) +
+      sel(s, 'Rol', 'rol', opcionesRol(s)) +
       sel(s, 'Estado', 'estado', D().ESTADOS) +
       '<div class="field field--full" role="group" aria-labelledby="usr-f-apps"><span id="usr-f-apps">Aplicativos</span><div class="usr-modal__apps">' +
       D().APLICATIVOS.map((a) => {

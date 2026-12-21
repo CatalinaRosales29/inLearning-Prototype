@@ -22,6 +22,13 @@
     return String(hh % 12 || 12).padStart(2, '0') + ':' + mm + (hh < 12 ? ' a. m.' : ' p. m.');
   }
 
+  const MESES = ['Ene.', 'Feb.', 'Mar.', 'Abr.', 'May.', 'Jun.', 'Jul.', 'Ago.', 'Sep.', 'Oct.', 'Nov.', 'Dic.'];
+  /** '27/11/2026' -> { iso: '2026-11-27', texto: '27 Nov. 2026' } */
+  function fechaDe(dmy) {
+    const [d, m, y] = dmy.split('/');
+    return { iso: y + '-' + m + '-' + d, texto: d + ' ' + MESES[Number(m) - 1] + ' ' + y };
+  }
+
   // [fecha y hora, usuario, acción, módulo, IP, detalle, cambios: [campo, antes, después]]
   const REGISTROS = [
     ['27/11/2026 09:12', 'Andrea Arcela', 'Inicio de sesión', INL, '190.41.22.10', 'Ingresó a la plataforma con correo y contraseña.'],
@@ -48,7 +55,11 @@
     ['24/11/2026 14:27', 'Carlos Medina', 'Eliminó sección B-110', ZEG, '200.37.8.114', 'Eliminó una sección sin estudiantes matriculados.'],
     ['24/11/2026 11:40', 'Andrea Arcela', 'Creó usuario', INL, '190.41.22.10', 'Registró la cuenta de Bruno Delgado como Coordinador académico.'],
     ['24/11/2026 09:18', 'Héctor Salazar', 'Exportó reporte de retiros', ZEG, '190.41.22.18', 'Descargó el reporte de retiros por aula del periodo 2026-II.'],
-  ].map((r, i) => ({ id: i + 1, fecha: r[0].split(' ')[0], hora: hora12(r[0].split(' ')[1]), usuario: r[1], accion: r[2], modulo: r[3], ip: r[4], detalle: r[5], cambios: r[6] || [] }));
+  ].map((r, i) => {
+    const f = fechaDe(r[0].split(' ')[0]);
+    // fecha: texto de la tabla («27 Nov. 2026») · fechaIso: valor que compara el filtro de calendario (YYYY-MM-DD)
+    return { id: i + 1, fecha: f.texto, fechaIso: f.iso, hora: hora12(r[0].split(' ')[1]), usuario: r[1], accion: r[2], modulo: r[3], ip: r[4], detalle: r[5], cambios: r[6] || [] };
+  });
 
   App.data.auditoria = { REGISTROS, MODULOS: [INL, ZEG, IDAT, CA, SEG] };
 })();

@@ -230,7 +230,7 @@
   const LIMPIO = { cheAlu: null, cheSede: SEDE_INICIAL, cheProd: null, chePre: false, cheHecho: false, cheBus: false, cheQ: '', chePer: false, cheAviso: false, cheFlt: {}, cheFOpen: null };
   const enfocar = (id) => window.requestAnimationFrame(() => window.requestAnimationFrame(() => {
     const el = document.getElementById(id);
-    if (el) { el.focus(); if (el.select) el.select(); }
+    if (el) { el.focus({ preventScroll: true }); if (el.select) el.select(); }
   }));
   const elegir = (cod) => {
     if (!alumno(cod)) return;

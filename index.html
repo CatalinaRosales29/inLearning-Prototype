@@ -4,24 +4,66 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Iniciar sesión · inLearning</title>
+  <!-- Fondo base antes de las hojas de estilo (sin destellos al entrar o salir de la página) -->
+  <style>html, body { background: #ffffff; }</style>
+  <!-- Precarga de la pantalla de selección para que el cambio de página sea inmediato -->
+  <link rel="prefetch" href="seleccion-institucion.html">
+  <link rel="prefetch" href="css/pages/seleccion.css">
+  <link rel="prefetch" href="js/pages/seleccion.js">
+  <link rel="prefetch" href="assets/img/portada-sedes.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Boldonse&amp;family=Urbanist:wght@400;700&amp;family=Montserrat:wght@500;700&amp;family=Mulish:wght@400;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Boldonse&amp;family=Urbanist:wght@400;700;800&amp;family=Montserrat:wght@500;700&amp;family=Mulish:wght@400;600;700&amp;display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/base/reset.css">
   <link rel="stylesheet" href="css/base/colors.css">
   <link rel="stylesheet" href="css/base/spacing.css">
   <link rel="stylesheet" href="css/base/typography.css">
   <link rel="stylesheet" href="css/components/ingreso.css">
   <link rel="stylesheet" href="css/pages/login.css">
+  <link rel="stylesheet" href="css/base/themes.css">
+  <link rel="stylesheet" href="css/pages/login-d2.css">
+  <link rel="stylesheet" href="css/pages/login-d3.css">
+  <!-- Diseño del login elegido en Configuración (Diseño 1 por defecto); se aplica antes de pintar -->
+  <script>
+    (function () {
+      var q = new URLSearchParams(location.search).get('diseno');
+      var d = q === '1' || q === '2' || q === '3' ? 'd' + q : null;
+      try { d = d || localStorage.getItem('inlearning.ui.loginDiseno'); } catch (e) {}
+      // El Diseño 3 parte del Diseño 2 (login-d2) y lo lleva a pantalla completa (login-d3).
+      if (d === 'd2' || d === 'd3') { document.documentElement.classList.add('login-d2'); document.documentElement.setAttribute('data-theme', 'inlearning'); }
+      if (d === 'd3') document.documentElement.classList.add('login-d3');
+    })();
+  </script>
 </head> 
 <body class="login">
   <div class="lg" data-screen-label="Login">
 
+    <!-- Diseño 2 · Panel visual: carrusel de imágenes institucionales (solo con Diseño 2) -->
+    <aside class="l2-art l2-only" aria-label="inLearning Escuelas" aria-roledescription="carrusel">
+      <div class="l2-slides">
+        <img class="l2-slide is-on" src="assets/img/login-campus.webp" alt="Equipo académico trabajando en una sala de reuniones">
+        <img class="l2-slide" src="assets/img/person-working-office.jpg" alt="Docentes conversando en el atrio del campus" loading="lazy">
+        <img class="l2-slide" src="assets/img/medium-shot-people-walking-together.jpg" alt="Dos colaboradoras revisando información en una laptop" loading="lazy">
+      </div>
+      <img class="l2-art__logo" src="assets/img/logo-inlearning-escuelas-white.webp" alt="inLearning · Escuelas de Educación Superior">
+      <!-- Diseño 3 · logo monocromático blanco, flotando libre sobre la foto -->
+      <img class="l3-logo l3-only" src="assets/img/logo-inlearning-escuelas-white.webp" alt="inLearning · Escuelas de Educación Superior">
+      <div class="l2-art__copy">
+        <h2 class="l2-art__title">Transformando la educación superior en el Perú</h2>
+        <p class="l2-art__sub">Gestión integrada para nuestras escuelas e institutos.</p>
+        <div class="l2-dots" role="tablist" aria-label="Imágenes">
+          <button type="button" class="l2-dot is-on" role="tab" aria-selected="true" aria-label="Imagen 1 de 3" data-slide="0"></button>
+          <button type="button" class="l2-dot" role="tab" aria-selected="false" aria-label="Imagen 2 de 3" data-slide="1"></button>
+          <button type="button" class="l2-dot" role="tab" aria-selected="false" aria-label="Imagen 3 de 3" data-slide="2"></button>
+        </div>
+      </div>
+    </aside>
+
     <!-- Panel visual: foto del campus con degradado corporativo, marcas e instituciones -->
-    <aside class="lg-art" aria-label="inLearning · Grupo Intercorp">
+    <aside class="lg-art l1-only" aria-label="inLearning · Grupo Intercorp">
       <div class="lg-art__circle" aria-hidden="true"></div>
 
       <div class="lg-brand">
-        <span class="lg-brand__inl"><span class="lg-brand__name">inLearning</span><span class="lg-brand__tag">Escuelas de Educación Superior</span></span>
+        <span class="lg-brand__inl"><img class="lg-brand__logo" src="assets/img/logo-inlearning-escuelas-white.webp" alt="inLearning · Escuelas de Educación Superior"></span>
         <span class="lg-brand__sep" aria-hidden="true"></span>
         <span class="lg-brand__group"><span class="lg-brand__mark" aria-hidden="true"></span>Grupo Intercorp</span>
       </div>
@@ -43,9 +85,15 @@
     <main class="lg-main">
       <div class="lg-main__center">
         <form class="lg-form" id="login-form" novalidate>
-          <h1 class="lg-form__title">Iniciar Sesión</h1>
-          <p class="lg-form__desc">Ingresa tus credenciales corporativas para acceder al portal administrativo</p>
+          <h1 class="lg-form__title l1-only">Iniciar Sesión</h1>
+          <p class="lg-form__desc l1-only">Ingresa tus credenciales corporativas para acceder al portal administrativo</p>
+          <!-- Diseño 2 · encabezado -->
+          <p class="l3-eyebrow l3-only">Bienvenido</p>
+          <h1 class="l2-title l2-only">Iniciar sesión</h1>
+          <p class="l2-desc l2-only">Ingresa tus credenciales institucionales para continuar.</p>
 
+          <!-- Perfil de acceso: en el Diseño 2 inicia oculto y se muestra u oculta con la tecla B -->
+          <div class="lg-perfil" id="il-perfil-bloque">
           <label for="il-perfil" class="lg-label">Perfil de acceso</label>
           <div class="lg-input-wrap lg-input-wrap--select">
             <i data-icon="user" data-size="17" data-stroke="var(--color-gray-500)"></i>
@@ -53,6 +101,7 @@
             <i data-icon="chevDown" data-size="14" data-stroke="var(--color-gray-500)" data-class="lg-select__chev"></i>
           </div>
           <span id="il-perfil-info" class="lg-hint" aria-live="polite"></span>
+          </div>
 
           <label for="il-email" class="lg-label">Correo electrónico</label>
           <div class="lg-input-wrap">
@@ -61,7 +110,7 @@
           </div>
           <span id="il-email-err" class="lg-err"></span>
 
-          <div class="lg-label-row"><label for="il-pass" class="lg-label">Contraseña</label><a class="lg-forgot" href="mailto:soporte@inlearning.edu.pe?subject=Restablecer%20contrase%C3%B1a">¿Olvidaste tu contraseña?</a></div>
+          <div class="lg-label-row"><label for="il-pass" class="lg-label">Contraseña</label><a class="lg-forgot l1-only" href="mailto:soporte@inlearning.edu.pe?subject=Restablecer%20contrase%C3%B1a">¿Olvidaste tu contraseña?</a></div>
           <div class="lg-input-wrap">
             <i data-icon="lockLogin" data-size="17" data-stroke="var(--color-gray-500)"></i>
             <input id="il-pass" class="lg-input lg-input--pass" type="password" autocomplete="current-password" value="inlearning2026" placeholder="Ingresa tu contraseña" aria-invalid="false" aria-describedby="il-pass-err">
@@ -69,12 +118,30 @@
           </div>
           <span id="il-pass-err" class="lg-err lg-err--pass"></span>
 
+          <!-- Diseño 2 · Recordar sesión y recuperación -->
+          <div class="l2-opts l2-only">
+            <label class="l2-check"><input type="checkbox" id="il-recordar"><span class="l2-check__box" aria-hidden="true"></span>Recordar sesión</label>
+            <a class="l2-forgot" href="mailto:soporte@inlearning.edu.pe?subject=Restablecer%20contrase%C3%B1a">¿Olvidaste tu contraseña?</a>
+          </div>
+
           <button type="submit" class="lg-submit" id="il-submit">Iniciar sesión</button>
 
-          
+          <!-- Diseños 2 y 3 · ayuda de acceso -->
+          <p class="l3-help l2-only">¿Problemas para ingresar? Escribe a <a href="mailto:soporte@inlearning.edu.pe">soporte@inlearning.edu.pe</a></p>
+
+          <!-- Diseño 2 · instituciones y soporte -->
+          <div class="l2-foot l2-only">
+            <ul class="l2-logos" aria-label="Instituciones">
+              <li><img src="assets/img/zegel-white.svg" alt="Zegel IPAE" class="l2-logo l2-logo--zegel"></li>
+              <li><img src="assets/img/logo-idat-white.png" alt="IDAT" class="l2-logo l2-logo--idat"></li>
+              <li><img src="assets/img/logo-corriente.png" alt="Corriente Alterna" class="l2-logo l2-logo--ca"></li>
+              <li><img src="assets/img/logo-its-innova-white.png" alt="ITS - Innova Teaching School" class="l2-logo l2-logo--its"></li>
+            </ul>
+            <p class="l2-copy">© 2026 inLearning · <a href="mailto:soporte@inlearning.edu.pe">soporte@inlearning.edu.pe</a></p>
+          </div>
         </form>
       </div>
-      <div class="lg-foot">
+      <div class="lg-foot l1-only">
         <span>© 2026 inLearning. Todos los derechos reservados.</span>
         <span>¿Problemas para ingresar? <a href="mailto:soporte@inlearning.edu.pe"><strong>soporte@inlearning.edu.pe</strong></a></span>
       </div>
@@ -89,8 +156,12 @@
   <script src="js/core/storage.js"></script>
   <script src="js/data/catalogos.mock.js"></script>
   <script src="js/data/accesos.mock.js"></script>
+  <script src="js/data/usuarios.mock.js"></script>
+  <script src="js/data/roles.mock.js"></script>
+  <script src="js/core/db.js"></script>
   <script src="js/core/access.js"></script>
   <script src="js/components/ingreso.js"></script>
   <script src="js/pages/login.js"></script>
+  <script src="js/pages/login-diseno.js"></script>
 </body>
 </html>

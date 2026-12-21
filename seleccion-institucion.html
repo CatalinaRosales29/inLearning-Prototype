@@ -4,6 +4,20 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Selecciona una institución · inLearning</title>
+  <!-- Sin destellos entre páginas: fondo base antes de cualquier hoja de estilos y, si se llega desde
+       el login (#ingreso), un velo con el mismo fondo de la transición que se desvanece en 300 ms. -->
+  <style>
+    html, body { background: #171717; }
+    html.sel-llegada body::before {
+      content: ''; position: fixed; inset: 0; z-index: 2147483647; pointer-events: none;
+      background: radial-gradient(ellipse 60% 70% at 50% 46%, #262626 0%, #171717 100%);
+      /* Respaldo: si el script no llegara a avisar, el velo igual se retira */
+      animation: selVeloSalida 300ms cubic-bezier(.4, 0, .2, 1) 1500ms forwards;
+    }
+    html.sel-llegada.sel-listo body::before { animation-delay: 0ms; }
+    @keyframes selVeloSalida { from { opacity: 1; } to { opacity: 0; visibility: hidden; } }
+  </style>
+  <script>if (location.hash === '#ingreso') document.documentElement.classList.add('sel-llegada');</script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Boldonse&amp;family=Urbanist:wght@400;700&amp;family=Montserrat:wght@500;700&amp;family=Mulish:wght@400;600;700&amp;display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/base/reset.css">
@@ -64,6 +78,9 @@
   <script src="js/data/catalogos.mock.js"></script>
   <script src="js/core/storage.js"></script>
   <script src="js/data/accesos.mock.js"></script>
+  <script src="js/data/usuarios.mock.js"></script>
+  <script src="js/data/roles.mock.js"></script>
+  <script src="js/core/db.js"></script>
   <script src="js/core/access.js"></script>
   <script src="js/components/ingreso.js"></script>
   <script src="js/pages/seleccion.js"></script>

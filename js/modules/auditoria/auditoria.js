@@ -2,7 +2,7 @@
  * Configuración › Auditoría: registro de solo lectura con selección múltiple, exportación y detalle.
  * En Angular: AuditoriaComponent + AuditoriaService.
  *
- * Estado: aMod, aUsr, aFecha, aSearch = filtros · audSel = ids marcados (se conservan al filtrar y al cambiar de página), audMenu = menú Exportar abierto,
+ * Estado: aMod, aFecha (YYYY-MM-DD del calendario o ''), aSearch = filtros · audSel = ids marcados (se conservan al filtrar y al cambiar de página), audMenu = menú Exportar abierto,
  *         audVer = id del registro en detalle | null, pg.aud.
  */
 (function () {
@@ -12,21 +12,19 @@
   const store = () => App.ctx.store;
   const REG = () => App.data.auditoria.REGISTROS;
 
-  const SIN_FILTROS = { aMod: 'Todos', aUsr: 'Todos', aFecha: 'Todas', aSearch: '' };
+  const SIN_FILTROS = { aMod: 'Todos', aFecha: '', aSearch: '' };
   const primeraPagina = (s) => ({ pg: Object.assign({}, s.pg, { aud: Object.assign({}, s.pg.aud, { page: 1 }) }) });
 
   function filtrados(s) {
     const q = App.format.norm(s.aSearch);
     return REG().filter((r) =>
       (s.aMod === 'Todos' || r.modulo.id === s.aMod) &&
-      (s.aUsr === 'Todos' || r.usuario === s.aUsr) &&
-      (s.aFecha === 'Todas' || r.fecha === s.aFecha) &&
+      (!s.aFecha || r.fechaIso === s.aFecha) &&
       (!q || App.format.norm([r.usuario, r.accion, r.modulo.nombre, r.ip, r.detalle].join(' ')).includes(q))
     );
   }
 
   const pagina = (s) => App.Paginator.slice(s, 'aud', filtrados(s), 'registros');
-  const unicos = (campo) => Array.from(new Set(REG().map((r) => r[campo])));
 
   function exportar(s) {
     const n = s.audSel.length;
@@ -76,8 +74,9 @@
     return (
       '<div class="usr-toolbar"><div class="usr-filters">' +
       filtro('Módulo', 'aMod', s.aMod, 'usr-filter--app', o('Todos=Todos', App.data.auditoria.MODULOS, 'id', 'nombre')) +
-      filtro('Usuario', 'aUsr', s.aUsr, 'usr-filter--rol', o('Todos=Todos', unicos('usuario').sort((a, b) => a.localeCompare(b, 'es')))) +
-      filtro('Fecha', 'aFecha', s.aFecha, 'aud-filter--fecha', o('Todas=Todas', unicos('fecha'))) +
+      // Fecha: calendario nativo; el valor YYYY-MM-DD se compara con la fecha ISO de cada registro.
+      '<label class="field usr-filter aud-filter--fecha">Fecha' +
+      '<input type="date" id="aud-aFecha" class="aud-date" value="' + esc(s.aFecha) + '" aria-label="Filtrar por fecha" data-change="aud.set:aFecha"></label>' +
       '<button type="button" class="btn btn--secondary" data-click="aud.limpiar">' + App.icon('Sync', 16) + 'Limpiar</button></div>' +
       '<div class="search usr-search"><span class="search__icon">' + App.icon('search', 17, { stroke: 'var(--color-gray-500)' }) + '</span>' +
       '<input class="search__input" value="' + esc(s.aSearch) + '" placeholder="Buscar registro..." aria-label="Buscar por usuario, acción, módulo o IP" data-input="aud.set:aSearch"></div></div>'
