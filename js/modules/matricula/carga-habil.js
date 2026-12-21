@@ -95,7 +95,7 @@
       '<div class="ch-bar ch-bar--center"><div class="ch-bar__text"><span class="ch-bar__title">Productos registrados</span>' +
       '<span class="ch-bar__sub">' + esc(v.div) + ' · ' + esc(v.prog) + '</span></div>' +
       '<button type="button" class="check-toggle" data-click="ch.allProds">' + App.ui.ck(all) + 'Marcar todos</button></div>' +
-      '<table class="tbl tbl--compact ch-tbl"><thead><tr class="tbl__head"><th class="ch-th-ck"></th><th style="width:110px">CÓDIGO</th><th>PRODUCTO</th><th style="width:200px">PLAN CURRICULAR</th><th class="ch-th-right" style="width:120px">ALUMNOS</th></tr></thead><tbody>' +
+      '<div class="tbl-scroll"><table class="tbl tbl--compact ch-tbl"><thead><tr class="tbl__head"><th class="ch-th-ck"></th><th style="width:110px">CÓDIGO</th><th>PRODUCTO</th><th style="width:200px">PLAN CURRICULAR</th><th class="ch-th-right" style="width:120px">ALUMNOS</th></tr></thead><tbody>' +
       v.D.prods.map((p) => {
         const on = v.selP.includes(p[0]);
         return (
@@ -105,7 +105,7 @@
           '<td class="tbl__cell tbl__cell--muted">' + esc(p[3]) + '</td><td class="tbl__cell tbl__cell--num ch-td-right">' + num(p[2]) + '</td></tr>'
         );
       }).join('') +
-      '</tbody></table>' +
+      '</tbody></table></div>' +
       '<div class="ch-foot ch-foot--mt"><span class="ch-foot__info">' + v.selP.length + ' de ' + v.D.prods.length + ' productos seleccionados · ' + num(v.pool.length) + ' alumnos</span>' +
       '<div class="ch-foot__actions">' + prevBtn + nextBtn('ch.next', dis) + '</div></div>'
     );
@@ -124,7 +124,7 @@
       '<button type="button" class="btn btn--secondary" data-click="ch.search">Buscar</button>' +
       (v.q ? '<button type="button" class="link-btn" data-click="ch.clearSearch">Ver todos</button>' : '') +
       '</div><button type="button" class="check-toggle check-toggle--10" data-click="ch.allStu">' + App.ui.ck(listAll) + 'Marcar todos</button></div>' +
-      '<table class="tbl tbl--compact ch-tbl"><thead><tr class="tbl__head"><th class="ch-th-ck"></th><th style="width:16%">CÓD. ALUMNO</th><th>APELLIDOS Y NOMBRES</th><th style="width:26%">PRODUCTO</th><th class="ch-th-pr" style="width:15%">SECCIÓN</th></tr></thead><tbody>' +
+      '<div class="tbl-scroll"><table class="tbl tbl--compact ch-tbl"><thead><tr class="tbl__head"><th class="ch-th-ck"></th><th style="width:16%">CÓD. ALUMNO</th><th>APELLIDOS Y NOMBRES</th><th style="width:26%">PRODUCTO</th><th class="ch-th-pr" style="width:15%">SECCIÓN</th></tr></thead><tbody>' +
       paged.rows.map((x) => {
         const on = !v.unsel[x.id];
         return (
@@ -134,7 +134,7 @@
           '<td class="tbl__cell tbl__cell--muted">' + esc(x.prodLabel) + '</td><td class="tbl__cell tbl__cell--num tbl__cell--muted ch-td-pr">' + x.sec + '</td></tr>'
         );
       }).join('') +
-      '</tbody></table>' +
+      '</tbody></table></div>' +
       (v.list.length === 0 ? '<div class="empty-state empty-state--sm">No se encontraron alumnos con esa búsqueda.</div>' : '') +
       App.Paginator.render(paged.pager) +
       '<div class="ch-foot"><span class="ch-foot__info"># Registros: ' + num(v.pool.length) + ' · ' + num(v.selCount) + ' seleccionados</span>' +
@@ -164,14 +164,14 @@
       '<span class="ch-run__meta"># Registros: ' + (run ? num(run.done) : '0') + ' de ' + (run ? num(run.total) : '0') + ' · Avance <strong>' + pct + '%</strong></span></div>' +
       '<span class="ch-progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + pct + '"><span class="' + App.cx('ch-progress__bar', !v.running && 'is-done') + '" style="width:' + pct + '%"></span></span></div>' +
       '<div class="ch-run__row"><div class="ch-stats">' + stats + '</div><div class="segmented segmented--lg" role="group" aria-label="Filtrar por estado">' + chips + '</div></div></div>' +
-      '<table class="tbl tbl--compact ch-tbl"><thead><tr class="tbl__head"><th class="ch-th-pl" style="width:24%">PRODUCTO</th><th style="width:13%">CÓDIGO</th><th style="width:25%">ALUMNO</th><th style="width:9%">ESTADO</th><th class="ch-th-pr">OBSERVACIÓN</th></tr></thead><tbody>' +
+      '<div class="tbl-scroll"><table class="tbl tbl--compact ch-tbl"><thead><tr class="tbl__head"><th class="ch-th-pl" style="width:24%">PRODUCTO</th><th style="width:13%">CÓDIGO</th><th style="width:25%">ALUMNO</th><th style="width:9%">ESTADO</th><th class="ch-th-pr">OBSERVACIÓN</th></tr></thead><tbody>' +
       paged.rows.map((x) =>
         '<tr class="tbl__row" data-key="r-' + x.id + '"><td class="tbl__cell tbl__cell--muted ch-td-pl">' + esc(x.prodLabel) + '</td>' +
         '<td class="tbl__cell tbl__cell--strong">' + x.code + '</td><td class="tbl__cell">' + esc(x.name) + '</td>' +
         '<td class="ch-td-chip"><span class="' + App.cx('chip chip--estado', x.est === 'OK' ? 'chip--ok' : 'chip--ko') + '">' + x.est + '</span></td>' +
         '<td class="tbl__cell ch-td-pr ch-td-ink2">' + esc(x.obs) + '</td></tr>'
       ).join('') +
-      '</tbody></table>' +
+      '</tbody></table></div>' +
       (resList.length === 0 ? '<div class="empty-state empty-state--sm">' + (processed.length ? 'No hay registros con este estado.' : 'Iniciando el proceso…') + '</div>' : '') +
       App.Paginator.render(paged.pager) +
       '<div class="ch-foot"><span class="ch-foot__info">' + (v.running ? 'El proceso continúa. No cierres esta vista.' : 'Correctos: ' + num(nOk) + ' · Errados: ' + num(nKo)) + '</span>' +
@@ -195,8 +195,8 @@
     const body = v.step === 1 ? step1(s, v) : v.step === 2 ? step2(v) : v.step === 3 ? step3(s, v) : step4(s, v);
     return (
       '<div data-key="carga-habil">' +
-      App.ui.crumbs(['Inicio', 'Matrícula'], 'Generación carga hábil') +
-      App.ui.pageHead('Generación de carga hábil', 'Genera los cursos que cada alumno puede llevar en el periodo, según el criterio elegido.') +
+      App.ui.crumbs(['Inicio', 'Matrícula'], 'Generación Carga Hábil') +
+      App.ui.pageHead('Generación Carga Hábil', 'Genera los cursos que cada alumno puede llevar en el periodo, según el criterio elegido.') +
       // Bloque superior: contexto del proceso en una sola fila
       '<section class="module-card ch-card" aria-label="Contexto del proceso">' +
       '<div class="ch-filters">' +

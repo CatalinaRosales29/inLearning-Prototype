@@ -118,7 +118,7 @@
       );
     }).join('');
     const master = App.ui.ckBtn(v.allOn, { label: 'Seleccionar todas las cuotas que se pueden unificar', click: 'iu.all', disabled: !v.habiles.length });
-    return '<div class="tbl-box iu-tbl-box"><table class="tbl tbl--cells iu-tbl">' + COLS + HEAD(master) + '<tbody>' + rows + '</tbody></table></div>';
+    return '<div class="tbl-box iu-tbl-box"><div class="tbl-scroll"><table class="tbl tbl--cells iu-tbl">' + COLS + HEAD(master) + '<tbody>' + rows + '</tbody></table></div></div>';
   }
 
   function cuotaUnificada(iu, v) {
@@ -136,12 +136,12 @@
       : 'Las cuotas ' + listaNum(row.origen) + ' se unificarán en una sola cuota con el vencimiento más próximo.';
     return (
       App.feedback.inline({ type: 'info', title: u ? 'Cuota unificada' : 'Vista previa', text: note, cls: 'iu-note' }) +
-      '<div class="tbl-box iu-tbl-box"><table class="tbl tbl--cells iu-tbl">' + COLS + HEAD('') + '<tbody>' +
+      '<div class="tbl-box iu-tbl-box"><div class="tbl-scroll"><table class="tbl tbl--cells iu-tbl">' + COLS + HEAD('') + '<tbody>' +
       '<tr class="tbl__row--line" data-key="iu-u"><td class="tbl-ck"></td>' +
       '<td class="tbl__cell tbl__cell--num">' + row.n + '</td><td class="tbl__cell">' + esc(row.doc) + '</td>' +
       '<td class="tbl__cell tbl__cell--num tbl__cell--strong">' + money(row.importe) + '</td>' +
       '<td class="tbl__cell tbl__cell--num">' + esc(row.venc) + '</td><td class="tbl__cell">' + chip(row.est) + '</td></tr>' +
-      '</tbody></table></div>'
+      '</tbody></table></div></div>'
     );
   }
 
@@ -175,8 +175,8 @@
     const v = vm(iu);
     return (
       '<div class="iu" data-key="interface-unificacion">' +
-      App.ui.crumbs(['Interface'], 'Actualización de Interface') +
-      App.ui.pageBar('Proceso de Unificación de Interface', 'Individual', [['Usuario', IF().USUARIO], ['Estado de ciclo', IF().CICLO]]) +
+      App.ui.crumbs(['Inicio', 'Interface'], 'Actualización de Interface') +
+      App.ui.pageBar('Actualización de Interface', 'Individual', [['Usuario', IF().USUARIO], ['Estado de ciclo', IF().CICLO]]) +
       '<section class="module-card iu-card" aria-labelledby="iu-search-t">' + buscador(iu) + (v.alumno ? ficha(v) : estadoBusqueda(iu)) + '</section>' +
       // La ficha, las cuotas y las acciones solo aparecen con un alumno válido.
       (v.alumno

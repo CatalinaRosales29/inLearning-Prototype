@@ -172,9 +172,9 @@
       '<div class="ra-card__head"><div class="ra-2l"><h2 id="ra-t" class="card-head__title">Resultados por aula</h2><span class="ra-sub">' + esc(alcance) + '</span></div>' +
       '<span class="ra-sub">Mayor tasa de retiro primero</span></div>' +
       (v.aulas.length
-        ? '<table class="tbl tbl--ancha ra-tbl"><colgroup><col style="width:16%"><col style="width:17%"><col style="width:11%"><col style="width:10%"><col style="width:18%"><col style="width:19%"><col style="width:9%"></colgroup>' +
+        ? '<div class="tbl-scroll"><table class="tbl tbl--ancha ra-tbl"><colgroup><col style="width:16%"><col style="width:17%"><col style="width:11%"><col style="width:10%"><col style="width:18%"><col style="width:19%"><col style="width:9%"></colgroup>' +
           '<thead><tr class="tbl__head"><th>SEDE</th><th>CARRERA / PROGRAMA</th><th>SECCIÓN / AULA</th><th>CICLO</th><th>HORARIO Y TURNO</th><th>ESTADO DE ALUMNOS</th><th class="th-acc">ACCIONES</th></tr></thead><tbody>' +
-          p.rows.map(fila).join('') + '</tbody></table>' + App.Paginator.render(p.pager)
+          p.rows.map(fila).join('') + '</tbody></table></div>' + App.Paginator.render(p.pager)
         : '<div class="empty-state" role="status">No hay aulas con los filtros aplicados.</div>') +
       '</section>'
     );
@@ -212,8 +212,8 @@
     const v = vm(ra.ap);
     return (
       '<div class="ra" data-key="retiros-aula">' +
-      App.ui.crumbs(['Matrícula', 'Consultas'], 'Seguimiento de Retiros por Aula') +
-      App.ui.pageHead('Seguimiento de Retiros y Retención por Aula', 'Monitorea el estado de matrícula y deserción por sección, turno y sede.',
+      App.ui.crumbs(['Inicio', 'Matrícula', 'Consultas'], 'Seguimiento alumnos retirados por aulas') +
+      App.ui.pageHead('Seguimiento alumnos retirados por aulas', 'Monitorea el estado de matrícula y deserción por sección, turno y sede.',
         '<button type="button" class="btn btn--secondary page-head__action" data-click="ra.exportar"' + (v.aulas.length ? '' : ' disabled') + '>' + App.icon('download', 16) + 'Exportar reporte</button>') +
       filtros(ra) + tarjetas(v) + tabla(s, ra.ap, v) + drawer(ra, v) +
       '</div>'

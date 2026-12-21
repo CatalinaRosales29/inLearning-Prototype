@@ -43,7 +43,7 @@ th.pm-dest--last { padding-right: var(--spacing-sm); }
 
 /* Input numérico (Alumnos a matricular) */
 .pm-num { height: 36px; background: var(--color-white); font-variant-numeric: tabular-nums; }
-.pm-num:focus { border-color: var(--zg-accent); box-shadow: 0 0 0 3px var(--zg-tint2); }
+.pm-num:focus { border-color: var(--zg-accent); }
 .pm-num:disabled { background: var(--color-gray-100); color: var(--zg-muted); }
 .pm-num.is-error { border-color: var(--color-error-main); }
 .pm-tbl-error { margin: var(--spacing-x-sm) 0 0; }

@@ -1,7 +1,7 @@
 /**
  * Responsive: puntos de corte compartidos con el CSS y ayudas que el CSS no puede resolver solo.
  *
- *   compacto  ≤ 1199px  el contenido pasa a una columna y las tablas anchas, a tarjetas
+ *   compacto  ≤ 1199px  el contenido pasa a una columna; las tablas se desplazan en horizontal (.tbl-scroll)
  *   tablet    ≤ 1023px  el menú lateral pasa a panel deslizable (state.navOpen)
  *   movil     ≤  767px  distribución vertical; las tablas se leen como tarjetas
  *   estrecho  ≤  479px  ajustes finos (solo CSS)
@@ -29,8 +29,8 @@
   }
 
   /**
-   * Filas como tarjetas (.is-cards): todas las tablas en móvil y las de muchas columnas (.tbl--ancha)
-   * hasta 1199px. El encabezado de cada columna se copia en las celdas (data-label) para que cada dato
+   * Filas como tarjetas (.is-cards): solo en móvil. En tablet y pantallas medianas la tabla conserva sus
+   * columnas dentro de .tbl-scroll y se desplaza en horizontal. El encabezado de cada columna se copia en las celdas (data-label) para que cada dato
    * conserve su nombre. Los roles mantienen la semántica de tabla.
    */
   function adaptarTablas(root) {
@@ -39,7 +39,7 @@
       if (!ths.length) return;
       const textos = ths.map((th) => th.textContent.trim());
       const clases = tabla.classList;
-      if (!clases.contains('tbl--par') && (MOVIL.matches || (COMPACTO.matches && clases.contains('tbl--ancha')))) clases.add('is-cards');
+      if (!clases.contains('tbl--par') && MOVIL.matches) clases.add('is-cards');
       tabla.setAttribute('role', 'table');
       ths.forEach((th) => {
         th.setAttribute('role', 'columnheader');

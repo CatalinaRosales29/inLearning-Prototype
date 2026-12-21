@@ -6,12 +6,10 @@
   const App = (window.App = window.App || {});
 
   function render(s) {
-    const id = s.tab === 'Descuentos' ? App.nav.descItem(s) : s.view;
-    const sub = App.nav.descSubOf(id) || App.nav.progSubOf(id);
-    const label = sub.items.find((i) => i[0] === id)[1];
+    const r = App.nav.ruta(s);
     return App.ui.placeholder(
-      App.ui.crumbs(['Inicio', sub.label], label),
-      label,
+      App.ui.crumbs(r.path, r.label),
+      r.label,
       'Esta opción no forma parte de este prototipo.',
       'Ir a Programación',
       'pendiente.goPromos'

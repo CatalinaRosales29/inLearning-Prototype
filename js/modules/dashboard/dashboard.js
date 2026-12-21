@@ -374,7 +374,7 @@
     return card('dcard--llenarse dcard--fill',
       '<div class="llen-head"><h2 class="dcard__title">Promociones por llenarse</h2>' +
       '<button type="button" class="llen-link" data-click="nav.item:promos">Ver programación' + App.icon('chevRight', 13, { sw: 2 }) + '</button></div>' +
-      '<table class="llen"><thead><tr><th>PROGRAMA</th><th class="llen__sede">SEDE</th><th class="llen__est">ESTUDIANTES</th><th class="llen__fill">LLENADO</th></tr></thead><tbody>' +
+      '<div class="tbl-scroll"><table class="llen"><thead><tr><th>PROGRAMA</th><th class="llen__sede">SEDE</th><th class="llen__est">ESTUDIANTES</th><th class="llen__fill">LLENADO</th></tr></thead><tbody>' +
       res.llenarse.map((r) => {
         const pct = Math.round((r.mat / r.cap) * 100);
         return (
@@ -383,7 +383,7 @@
           '<span class="' + App.cx('llen__pct', pct >= 90 && 'is-high') + '">' + pct + '%</span></span></td></tr>'
         );
       }).join('') +
-      '</tbody></table>'
+      '</tbody></table></div>'
     );
   }
 

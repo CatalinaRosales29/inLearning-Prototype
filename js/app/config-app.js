@@ -23,7 +23,7 @@
     // Usuarios
     // Usuarios y Roles vienen de localStorage (js/core/db.js) y se guardan allí en cada cambio.
     usuarios: App.data.usuarios.USUARIOS, nextUsrId: App.db.siguienteId(App.data.usuarios.USUARIOS),
-    uApp: 'Todos', uRol: 'Todos', uEstado: 'Todos', uSearch: '', uConfirm: null, uForm: null, uErr: {},
+    uApp: 'Todos', uRol: 'Todos', uEstado: 'Todos', uSearch: '', uConfirm: null, uForm: null, uErr: {}, uVerClave: false,
     // Roles
     roles: App.data.roles.ROLES, nextRolId: App.db.siguienteId(App.data.roles.ROLES), rVer: null, rConfirm: null, rForm: null, rErr: {}, rOpen: [0],
     // Auditoría
@@ -56,12 +56,24 @@
   else if (!permitida(store.get().confView)) store.set({ confView: Object.keys(VISTAS).find(permitida) });
   App.configVistas = { permitida };
 
+  /** Vista permitida con los permisos vigentes; si no queda ninguna, se sale de Configuración. */
+  const enVistaPermitida = (s) => App.access.canTab('Configuración') && permitida(s.confView);
+  const salirDeVista = () => {
+    if (!App.access.perfil()) return window.location.replace('index.html');
+    if (!App.access.canTab('Configuración')) return window.location.replace('seleccion-institucion.html');
+    return { confView: Object.keys(VISTAS).find(permitida) };
+  };
+  const revisarPermisos = App.access.vigilarPermisos(store, { permitido: enVistaPermitida, salir: salirDeVista });
+
   /* Persistencia: cada cambio de roles o usuarios se escribe en inlearning_roles / inlearning_usuarios. */
   let guardado = { roles: store.get().roles, usuarios: store.get().usuarios };
   store.subscribe((s) => {
     if (s.roles !== guardado.roles) App.db.guardarRoles(s.roles);
     if (s.usuarios !== guardado.usuarios || s.roles !== guardado.roles) App.db.guardarUsuarios(s.usuarios, s.roles);
+    const cambio = s.roles !== guardado.roles || s.usuarios !== guardado.usuarios;
     guardado = { roles: s.roles, usuarios: s.usuarios };
+    // Si se editó el rol (o la cuenta) de quien tiene la sesión, sus permisos se aplican al instante.
+    if (cambio) revisarPermisos(false);
   });
   // Si otra pestaña cambia roles o usuarios, esta vista se actualiza con lo guardado.
   window.addEventListener('storage', (e) => {
@@ -96,6 +108,7 @@
   const root = document.getElementById('app');
   function paint(s) {
     App.morph(root, view(s));
+    App.access.aplicarUI(root);
     App.responsive.afterRender(root);
     App.PSelect.afterRender();
   }

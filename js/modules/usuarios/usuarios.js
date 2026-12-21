@@ -37,7 +37,8 @@
       // Acciones según los permisos del rol de quien inició sesión (Configuración › Usuarios).
       (App.access.can('usuarios.e') ? App.ui.accion('editar', { nombre: u.nombre, click: 'usr.edit:' + u.id }) +
         App.ui.accion('contrasena', { nombre: u.nombre, click: 'usr.askReset:' + u.id }) : '') +
-      (App.access.can('usuarios.d') ? App.ui.accion('eliminar', { nombre: u.nombre, click: 'usr.askDel:' + u.id }) : '') +
+      // La cuenta principal (Administrador general) no se puede eliminar: su botón queda deshabilitado.
+      (App.access.can('usuarios.d') ? App.ui.accion('eliminar', App.db.esAdmin(u) ? { nombre: u.nombre, label: 'Cuenta principal protegida' } : { nombre: u.nombre, click: 'usr.askDel:' + u.id }) : '') +
       '</div></td></tr>'
     );
   }
@@ -55,7 +56,7 @@
     const paged = App.Paginator.slice(s, 'usr', list, 'usuarios');
     return (
       '<div data-key="usuarios">' +
-      App.ui.crumbs(['Configuración'], 'Usuarios') +
+      App.ui.crumbs(['Inicio', 'Configuración'], 'Usuarios') +
       App.ui.pageHead(
         'Usuarios',
         'Administra las cuentas de la plataforma, su rol y los aplicativos a los que pueden ingresar.',
@@ -68,9 +69,9 @@
       '<button type="button" class="btn btn--secondary" data-click="usr.clear">' + App.icon('Sync', 16) + 'Limpiar</button></div>' +
       '<div class="search usr-search"><span class="search__icon">' + App.icon('search', 17, { stroke: 'var(--color-gray-500)' }) + '</span>' +
       '<input class="search__input" value="' + esc(s.uSearch) + '" placeholder="Buscar usuario..." aria-label="Buscar por nombre o correo" data-input="usr.set:uSearch"></div></div>' +
-      '<table class="tbl tbl--ancha"><thead><tr class="tbl__head">' +
+      '<div class="tbl-scroll"><table class="tbl tbl--ancha"><thead><tr class="tbl__head">' +
       COLS.map((c) => '<th class="' + (c[2] || '') + '" style="width:' + c[0] + '">' + c[1] + '</th>').join('') +
-      '</tr></thead><tbody>' + paged.rows.map(row).join('') + '</tbody></table>' +
+      '</tr></thead><tbody>' + paged.rows.map(row).join('') + '</tbody></table></div>' +
       (list.length ? '' : '<div class="empty-state">No se encontraron usuarios con los filtros aplicados.</div>') +
       App.Paginator.render(paged.pager) +
       '</div></div>'
@@ -109,6 +110,7 @@
     'usr.askReset': ask('reset'),
     'usr.askDel': (ctx) => {
       const u = store().get().usuarios.find((x) => x.id === Number(ctx.arg));
+      if (App.db.esAdmin(u)) return App.feedback.show('error', 'La cuenta principal está protegida y no se puede eliminar');
       if (u && u.correo === App.access.perfil().email) return App.feedback.show('error', 'No puedes eliminar tu propia cuenta');
       ask('del')(ctx);
     },
@@ -120,6 +122,7 @@
     },
     'usr.del': () => {
       const u = elegido();
+      if (App.db.esAdmin(u)) return store().set({ uConfirm: null });
       store().set((s) => ({ usuarios: s.usuarios.filter((x) => x !== u), uConfirm: null }));
       if (u) App.feedback.show('success', 'Usuario ' + u.nombre + ' eliminado');
     },

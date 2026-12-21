@@ -61,7 +61,7 @@ html.login-d2 .l2-art { display: block; position: relative; flex: 0 0 48.5%; bor
 .l2-dots { display: flex; align-items: center; gap: 6px; margin-top: 20px; }
 .l2-dot { width: 8px; height: 8px; padding: 0; border: none; border-radius: 999px; background: rgba(255, 255, 255, 0.5); cursor: pointer; transition: width 0.3s ease, background-color 0.3s ease; }
 .l2-dot.is-on { width: 28px; background: var(--color-white); }
-.l2-dot:focus-visible { outline: 2px solid var(--color-white); outline-offset: 2px; }
+.l2-dot:focus-visible { outline: 1px solid var(--color-white); outline-offset: 2px; }
 
 /* ---------- Panel derecho: formulario ---------- */
 html.login-d2 .lg-main { padding: 0 clamp(28px, 5vw, 64px); overflow-y: auto; }
@@ -85,9 +85,9 @@ html.login-d2 .lg-input::placeholder { color: var(--color-gray-500); }
 html.login-d2 .lg-input:hover:not(:focus) { border-color: var(--color-gray-400); }
 html.login-d2 .lg-input:focus {
   background: var(--color-white); border-color: var(--color-inlearning-orange-500);
-  box-shadow: 0 0 0 4px var(--color-alpha-inlearning-orange-32), inset 0 1px 2px rgba(23, 23, 23, 0.04);
+  box-shadow: inset 0 1px 2px rgba(23, 23, 23, 0.04);
 }
-html.login-d2 .lg-input.is-error { border-color: var(--color-error-main); box-shadow: 0 0 0 4px var(--color-error-surface); }
+html.login-d2 .lg-input.is-error { border-color: var(--color-error-main); }
 html.login-d2 .lg-input--pass { padding-right: 52px; letter-spacing: 0.08em; }
 html.login-d2 .lg-input--pass[type="text"] { letter-spacing: 0.01em; }
 html.login-d2 .lg-input--select { padding-right: 44px; }
@@ -97,7 +97,7 @@ html.login-d2 .lg-input-wrap:focus-within > svg:first-child { stroke: var(--colo
 html.login-d2 .lg-input-wrap > .lg-select__chev { left: auto; right: 16px; }
 html.login-d2 .lg-eye { right: 6px; width: 36px; height: 36px; border-radius: 8px; color: var(--color-gray-500); transition: background-color 0.15s ease, color 0.15s ease; }
 html.login-d2 .lg-eye:hover { background: var(--color-gray-100); color: var(--color-gray-900); }
-html.login-d2 .lg-eye:focus-visible { outline: 2px solid var(--color-info-main); outline-offset: 1px; }
+html.login-d2 .lg-eye:focus-visible { outline: 1px solid var(--color-info-main); outline-offset: 1px; }
 
 /* Perfil de acceso: en el Diseño 1 no altera el flujo (display: contents); en el Diseño 2 inicia oculto
    (display: none, no reserva espacio) y la tecla B lo muestra u oculta (js/pages/login-diseno.js) */
@@ -117,7 +117,7 @@ html.login-d2 .lg-err--pass { margin-bottom: 4px; }
 .l2-check:hover .l2-check__box { border-color: var(--color-gray-500); }
 .l2-check input:checked + .l2-check__box { background: var(--color-inlearning-orange-500); border-color: var(--color-inlearning-orange-500); }
 .l2-check input:checked + .l2-check__box::after { content: ''; width: 9px; height: 5px; border: 2px solid var(--color-white); border-top: 0; border-right: 0; transform: translateY(-1px) rotate(-45deg); }
-.l2-check input:focus-visible + .l2-check__box { box-shadow: 0 0 0 3px var(--color-inlearning-orange-50); border-color: var(--color-inlearning-orange-500); }
+.l2-check input:focus-visible + .l2-check__box { border-color: var(--color-inlearning-orange-500); }
 /* Enlace con el acento de texto del tema inLearning (orange-700, contraste ≥ 4.5:1) */
 html.login-d2 body.login a.l2-forgot { font: var(--text-md-semibold); letter-spacing: var(--letter-spacing-text-md); color: var(--zg-accent); }
 html.login-d2 body.login a.l2-forgot:hover { color: var(--zg-accent-h); }
@@ -133,7 +133,7 @@ html.login-d2 .lg-submit {
 html.login-d2 .lg-submit:hover { background: var(--zg-primary-h); }
 html.login-d2 .lg-submit:active { background: var(--zg-primary); }
 html.login-d2 .lg-submit:disabled { opacity: 0.5; cursor: default; }
-html.login-d2 .lg-submit:focus-visible { outline: 2px solid var(--color-info-main); outline-offset: 2px; box-shadow: var(--zg-btn-sh); }
+html.login-d2 .lg-submit:focus-visible { outline: 1px solid var(--color-info-main); outline-offset: 1px; }
 html.login-d2 .lg-submit:not(:disabled)::after {
   content: ''; width: 18px; height: 18px; background: currentColor;
   -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14M13 6l6 6-6 6'/%3E%3C/svg%3E") center / contain no-repeat;
@@ -256,15 +256,11 @@ html.login-d2:not(.login-d3) .l2-art::before {
 }
 html.login-d2:not(.login-d3) .l2-art::after { content: none; }
 html.login-d2:not(.login-d3) .l2-art__logo { z-index: 2; top: 32px; left: 32px; width: 208px; filter: drop-shadow(0 4px 12px rgba(0, 0, 0, 0.4)); }
-/* Barra de acento naranja junto al título y subtítulo; indicadores del carrusel debajo */
-html.login-d2:not(.login-d3) .l2-art__copy { z-index: 2; left: 32px; right: 32px; bottom: 32px; padding-left: 16px; }
-html.login-d2:not(.login-d3) .l2-art__copy::before {
-  content: ''; position: absolute; left: 0; top: 4px; width: 3px; border-radius: 2px; background: #F25C05;
-  bottom: calc(8px + 24px); /* alto de los indicadores + su margen */
-}
+/* Título y subtítulo alineados con los indicadores del carrusel (sin barra de acento) */
+html.login-d2:not(.login-d3) .l2-art__copy { z-index: 2; left: 32px; right: 32px; bottom: 32px; padding-left: 0; }
 html.login-d2:not(.login-d3) .l2-art__title { max-width: 380px; font-size: 24px; text-shadow: 0 1px 12px rgba(0, 0, 0, 0.3); }
 html.login-d2:not(.login-d3) .l2-art__sub { margin-top: 8px; opacity: 0.9; }
-html.login-d2:not(.login-d3) .l2-dots { margin: 24px 0 0 -16px; }
+html.login-d2:not(.login-d3) .l2-dots { margin: 24px 0 0; }
 
 /* 4. Formulario: respiro de 40–48 px y escala de 4 / 8 px */
 html.login-d2:not(.login-d3) .lg-main { padding: 0 clamp(40px, 4vw, 48px); }
@@ -289,14 +285,14 @@ html.login-d2:not(.login-d3) body.login a.l2-forgot:hover { color: #D94F03; }
 html.login-d2:not(.login-d3) .l3-help { margin: 24px 0 0; text-align: center; font: 400 14px/1.4 'Mulish', var(--font-family-body); color: var(--color-gray-700); }
 html.login-d2:not(.login-d3) body.login .l3-help a { font-weight: var(--font-weight-semibold); color: #F25C05; text-decoration: none; }
 html.login-d2:not(.login-d3) body.login .l3-help a:hover { color: #D94F03; text-decoration: underline; }
-html.login-d2:not(.login-d3) body.login .l3-help a:focus-visible { outline: 2px solid var(--color-info-main); outline-offset: 2px; border-radius: 2px; }
+html.login-d2:not(.login-d3) body.login .l3-help a:focus-visible { outline: 1px solid var(--color-info-main); outline-offset: 2px; border-radius: 2px; }
 html.login-d2:not(.login-d3) .l2-foot { margin-top: 24px; padding-top: 24px; border-top: 1px solid var(--color-gray-200); }
 html.login-d2:not(.login-d3) .l2-logos { gap: 24px; }
 html.login-d2:not(.login-d3) .l2-logo--zegel { height: 28px; }
 html.login-d2:not(.login-d3) .l2-logo--idat { height: 32px; }
 html.login-d2:not(.login-d3) .l2-logo--ca { width: 88px; }
 html.login-d2:not(.login-d3) .l2-logo--its { width: 72px; }
-html.login-d2:not(.login-d3) .l2-copy { margin-top: 12px; }
+html.login-d2:not(.login-d3) .l2-copy { margin-top: 16px; }
 
 /* Pantallas bajas: se compacta el ritmo (siempre en múltiplos de 4) para que la tarjeta no desborde */
 @media (max-height: 780px) and (min-width: 1024px) {
@@ -311,7 +307,7 @@ html.login-d2:not(.login-d3) .l2-copy { margin-top: 12px; }
   html.login-d2:not(.login-d3) .lg-err--pass { margin-bottom: 4px; }
   html.login-d2:not(.login-d3) .l3-help { margin-top: 16px; font-size: 13px; }
   html.login-d2:not(.login-d3) .l2-foot { margin-top: 16px; padding-top: 16px; }
-  html.login-d2:not(.login-d3) .l2-copy { margin-top: 8px; }
+  html.login-d2:not(.login-d3) .l2-copy { margin-top: 12px; }
   html.login-d2:not(.login-d3) .l2-logo--zegel { height: 24px; }
   html.login-d2:not(.login-d3) .l2-logo--idat { height: 28px; }
   html.login-d2:not(.login-d3) .l2-logo--ca { width: 80px; }

@@ -49,15 +49,15 @@
     const paged = App.Paginator.slice(s, 'rol', s.roles, 'roles');
     return (
       '<div data-key="roles">' +
-      App.ui.crumbs(['Configuración'], 'Roles') +
+      App.ui.crumbs(['Inicio', 'Configuración'], 'Roles') +
       App.ui.pageHead(
         'Roles',
         'Define los roles de la plataforma y los permisos que otorga cada uno.',
         App.access.can('roles.c') ? '<button type="button" class="btn btn--primary page-head__action" data-click="rol.new">' + App.icon('plus', 16) + 'Nuevo rol</button>' : ''
       ) +
-      '<div class="module-card usr-card"><table class="tbl tbl--ancha rol-tbl"><thead><tr class="tbl__head tbl__head--nobt">' +
+      '<div class="module-card usr-card"><div class="tbl-scroll"><table class="tbl tbl--ancha rol-tbl"><thead><tr class="tbl__head tbl__head--nobt">' +
       COLS.map((c) => '<th class="' + (c[2] || '') + '" style="width:' + c[0] + '">' + c[1] + '</th>').join('') +
-      '</tr></thead><tbody>' + paged.rows.map(row).join('') + '</tbody></table>' +
+      '</tr></thead><tbody>' + paged.rows.map(row).join('') + '</tbody></table></div>' +
       App.Paginator.render(paged.pager) +
       '</div></div>'
     );
@@ -84,7 +84,6 @@
       '<dl class="confirm__summary">' +
       dato('Rol', '<span class="rol-name"><span>' + esc(r.nombre) + '</span>' + sistema(r) + '</span>') +
       dato('Descripción', esc(r.desc)) +
-      dato('Alcance', esc((r.insts || []).map((i) => App.data.instituciones.short[i] || i).join(' · ') || 'Sin instituciones')) +
       dato('Estado', App.ui.estado(r.estado)) +
       dato('Permisos', permisosTxt(r)) +
       dato('Asignado a', plural(usuariosDe(s, r), 'usuario', 'usuarios')) +

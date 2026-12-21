@@ -57,8 +57,8 @@
   /* --------------------------------------------------------------- */
   function header() {
     return (
-      App.ui.crumbs(['Matrícula', 'Matrícula Batch'], 'Pre - Matrícula Masiva') +
-      App.ui.pageBar('Pre - Matrícula Masiva', 'Masivo', [['Usuario', PM().USUARIO], ['Estado de ciclo', PM().CICLO]])
+      App.ui.crumbs(['Inicio', 'Matrícula'], 'Matrícula Batch') +
+      App.ui.pageBar('Matrícula Batch', 'Masivo', [['Usuario', PM().USUARIO], ['Estado de ciclo', PM().CICLO]])
     );
   }
 
@@ -151,13 +151,13 @@
       );
     }).join('');
     return (
-      '<div class="tbl-box"><table class="tbl tbl--cells tbl--ancha pm-tbl">' +
+      '<div class="tbl-box"><div class="tbl-scroll"><table class="tbl tbl--cells tbl--ancha pm-tbl">' +
       '<colgroup><col class="pm-col-ck"><col class="pm-col-sec"><col class="pm-col-frec"><col class="pm-col-hor"><col class="pm-col-turno"><col class="pm-col-mat"><col class="pm-col-neto"><col><col class="pm-col-secd"><col class="pm-col-n"></colgroup>' +
       '<thead><tr class="tbl__head tbl__head--nobt">' +
       '<th class="tbl-ck">' + App.ui.ckBtn(v.allOn, { label: 'Seleccionar todas las secciones', click: 'pm.all' }) + '</th>' +
       '<th>Sección anterior</th><th>Frecuencia</th><th>Horario</th><th>Turno</th><th>Matriculados</th><th>Neto</th>' +
       '<th class="pm-dest pm-dest--first">Promoción destino</th><th class="pm-dest">Sección destino</th><th class="pm-dest pm-dest--last">Alumnos a matricular</th>' +
-      '</tr></thead><tbody>' + rows + '</tbody></table></div>' +
+      '</tr></thead><tbody>' + rows + '</tbody></table></div></div>' +
       (v.invalid.length ? '<p class="field-error pm-tbl-error" role="alert">Ingresa entre 1 y 999 alumnos en cada sección seleccionada.</p>' : '')
     );
   }
@@ -165,7 +165,7 @@
   function tablaResultados(pm) {
     if (!pm.run) return '<div class="empty-state">Aún no se ejecutó la pre-matrícula. Selecciona las secciones y pulsa «Ejecutar Pre-Matrícula».</div>';
     return (
-      '<div class="tbl-box"><table class="tbl tbl--cells pm-tbl pm-tbl--res"><colgroup><col style="width:18%"><col style="width:36%"><col style="width:16%"><col style="width:12%"><col style="width:18%"></colgroup>' +
+      '<div class="tbl-box"><div class="tbl-scroll"><table class="tbl tbl--cells pm-tbl pm-tbl--res"><colgroup><col style="width:18%"><col style="width:36%"><col style="width:16%"><col style="width:12%"><col style="width:18%"></colgroup>' +
       '<thead><tr class="tbl__head tbl__head--nobt"><th>Sección anterior</th><th>Promoción destino</th><th>Sección destino</th><th>Alumnos</th><th>Estado</th></tr></thead><tbody>' +
       pm.run.map((r) =>
         '<tr class="tbl__row--line" data-key="pm-r-' + r.id + '"><td class="tbl__cell tbl__cell--num">' + esc(r.origen) + '</td>' +
@@ -174,7 +174,7 @@
         '<td class="tbl__cell tbl__cell--num">' + num(r.n) + '</td>' +
         '<td class="tbl__cell"><span class="chip chip--estado chip--ok">Pre-matriculado</span></td></tr>'
       ).join('') +
-      '</tbody></table></div>'
+      '</tbody></table></div></div>'
     );
   }
 

@@ -9,6 +9,10 @@
  *   App.access.abrir(instPedida)         resuelve la institución de la URL y recorta los datos
  *   App.access.canTab / canItem / can    módulos, opciones de menú y acciones
  *   App.access.guard(accion)             lo consulta App.actions antes de ejecutar cualquier acción
+ *   App.access.aplicarUI(root)           oculta tras cada render los botones de escritura sin permiso
+ *   App.access.vigilarPermisos(store)    aplica al instante los cambios de inlearning_roles / inlearning_usuarios
+ *
+ * Los permisos no se guardan en la sesión: se leen siempre de inlearning_roles con el rolId del usuario.
  *
  * En Angular: AuthService + CanActivate (rutas) + directiva *appCan.
  * Es una simulación en el navegador: en producción el backend debe validar y filtrar cada petición.
@@ -28,7 +32,7 @@
 
   /**
    * Traduce los permisos del rol (submódulo × Ver/Crear/Editar/Eliminar) al perfil que consume el sistema:
-   *   alcance      instituciones del usuario que también están en el alcance del rol (y sus sedes, si las tiene limitadas)
+   *   alcance      instituciones asignadas al usuario (y sus sedes, si las tiene limitadas); el rol no las limita
    *   modulos      pestañas con al menos un submódulo con «Ver»
    *   sinOpciones  opciones del menú Matrícula sin «Ver» (Matrícula Batch tampoco para quien opera por sede)
    *   acciones     permisos de escritura usados por las pantallas (crear promoción, eliminar permiso)
@@ -42,7 +46,7 @@
     const ver = (ids) => (ids || []).some((id) => has(id, 'v'));
 
     const alcance = {};
-    ORDEN.filter((i) => (u.apps || []).includes(i) && (r.insts || []).includes(i))
+    ORDEN.filter((i) => (u.apps || []).includes(i))
       .forEach((i) => { alcance[i] = u.sedes && u.sedes[i] ? u.sedes[i].slice() : '*'; });
     const porSede = Object.keys(alcance).some((i) => alcance[i] !== '*');
 
@@ -112,7 +116,20 @@
   const canInst = (inst) => instituciones().includes(inst);
 
   const canTab = (tab) => !!perfil() && perfil().modulos.includes(tab);
-  const canItem = (id) => !!perfil() && !perfil().sinOpciones.includes(id);
+
+  /**
+   * Opción del menú lateral → submódulo del rol que la gobierna (permiso «Ver»).
+   * Las opciones que no figuran en la matriz de permisos dependen solo del módulo (canTab).
+   */
+  const NAV_SUB = { promos: 'promos', secs: 'secs', hors: 'hors', preInsc: 'preInsc', preMat: 'preMat', perm: 'perm', cambioHor: 'cambioHor', 'cons-ret': 'retiros', intUpd: 'int' };
+  const subDe = (id) => NAV_SUB[id] || (/^(desc|benef)-/.test(id) ? 'desc' : null);
+  function canItem(id) {
+    const p = perfil();
+    if (!p) return false;
+    if (p.sinOpciones.includes(id)) return false;
+    const sub = subDe(id);
+    return !sub || (p.permisos[sub] || '').includes('v');
+  }
   /** can('promo.crear') (acción de pantalla) o can('usuarios.c') (submódulo + letra v/c/e/d del rol). */
   function can(permiso) {
     const p = perfil();
@@ -124,7 +141,15 @@
 
   /** Permiso que exige cada acción de escritura restringida. */
   const REQUIERE = {
-    'promo.new': 'promo.crear', 'promo.dup': 'promo.crear', 'perm.askDel': 'perm.eliminar', 'perm.confirmDel': 'perm.eliminar',
+    // Programación › Promociones
+    'promo.new': 'promos.c', 'promo.dup': 'promos.c', 'promo.edit': 'promos.e',
+    // Matrícula
+    'permForm.new': 'perm.c', 'perm.askDel': 'perm.d', 'perm.confirmDel': 'perm.d',
+    'pin.nuevo': 'preInsc.c', 'pin.grabar': 'preInsc.c', 'pin.si': 'preInsc.c', 'pi.ask': 'preInsc.c', 'pi.run': 'preInsc.c',
+    'pma.editar': 'preMat.e', 'pma.grabar': 'preMat.e', 'pma.si': 'preMat.e', 'pma.pagar': 'preMat.e', 'pma.vincular': 'preMat.e', 'pma.anular': 'preMat.d', 'pma.anularOk': 'preMat.d',
+    'hf.abrir': 'cambioHor.e', 'hf.aplicar': 'cambioHor.e', 'hf.guardar': 'cambioHor.e',
+    // Interface
+    'iu.grabar': 'int.e', 'iu.ask': 'int.e', 'iu.run': 'int.e',
     // Configuración › Usuarios y Roles
     'usr.new': 'usuarios.c', 'usr.edit': 'usuarios.e', 'usr.askReset': 'usuarios.e', 'usr.reset': 'usuarios.e', 'usr.askDel': 'usuarios.d', 'usr.del': 'usuarios.d',
     'rol.new': 'roles.c', 'rol.edit': 'roles.e', 'rol.askEstado': 'roles.e', 'rol.estado': 'roles.e',
@@ -139,11 +164,21 @@
   }
 
   /** Regla del store: revierte cualquier cambio de estado hacia un módulo, opción o sede sin permiso. */
+  /** Opción del menú abierta en un estado de Gestión Académica. */
+  function itemDe(s) {
+    if (s.tab === 'Programación') return s.view || 'promos';
+    if (s.tab === 'Matrícula') return s.matItem;
+    if (s.tab === 'Interface') return s.intItem || 'intUpd';
+    if (s.tab === 'Descuentos') return s.descItem || App.data.descSubmodulos[0].items[0][0];
+    return null;
+  }
+  const permitido = (s) => canTab(s.tab) && (!itemDe(s) || canItem(itemDe(s)));
+
   function middleware(prev, next) {
     const patch = {};
-    if (!canTab(next.tab) || (next.tab === 'Matrícula' && !canItem(next.matItem))) {
-      const ok = canTab(prev.tab) && canItem(prev.matItem);
-      Object.assign(patch, ok ? { tab: prev.tab, matItem: prev.matItem, view: prev.view } : { tab: 'Dashboard', matItem: 'perm' });
+    if (!permitido(next)) {
+      const ok = permitido(prev);
+      Object.assign(patch, ok ? { tab: prev.tab, matItem: prev.matItem, view: prev.view, intItem: prev.intItem, descItem: prev.descItem } : { tab: 'Dashboard' });
       setTimeout(() => avisar('No tienes acceso a este módulo'), 0);
     }
     if (next.dashSede !== 'Todas' && !App.access.sedes.includes(next.dashSede)) patch.dashSede = prev.dashSede;
@@ -246,8 +281,6 @@
       .filter((n) => (!n.sede || ok(tr.nombre(n.sede))) && (!abre[n.ir] || canTab(abre[n.ir])))
       .map((n) => (n.sede ? Object.assign({}, n, { desc: n.desc.replace('-' + n.cod + '-', '-' + tr.codigo(n.cod) + '-') }) : n)));
 
-    // Menú de Matrícula
-    replace(d.matItems, d.matItems.filter((i) => canItem(i[0])));
   }
 
   /**
@@ -278,8 +311,49 @@
     });
   }
 
+  /**
+   * Botones de escritura (Nuevo, Editar, Eliminar, Grabar…) sin la letra que exige su acción: se ocultan.
+   * Se ejecuta después de cada render; si el rol cambia, el siguiente render los vuelve a mostrar u ocultar.
+   */
+  function aplicarUI(root) {
+    const memo = {};
+    root.querySelectorAll('button[data-click], a[data-click]').forEach((el) => {
+      const req = REQUIERE[el.getAttribute('data-click').split(':')[0]];
+      if (!req) return;
+      if (!(req in memo)) memo[req] = can(req);
+      if (!memo[req]) el.hidden = true;
+    });
+  }
+
+  /**
+   * Cambios de roles o usuarios hechos en otra pestaña (Configuración › Roles): se vuelve a pintar con los
+   * permisos nuevos y, si la vista abierta dejó de estar permitida, se sale de ella. Sin acceso, al login.
+   * opciones.salir(s): patch para abandonar una vista no permitida (por defecto, Dashboard).
+   */
+  function vigilarPermisos(store, opciones) {
+    const o = opciones || {};
+    const firmaAlcance = () => JSON.stringify(perfil() && perfil().alcance);
+    let alcance = firmaAlcance();
+    const revisar = (aviso) => {
+      const p = perfil();
+      if (!p) return window.location.replace('index.html');
+      // Cambió el alcance (instituciones o sedes): los datos ya recortados no sirven, se recarga.
+      if (firmaAlcance() !== alcance) return window.location.reload();
+      Object.assign(App.data.session, { user: { name: p.nombre, role: p.label, photo: null }, auditUser: p.audit });
+      const s = store.get();
+      const fuera = o.permitido ? !o.permitido(s) : !permitido(s);
+      store.set(Object.assign({ permRev: (s.permRev || 0) + 1 }, fuera ? (o.salir ? o.salir(s) : { tab: 'Dashboard' }) : null));
+      if (aviso) App.feedback.show('info', fuera ? 'Tus permisos cambiaron: ya no tienes acceso a esa vista' : 'Tus permisos se actualizaron');
+    };
+    window.addEventListener('storage', (e) => {
+      if (e.key === K().roles || e.key === K().usuarios) revisar(true);
+    });
+    return revisar;
+  }
+
   App.access = {
     inst: null, sedes: [], denegada: false,
     perfil, autenticar, login, logout, sedesDe, instituciones, canInst, canTab, canItem, can, guard, middleware, abrir, vigilarSesion,
+    aplicarUI, vigilarPermisos, permitido,
   };
 })();

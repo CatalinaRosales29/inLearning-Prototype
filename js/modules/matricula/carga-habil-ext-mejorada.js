@@ -142,14 +142,14 @@
       '<div class="che-head che-head--cursos"><span class="che-title">Cursos:</span>' +
       (v.hecho ? '<span class="chm-count">' + v.cursos.length + (v.cursos.length === 1 ? ' curso' : ' cursos') + '</span>' : '') + '</div>' +
       (s.cheFOpen ? '<div class="chm-scrim" data-click="che.fClose"></div>' : '') +
-      '<div class="chm-tblwrap"><table class="tbl tbl--compact chm-tbl che-tbl"><thead><tr class="tbl__head">' +
+      '<div class="chm-tblwrap"><div class="tbl-scroll"><table class="tbl tbl--compact chm-tbl che-tbl"><thead><tr class="tbl__head">' +
       th(s, 'cod', 'CÓDIGO', 'che-th-cod') + th(s, 'cur', 'CURSO') +
       '</tr></thead><tbody>' +
       v.cursos.map((c) =>
         '<tr class="tbl__row tbl__row--hover" data-key="che-c-' + c[0] + '"><td class="tbl__cell tbl__cell--strong che-td-cod">' + c[0] + '</td>' +
         '<td class="tbl__cell" title="' + esc(c[1]) + '">' + esc(c[1]) + '</td></tr>'
       ).join('') +
-      '</tbody></table>' +
+      '</tbody></table></div>' +
       (v.cursos.length ? '' : '<div class="che-empty">' + App.icon('book', 22) + '<span>' + esc(vacio) + '</span></div>') +
       '</div>' +
       '<div class="chm-foot che-foot">' +
@@ -166,7 +166,7 @@
       '<div class="modal__head"><div class="che-bus__titles"><span id="che-per-t" class="modal__title">Seleccionar periodo / producto</span>' +
       '<span class="modal__sub">Sede destino: <strong>' + esc(v.sede) + '</strong></span></div>' +
       '<button type="button" class="close-btn close-btn--sm" title="Cerrar" aria-label="Cerrar" data-click="che.cerrarPer">' + App.icon('close', 18) + '</button></div>' +
-      '<div class="che-bus__body"><table class="tbl tbl--compact che-bus__tbl"><thead><tr class="tbl__head"><th class="che-th-cod">PERIODO</th><th>PRODUCTO</th></tr></thead><tbody>' +
+      '<div class="che-bus__body"><div class="tbl-scroll"><table class="tbl tbl--compact che-bus__tbl"><thead><tr class="tbl__head"><th class="che-th-cod">PERIODO</th><th>PRODUCTO</th></tr></thead><tbody>' +
       PRODUCTOS.map((p) => {
         const on = v.prod && v.prod.id === p.id;
         return (
@@ -175,7 +175,7 @@
           '<td class="tbl__cell" title="' + esc(etiqueta(p)) + '">' + esc(etiqueta(p)) + '</td></tr>'
         );
       }).join('') +
-      '</tbody></table></div></div></div>'
+      '</tbody></table></div></div></div></div>'
     );
   }
 
@@ -203,13 +203,13 @@
       '<button type="button" class="close-btn close-btn--sm" title="Cerrar" aria-label="Cerrar" data-click="che.cerrarBus">' + App.icon('close', 18) + '</button></div>' +
       '<div class="che-bus__search"><div class="search"><span class="search__icon">' + App.icon('search', 17, { stroke: 'var(--color-gray-500)' }) + '</span>' +
       '<input id="che-bus-q" class="search__input" type="text" autocomplete="off" value="' + esc(s.cheQ || '') + '" placeholder="Ej. PL75346435 o TARAZONA" aria-label="Buscar alumno" data-input="che.q"></div></div>' +
-      '<div class="che-bus__body"><table class="tbl tbl--compact che-bus__tbl"><thead><tr class="tbl__head"><th class="che-th-cod">CÓDIGO</th><th>APELLIDOS Y NOMBRES</th><th class="che-th-prod">ÚLTIMO PRODUCTO</th></tr></thead><tbody>' +
+      '<div class="che-bus__body"><div class="tbl-scroll"><table class="tbl tbl--compact che-bus__tbl"><thead><tr class="tbl__head"><th class="che-th-cod">CÓDIGO</th><th>APELLIDOS Y NOMBRES</th><th class="che-th-prod">ÚLTIMO PRODUCTO</th></tr></thead><tbody>' +
       lista.map((a) =>
         '<tr class="tbl__row tbl__row--hover tbl__row--click" tabindex="0" data-key="che-b-' + a.cod + '" data-click="che.elegir:' + a.cod + '" data-keydown="che.elegirKey" data-cod="' + a.cod + '">' +
         '<td class="tbl__cell tbl__cell--strong che-td-cod">' + a.cod + '</td><td class="tbl__cell" title="' + esc(a.nom) + '">' + esc(a.nom) + '</td>' +
         '<td class="tbl__cell tbl__cell--muted che-td-prod" title="' + esc(a.prod) + '">' + esc(a.prod) + '</td></tr>'
       ).join('') +
-      '</tbody></table>' +
+      '</tbody></table></div>' +
       (lista.length ? '' : '<div class="empty-state empty-state--sm">No se encontraron alumnos.</div>') +
       '</div></div></div>'
     );
@@ -219,8 +219,8 @@
     const v = vm(s);
     return (
       '<div data-key="carga-habil-ext-mejorada">' +
-      App.ui.crumbs(['Matrícula'], 'Generación Carga Hábil Extensión') +
-      App.ui.pageHead('Proceso Carga Hábil-Extensión', 'Genera la carga hábil de un alumno en un producto de extensión y la sede de destino.') +
+      App.ui.crumbs(['Inicio', 'Matrícula'], 'Generación Carga Hábil Extensión') +
+      App.ui.pageHead('Generación Carga Hábil Extensión', 'Genera la carga hábil de un alumno en un producto de extensión y la sede de destino.') +
       tarjetaAlumno(v) + tarjetaMatricula(v) + tarjetaDestino(s, v) + buscador(s) + selectorPeriodo(s, v) + aviso(s) +
       '</div>'
     );

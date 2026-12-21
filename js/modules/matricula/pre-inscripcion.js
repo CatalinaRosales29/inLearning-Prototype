@@ -170,10 +170,10 @@
       );
     }).join('');
     return (
-      '<div class="tbl-box"><table class="tbl tbl--cells pi-tbl">' +
+      '<div class="tbl-box"><div class="tbl-scroll"><table class="tbl tbl--cells pi-tbl">' +
       '<colgroup><col class="tbl-ck"><col style="width:22%"><col></colgroup>' +
       '<thead><tr class="tbl__head tbl__head--nobt"><th class="tbl-ck">' + App.ui.ckBtn(all, { label: 'Preinscribir todos los cursos', click: 'pi.cursosAll' }) + '</th><th>Código</th><th>Curso</th></tr></thead>' +
-      '<tbody>' + rows + '</tbody></table></div>' +
+      '<tbody>' + rows + '</tbody></table></div></div>' +
       fieldErr(pi, 'cursos')
     );
   }
@@ -190,11 +190,11 @@
     return (
       '<div class="pi-pay">' +
       '<div class="pi-pay__col"><h3 class="pi-subtitle">Tarifa generada</h3>' +
-      '<div class="tbl-box"><table class="tbl tbl--cells tbl--par pi-tbl"><thead><tr class="tbl__head tbl__head--nobt"><th>Concepto</th><th class="pi-amount">Precio</th></tr></thead><tbody>' +
+      '<div class="tbl-box"><div class="tbl-scroll"><table class="tbl tbl--cells tbl--par pi-tbl"><thead><tr class="tbl__head tbl__head--nobt"><th>Concepto</th><th class="pi-amount">Precio</th></tr></thead><tbody>' +
       row('Matrícula', money(T.matricula)) +
       row('Pensión del ciclo <span class="pi-muted">(' + v.nCuotas + (v.nCuotas === 1 ? ' cuota' : ' cuotas de ' + money(v.cuota)) + ')</span>', money(T.pension)) +
       v.aplicados.map((d) => row(esc(d.nombre) + ' <span class="pi-muted">(−' + d.pct + '%)</span>', '− ' + money(d.monto), 'pi-disc')).join('') +
-      '</tbody><tfoot><tr class="pi-total"><td class="tbl__cell">Total a pagar</td><td class="tbl__cell tbl__cell--num pi-amount">' + money(v.total) + '</td></tr></tfoot></table></div></div>' +
+      '</tbody><tfoot><tr class="pi-total"><td class="tbl__cell">Total a pagar</td><td class="tbl__cell tbl__cell--num pi-amount">' + money(v.total) + '</td></tr></tfoot></table></div></div></div>' +
       '<div class="pi-pay__col"><h3 class="pi-subtitle">Facturación</h3><div class="pi-fact">' +
       select(pi, 'fa-tipo', 'Tipo Doc.', fa.tipo, O('Boleta=Boleta|Factura=Factura'), 'pi.factTipo') +
       input('doc', fa.tipo === 'Factura' ? 'RUC' : (v.alumno.doc.tipo + ' / RUC'), fa.doc, { mode: 'numeric' }) +
@@ -218,10 +218,10 @@
       );
     }).join('');
     return (
-      '<div class="tbl-box"><table class="tbl tbl--cells pi-tbl pi-tbl--desc">' +
+      '<div class="tbl-box"><div class="tbl-scroll"><table class="tbl tbl--cells pi-tbl pi-tbl--desc">' +
       '<colgroup><col class="tbl-ck"><col style="width:24%"><col><col style="width:9%"><col style="width:14%"><col style="width:16%"></colgroup>' +
       '<thead><tr class="tbl__head tbl__head--nobt"><th class="tbl-ck"></th><th>Descuento</th><th>Condición</th><th>Valor</th><th>Monto</th><th>Estado</th></tr></thead>' +
-      '<tbody>' + rows + '</tbody></table></div>'
+      '<tbody>' + rows + '</tbody></table></div></div>'
     );
   }
 
@@ -261,8 +261,8 @@
     const body = !v.alumno ? '' : pi.tab === 'pag' ? pagante(pi, v) : pi.tab === 'des' ? descuentos(v) : cursos(pi, v);
     return (
       '<div class="pi" data-key="pre-inscripcion">' +
-      App.ui.crumbs(['Matrícula'], 'Pre-Matrícula / Alumnos Nuevos') +
-      App.ui.pageBar('Pre-Matrícula / Alumnos Nuevos', 'Individual', [['Usuario', PI().USUARIO], ['Estado de ciclo', PI().CICLO]]) +
+      App.ui.crumbs(['Inicio', 'Matrícula'], 'Pre Inscripción / Alumnos Nuevos') +
+      App.ui.pageBar('Pre Inscripción / Alumnos Nuevos', 'Individual', [['Usuario', PI().USUARIO], ['Estado de ciclo', PI().CICLO]]) +
       '<section class="module-card pi-card" aria-labelledby="pi-search-t">' +
       App.studentSearch.render({ pfx: 'pi', q: pi.q, open: pi.open, focus: pi.focus, err: pi.err, list: PI().ALUMNOS, selected: pi.cod }) +
       (v.alumno ? fichaAlumno(v) : App.studentSearch.state({ nf: pi.nf, emptyText: 'Busca un alumno por código o nombre para iniciar su pre-matrícula.' })) +

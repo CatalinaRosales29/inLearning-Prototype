@@ -27,7 +27,7 @@
       '<div class="filters filters--end">' +
       App.programacion.filterField('Promoción', 'filters__w260', { id: 'sec-promo', value: String(s.secPromo), options: App.PSelect.options('Todas=Todas', App.programacion.promoOpts(s)), onChange: 'secs.promo' }) +
       '</div>' +
-      '<div class="module-card module-card--hidden prog-card"><table class="tbl"><thead><tr class="tbl__head tbl__head--nobt">' +
+      '<div class="module-card module-card--hidden prog-card"><div class="tbl-scroll"><table class="tbl"><thead><tr class="tbl__head tbl__head--nobt">' +
       COLS.map((c) => '<th class="' + (c[2] || '') + '" style="width:' + c[0] + '">' + c[1] + '</th>').join('') +
       '</tr></thead><tbody>' +
       paged.rows.map((x) =>
@@ -37,7 +37,7 @@
         '<td class="td-plain">' + esc(x.aula) + '</td><td class="td-plain">' + esc(x.docente) + '</td>' +
         '<td class="td-pr20">' + App.programacion.occ(x.mat, x.cap, false) + '</td></tr>'
       ).join('') +
-      '</tbody></table>' + App.Paginator.render(paged.pager) + '</div>'
+      '</tbody></table></div>' + App.Paginator.render(paged.pager) + '</div>'
     );
   }
 

@@ -74,6 +74,8 @@
     const user = S().auditUser;
     const hoy = S().hoy;
     const prev = w.editId ? s.permisos.find((p) => p.id === w.editId) : null;
+    // Con «Ver» solo se consulta: guardar exige «Editar» (permiso existente) o «Crear» (nuevo).
+    if (!App.access.can(prev ? 'perm.e' : 'perm.c')) return App.feedback.show('error', 'No tienes permiso para esta acción');
     const stamp = user + ' (' + hoy + ')';
     const permisos = d.perms.map((c) => (prev && prev.permisos.find((x) => x.code === c)) || { code: c, name: P().catName(c), user: user });
     const rec = Object.assign({}, prev || {}, {

@@ -35,7 +35,7 @@
   transition: border-color 0.2s, box-shadow 0.2s;
 }
 .aud-date:hover { border-color: var(--zg-field-h); }
-.aud-date:focus { border-color: #F25C05; box-shadow: 0 0 0 3px rgba(242, 92, 5, 0.16); }
+.aud-date:focus { border-color: #F25C05; }
 .aud-date::-webkit-calendar-picker-indicator { cursor: pointer; opacity: 0.6; }
 .aud-date::-webkit-calendar-picker-indicator:hover { opacity: 1; }
 .aud-on { background: var(--color-gray-100); } /* neutro: los círculos de color siguen visibles */

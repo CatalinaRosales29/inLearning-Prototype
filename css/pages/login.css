@@ -68,7 +68,7 @@ body.login input::placeholder { color: var(--color-gray-500); font-weight: var(-
 .lg-input { width: 100%; height: 44px; padding: 0 var(--spacing-sm) 0 var(--spacing-lg); border: 1px solid var(--color-gray-300); border-radius: 8px; font: var(--text-md-regular); letter-spacing: var(--letter-spacing-text-md); color: var(--color-gray-900); background: var(--color-white); outline: none; }
 .lg-input--pass { padding-right: var(--spacing-x-lg); }
 .lg-input.is-error { border-color: var(--color-error-main); }
-.lg-input:focus { border-color: var(--color-inlearning-orange-500); box-shadow: 0 0 0 3px var(--color-inlearning-orange-50); }
+.lg-input:focus { border-color: var(--color-inlearning-orange-500); }
 .lg-input--select { padding-right: var(--spacing-lg); appearance: none; -webkit-appearance: none; cursor: pointer; text-overflow: ellipsis; }
 .lg-input-wrap > .lg-select__chev { left: auto; right: 14px; }
 .lg-hint { min-height: 18px; font: var(--text-sm-regular); letter-spacing: var(--letter-spacing-text-sm); color: var(--color-gray-500); margin-bottom: var(--spacing-md); }
@@ -79,14 +79,14 @@ body.login input::placeholder { color: var(--color-gray-500); font-weight: var(-
 .lg-submit { height: 44px; width: 100%; display: flex; align-items: center; justify-content: center; gap: var(--spacing-sm); border: none; border-radius: 6px; background: var(--color-inlearning-orange-500); color: var(--color-white); font: var(--text-md-semibold); letter-spacing: var(--letter-spacing-text-md); cursor: pointer; box-shadow: 0 2px 4px 0 var(--color-alpha-black-16); transition: background 0.15s ease; }
 .lg-submit:hover { background: var(--color-inlearning-orange-400); }
 .lg-submit:active { background: var(--color-idioma-accent-main); }
-.lg-submit:focus-visible { outline: none; box-shadow: 0 0 0 3px var(--color-inlearning-orange-50), 0 2px 4px 0 var(--color-alpha-black-16); }
+.lg-submit:focus-visible { outline: 1px solid var(--color-inlearning-orange-500); outline-offset: 0; }
 /* Acceso con cuenta institucional: oculto en escritorio, visible en móvil */
 .lg-alt { display: none; }
 .lg-or { display: flex; align-items: center; gap: var(--spacing-sm); margin: var(--spacing-big) 0 var(--spacing-md); font: var(--text-sm-regular); letter-spacing: var(--letter-spacing-text-sm); color: var(--color-gray-500); }
 .lg-or::before, .lg-or::after { content: ""; flex: 1; height: 1px; background: var(--color-gray-200); }
 .lg-sso { height: 44px; width: 100%; display: flex; align-items: center; justify-content: center; gap: var(--spacing-sm); border: 1px solid var(--color-gray-300); border-radius: 6px; background: var(--color-white); color: var(--color-gray-900); font: var(--text-md-semibold); letter-spacing: var(--letter-spacing-text-md); cursor: pointer; transition: background 0.15s ease, border-color 0.15s ease; }
 .lg-sso:hover { background: var(--color-gray-50, #F9FAFB); border-color: var(--color-gray-400); }
-.lg-sso:focus-visible { outline: none; box-shadow: 0 0 0 3px var(--color-inlearning-orange-50); border-color: var(--color-inlearning-orange-500); }
+.lg-sso:focus-visible { outline: none; border-color: var(--color-inlearning-orange-500); }
 .lg-spinner { width: 16px; height: 16px; border-radius: 50%; border: 2px solid var(--color-alpha-white-32); border-top-color: var(--color-white); animation: il-spin 0.8s linear infinite; }
 
 .lg-foot { height: 36px; border-top: 1px solid var(--color-gray-200); white-space: nowrap; display: flex; align-items: center; justify-content: space-between; gap: var(--spacing-md); font: var(--text-brand-paragraph); letter-spacing: var(--letter-spacing-brand-paragraph); color: var(--color-gray-500); }

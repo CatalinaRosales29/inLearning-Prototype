@@ -49,9 +49,9 @@
 .hor-item__course { font: var(--text-sm-regular); letter-spacing: var(--letter-spacing-text-sm); color: var(--zg-ink); }
 
 /* Modal de promoción */
-.promo-modal { width: 560px; max-height: 100%; overflow: auto; }
+.promo-modal { width: 560px; max-height: 100%; display: flex; flex-direction: column; overflow: hidden; }
 .promo-modal__head-text { display: flex; flex-direction: column; gap: var(--spacing-xx-sm); }
-.promo-modal__body { padding: var(--spacing-big) var(--spacing-x-big); display: grid; grid-template-columns: 1fr 1fr; gap: var(--spacing-md); }
+.promo-modal__body { flex: 1; min-height: 0; overflow-y: auto; padding: var(--spacing-big) var(--spacing-x-big); display: grid; grid-template-columns: 1fr 1fr; gap: var(--spacing-md); }
 .form-error { grid-column: 1 / -1; }
 
 /* ---------- Responsive ---------- */

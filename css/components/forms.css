@@ -18,6 +18,11 @@
   color: var(--color-error-main);
 }
 
+/* Foco de los campos: solo cambia el color del borde (1px), sin halo ni contorno del navegador */
+:where(input:not([type="checkbox"]):not([type="radio"]), select, textarea):focus { outline: none; box-shadow: none; }
+/* Edge/IE: sin el ojo nativo; las contraseñas usan su propio botón de mostrar/ocultar */
+input[type="password"]::-ms-reveal, input[type="password"]::-ms-clear { display: none; }
+
 /* Input de texto/número */
 .input {
   height: 42px;
@@ -42,10 +47,7 @@
   resize: vertical;
   outline: none;
 }
-.textarea:focus {
-  border-color: var(--zg-accent);
-  box-shadow: 0 0 0 3px var(--zg-tint2);
-}
+.textarea:focus { border-color: var(--zg-accent); }
 
 /* Buscador con ícono */
 .search {
@@ -72,10 +74,7 @@
 }
 .search__input--38 { height: 38px; }
 .search__input--44 { height: 44px; }
-.search__input:focus {
-  border-color: var(--zg-accent);
-  box-shadow: 0 0 0 3px var(--zg-tint2);
-}
+.search__input:focus { border-color: var(--zg-accent); }
 .search__input.is-error { border-color: var(--color-error-main); }
 .search__input.is-error:focus { border-color: var(--zg-accent); }
 .search__input:disabled { background: var(--zg-soft); color: var(--zg-muted); cursor: not-allowed; }
@@ -154,7 +153,7 @@
   border-radius: 6px;
   cursor: pointer;
 }
-.ck-btn:focus-visible { outline: 2px solid var(--zg-accent); outline-offset: 0; }
+.ck-btn:focus-visible { outline: 1px solid var(--zg-accent); outline-offset: 0; }
 .ck-btn:disabled { cursor: not-allowed; }
 .ck-btn:disabled .ck { background: var(--color-gray-100); border-color: var(--color-gray-300); }
 
@@ -194,7 +193,7 @@
   cursor: pointer;
 }
 .combo__clear:hover { background: var(--zg-soft); color: var(--zg-ink); }
-.combo__clear:focus-visible { outline: 2px solid var(--zg-accent); outline-offset: 0; }
+.combo__clear:focus-visible { outline: 1px solid var(--zg-accent); outline-offset: 0; }
 
 /* ---------- Responsive ---------- */
 @media (max-width: 1023px), (pointer: coarse) {

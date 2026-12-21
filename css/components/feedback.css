@@ -73,7 +73,7 @@
 .alert-banner__close:hover { background: var(--color-alpha-black-8); }
 .toast__action:focus-visible,
 .toast__close:focus-visible,
-.alert-banner__close:focus-visible { outline: 2px solid currentColor; outline-offset: 1px; }
+.alert-banner__close:focus-visible { outline: 1px solid currentColor; outline-offset: 1px; }
 
 /* ---------- In-line: estado de la vista donde aparece ---------- */
 .inline-notif {

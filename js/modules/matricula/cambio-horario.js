@@ -116,7 +116,7 @@
     return (
       '<section class="module-card hf-card hf-work" data-key="hf-work" aria-labelledby="hf-cursos">' +
       '<div class="hf-work__head"><h2 id="hf-cursos" class="card-head__title">Cursos matriculados</h2><span class="hf-work__n">' + v.cursos.length + ' cursos</span></div>' +
-      '<div class="tbl-box"><table class="tbl tbl--cells tbl--ancha hf-tbl"><colgroup><col class="hf-col-cod"><col><col class="hf-col-cond"><col class="hf-col-hor"><col class="hf-col-acc"></colgroup>' +
+      '<div class="tbl-box"><div class="tbl-scroll"><table class="tbl tbl--cells tbl--ancha hf-tbl"><colgroup><col class="hf-col-cod"><col><col class="hf-col-cond"><col class="hf-col-hor"><col class="hf-col-acc"></colgroup>' +
       '<thead><tr><th>Código</th><th>Curso</th><th>Condición</th><th>Horario y Frecuencia</th><th class="th-acc">Acciones</th></tr></thead><tbody>' +
       v.cursos.map((c) =>
         '<tr class="' + App.cx('tbl__row--line', c.nuevo && 'is-mod') + '" data-key="hf-' + c.id + '">' +
@@ -126,7 +126,7 @@
         '<td class="tbl__cell">' + horario(c) + '</td>' +
         '<td class="tbl__cell"><div class="row-actions">' + App.ui.accion('horario', { label: 'Cambiar horario', nombre: c.nombre, click: 'hf.abrir:' + c.id, attrs: ' id="hf-btn-' + c.id + '"' }) + '</div></td></tr>'
       ).join('') +
-      '</tbody></table></div></section>'
+      '</tbody></table></div></div></section>'
     );
   }
 
@@ -168,8 +168,8 @@
     const v = vm(hf);
     return (
       '<div class="hf" data-key="cambio-horario">' +
-      App.ui.crumbs(['Matrícula'], 'Cambio de horario y frecuencia') +
-      App.ui.pageHead('Cambio de Horario / Frecuencia', 'Reasigna el horario de uno o todos los cursos de un alumno matriculado.') +
+      App.ui.crumbs(['Inicio', 'Matrícula'], 'Cambio de Horario/Frecuencia') +
+      App.ui.pageHead('Cambio de Horario/Frecuencia', 'Reasigna el horario de uno o todos los cursos de un alumno matriculado.') +
       '<section class="module-card hf-search" data-key="hf-search">' +
       App.studentSearch.render({
         pfx: 'hf', title: 'Buscar alumno matriculado', q: hf.q, open: hf.open, focus: hf.focus, err: hf.err, list: ALUMNOS(), selected: hf.cod,

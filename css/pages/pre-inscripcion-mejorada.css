@@ -15,7 +15,7 @@
 .pin-ckbox, .pin-counter { min-height: 44px; display: flex; align-items: center; }
 .pin-ck { padding: 0; font-weight: var(--font-weight-semibold); min-width: 0; text-align: left; }
 .pin-ck:disabled { cursor: not-allowed; opacity: 0.6; }
-.pin-ck:focus-visible { outline: 2px solid var(--zg-accent); outline-offset: 2px; }
+.pin-ck:focus-visible { outline: 1px solid var(--zg-accent); outline-offset: 2px; }
 .pin-ck .ck { flex-shrink: 0; }
 .pin-counter { font: var(--text-sm-regular); letter-spacing: var(--letter-spacing-text-sm); color: var(--zg-muted); gap: var(--spacing-xx-sm); flex-wrap: wrap; }
 .pin-counter strong { color: var(--zg-ink); font-weight: var(--font-weight-semibold); }
@@ -63,7 +63,7 @@
 .pin-desc { display: flex; align-items: flex-start; gap: var(--spacing-sm); padding: var(--spacing-md); border: 1.5px solid var(--zg-line); border-radius: 12px; background: var(--color-white); cursor: pointer; text-align: left; font-family: inherit; }
 .pin-desc.is-on { border-color: var(--zg-accent); background: var(--zg-tint); }
 .pin-desc:disabled { cursor: not-allowed; opacity: 0.7; }
-.pin-desc:focus-visible { outline: 2px solid var(--zg-accent); outline-offset: 2px; }
+.pin-desc:focus-visible { outline: 1px solid var(--zg-accent); outline-offset: 2px; }
 .pin-desc .ck { margin-top: 2px; flex-shrink: 0; }
 .pin-desc__txt { display: flex; flex-direction: column; gap: 2px; flex: 1; min-width: 0; }
 .pin-desc__txt strong { font: var(--text-md-semibold); letter-spacing: var(--letter-spacing-text-md); color: var(--zg-ink); }
@@ -82,6 +82,8 @@
 .pin-modal__titles { display: flex; flex-direction: column; gap: 2px; }
 .pin-modal__search { padding: var(--spacing-md) var(--spacing-x-big); }
 .pin-modal__body { overflow-y: auto; max-height: 380px; padding-bottom: var(--spacing-sm); }
+/* Modal «Descuentos disponibles» (botón «…» de Descuento) */
+.pin-descs--modal { grid-template-columns: 1fr; gap: var(--spacing-x-sm); padding: 0 var(--spacing-x-big) var(--spacing-sm); }
 .pin-pf { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--spacing-sm) var(--spacing-md); padding: var(--spacing-md) var(--spacing-x-big); }
 .pin-pf__q { grid-column: 1 / -1; }
 .pin-mtbl .tbl__cell { padding-right: var(--spacing-md); }
@@ -92,7 +94,7 @@
 .pin-mth-f { width: 120px; }
 .pin-mth-v { width: 110px; text-align: right !important; padding-right: var(--spacing-md) !important; }
 .pin-mtbl .tbl__row.is-on { background: var(--zg-tint); }
-.pin-mtbl .tbl__row:focus-visible { outline: 2px solid var(--zg-accent); outline-offset: -2px; }
+.pin-mtbl .tbl__row:focus-visible { outline: 1px solid var(--zg-accent); outline-offset: -2px; }
 
 /* Aviso de grabado: un solo botón */
 .pin-dlg__msg { font: var(--text-h5-bold); letter-spacing: var(--letter-spacing-h5); }

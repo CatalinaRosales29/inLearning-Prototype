@@ -109,12 +109,12 @@
 
   function addedTable(v) {
     return (
-      '<div class="added"><table class="added__tbl"><thead><tr><th class="added__code">CÓDIGO</th><th>NOMBRE</th><th>USUARIO CREACIÓN</th><th class="added__act"></th></tr></thead><tbody>' +
+      '<div class="added"><div class="tbl-scroll"><table class="added__tbl"><thead><tr><th class="added__code">CÓDIGO</th><th>NOMBRE</th><th>USUARIO CREACIÓN</th><th class="added__act"></th></tr></thead><tbody>' +
       v.addedPerms.map((r) =>
         '<tr data-key="a-' + r.code + '"><td class="added__td-code">' + r.code + '</td><td class="added__td-name">' + esc(r.name) + '</td><td class="added__td-user">' + esc(r.user) + '</td>' +
         '<td class="added__td-act">' + App.ui.accion('quitar', { label: 'Quitar permiso', nombre: r.name, click: 'permForm.remove:' + r.code }) + '</td></tr>'
       ).join('') +
-      '</tbody></table>' + (v.np ? '' : '<div class="added__empty">Aún no agregaste permisos.</div>') + '</div>'
+      '</tbody></table></div>' + (v.np ? '' : '<div class="added__empty">Aún no agregaste permisos.</div>') + '</div>'
     );
   }
 

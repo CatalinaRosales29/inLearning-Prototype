@@ -15,6 +15,10 @@
     return;
   }
   App.access.vigilarSesion();
+  // Si se edita el rol o la cuenta en otra pestaña, se vuelven a calcular instituciones y accesos.
+  window.addEventListener('storage', (e) => {
+    if (e.key === App.db.KEYS.roles || e.key === App.db.KEYS.usuarios) window.location.reload();
+  });
   const $ = (id) => document.getElementById(id);
   const root = $('sel-root');
   const q = (k) => root.querySelector('[data-k="' + k + '"]');

@@ -15,7 +15,7 @@
   const parts = () => App.permisoForm.parts;
 
   function crumbs(v) {
-    return App.ui.crumbs(['Inicio', 'Matrícula', { label: 'Registro de permisos', click: 'permForm.goList' }], v.crumb);
+    return App.ui.crumbs(['Inicio', 'Matrícula', { label: 'Registro de Permisos de Matrícula', click: 'permForm.goList' }], v.crumb);
   }
 
   /* ================================================================ */
@@ -59,9 +59,9 @@
       '<div class="stack-10">' + head('SOLICITANTE', 1) + '<div class="rv-box rv-box--sol">' + v.reviewSol.map(item).join('') + '</div></div>' +
       '<div class="stack-10">' + head('DATOS ACADÉMICOS', 2) + '<div class="rv-box rv-box--2">' + v.reviewAcad.map(item).join('') + '</div></div>' +
       '<div class="stack-10">' + head('PERMISOS (' + v.np + ')', 3) +
-      '<div class="rv-tbl"><table><thead><tr><th class="rv-tbl__code">CÓDIGO</th><th>NOMBRE</th><th class="rv-tbl__user">USUARIO CREACIÓN</th></tr></thead><tbody>' +
+      '<div class="rv-tbl"><div class="tbl-scroll"><table><thead><tr><th class="rv-tbl__code">CÓDIGO</th><th>NOMBRE</th><th class="rv-tbl__user">USUARIO CREACIÓN</th></tr></thead><tbody>' +
       v.addedPerms.map((r) => '<tr><td class="rv-tbl__td-code">' + r.code + '</td><td class="rv-tbl__td-name">' + esc(r.name) + '</td><td class="rv-tbl__td-user">' + esc(r.user) + '</td></tr>').join('') +
-      '</tbody></table></div>' +
+      '</tbody></table></div></div>' +
       '<div class="rv-obs"><span class="rv-item__label">Observación</span><span class="rv-obs__value">' + esc(v.reviewObs) + '</span></div></div>' +
       '<div class="rv-audit"><div class="rv-item"><span class="rv-item__label">Creado por</span><span class="rv-audit__value">' + esc(v.auditCreado) + '</span></div>' +
       '<div class="rv-item"><span class="rv-item__label">Actualizado por</span><span class="rv-audit__value">' + esc(v.auditAct) + '</span></div></div>'

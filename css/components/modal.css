@@ -18,6 +18,8 @@
   background: radial-gradient(70% 140px at 50% 0%, var(--zg-glow) 0%, transparent 100%), var(--color-white);
   border-radius: 16px;
   box-shadow: 0 24px 60px var(--color-alpha-black-24);
+  /* Las esquinas redondeadas recortan todo; el scroll va en el cuerpo interno de cada modal */
+  overflow: hidden;
 }
 .modal--plain { background: var(--color-white); }
 .modal--tall {

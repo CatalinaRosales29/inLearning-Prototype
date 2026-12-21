@@ -117,11 +117,11 @@
 
   function tabla(dg, p) {
     return (
-      '<div class="tbl-box dg-list"><table class="tbl tbl--cells tbl--par" aria-label="Alumnos del ' + TXT[p.lado].label.toLowerCase() + '">' +
+      '<div class="tbl-box dg-list"><div class="tbl-scroll"><table class="tbl tbl--cells tbl--par" aria-label="Alumnos del ' + TXT[p.lado].label.toLowerCase() + '">' +
       '<colgroup><col class="dg-col-ck"><col class="dg-col-cod"><col></colgroup>' +
       '<thead><tr><th class="tbl-ck">' + App.ui.ckBtn(p.todos, { label: 'Seleccionar todos', click: 'dg.all:' + p.lado, disabled: !p.visibles.length }) + '</th>' +
       '<th>Código</th><th>Apellidos y Nombres</th></tr></thead><tbody>' +
-      p.visibles.map((a) => fila(dg, p, a)).join('') + '</tbody></table>' +
+      p.visibles.map((a) => fila(dg, p, a)).join('') + '</tbody></table></div>' +
       (p.visibles.length ? '' : '<div class="empty-state empty-state--sm">' + (p.lista.length ? 'Sin coincidencias' : 'Este grupo no tiene alumnos') + '</div>') +
       '</div>'
     );
@@ -183,7 +183,7 @@
     const v = vm(dg);
     return (
       '<div class="dg" data-key="distribucion-grupos">' +
-      App.ui.crumbs(['Matrícula'], 'Distribución entre grupos') +
+      App.ui.crumbs(['Inicio', 'Matrícula'], 'Distribución entre grupos') +
       App.ui.pageHead('Distribución entre grupos', 'Traslada alumnos de un grupo a otro por capacidad de aula o solicitud del estudiante.') +
       contexto(dg, v) +
       (v.promo ? '<div class="dg-transfer" data-key="dg-transfer">' + panel(dg, v, 'o') + controles(v) + panel(dg, v, 'd') + '</div>' + barra(dg, v) : sinPromocion()) +

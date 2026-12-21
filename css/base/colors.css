@@ -276,3 +276,13 @@
   --gradient-sel-inl-glow:                     radial-gradient(circle, var(--color-alpha-inlearning-orange-32) 0%, var(--color-alpha-inlearning-orange-8) 42%, transparent 70%);
   --gradient-sel-inl-fill:                     linear-gradient(90deg, var(--color-inlearning-orange-100), var(--color-inlearning-orange-500) 50%, var(--color-inlearning-orange-600));
 }
+
+/* Cáscara de los desplegables del topbar (menú de usuario, notificaciones y menú de la selección de institución).
+   Se definen una sola vez para que todas las vistas (inLearning y las 4 instituciones) compartan el mismo contenedor. */
+:root {
+  --pop-bg:                                    #FFFFFF;
+  --pop-border:                                1px solid #E5E7EB;
+  --pop-radius:                                6px;
+  --pop-shadow:                                0px 6px 16px 0px rgba(46, 38, 61, 0.22);
+  --pop-item-radius:                           6px;
+}

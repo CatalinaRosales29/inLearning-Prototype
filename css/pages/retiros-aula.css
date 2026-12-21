@@ -120,7 +120,7 @@
 .ra-bar--warning .ra-bar__ret { background: var(--color-amber-500); }
 .ra-bar--ko .ra-bar__ret { background: var(--color-error-main); }
 .ra .link-btn:hover { text-decoration: underline; }
-.ra .link-btn:focus-visible { outline: 2px solid var(--zg-accent); outline-offset: 2px; border-radius: 4px; }
+.ra .link-btn:focus-visible { outline: 1px solid var(--zg-accent); outline-offset: 2px; border-radius: 4px; }
 
 /* ---------- Panel lateral: alumnos retirados ---------- */
 .ra .drawer__panel { outline: none; animation: raDrawer 0.22s ease-out; }
@@ -128,7 +128,7 @@
 @media (prefers-reduced-motion: reduce) { .ra .drawer__panel { animation: none; } }
 .ra-dr__body { flex: 1; min-height: 0; overflow-y: auto; padding: var(--spacing-big) var(--spacing-x-big); }
 .ra-dr__body:focus { outline: none; }
-.ra-dr__body:focus-visible { outline: 2px solid var(--zg-accent); outline-offset: -2px; }
+.ra-dr__body:focus-visible { outline: 1px solid var(--zg-accent); outline-offset: -2px; }
 .ra-dr__ctx { display: flex; flex-direction: column; gap: var(--spacing-xx-sm); }
 .ra-dr__meta { display: flex; flex-wrap: wrap; align-items: center; gap: var(--spacing-x-sm); font: var(--text-md-regular); letter-spacing: var(--letter-spacing-text-md); color: var(--zg-ink2); }
 .ra-dr__strip { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--spacing-md); }

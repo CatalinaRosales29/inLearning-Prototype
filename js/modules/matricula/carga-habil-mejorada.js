@@ -29,7 +29,7 @@
   const DIVISIONES = 'CARRERA PROFESIONAL=CARRERA PROFESIONAL|FORMACIÓN CONTINUA=FORMACIÓN CONTINUA|CURSOS Y PROGRAMAS=CURSOS Y PROGRAMAS';
   const PROGRAMAS = 'CARRERAS PROFESIONALES=CARRERAS PROFESIONALES|DIPLOMADOS=DIPLOMADOS|PROGRAMAS DE ESPECIALIZACIÓN=PROGRAMAS DE ESPECIALIZACIÓN|CURSOS DE EXTENSIÓN=CURSOS DE EXTENSIÓN';
   /** Periodo que el sistema asigna al elegir División y Programa. */
-  const PERIODO = '2019-I';
+  const PERIODO = '2026-II';
 
   const TABS = [
     ['criterios', 'Criterios'],
@@ -224,7 +224,6 @@
 
   /* ------------------------- Vistas ------------------------- */
   function filtros(v) {
-    const lleno = !!v.per;
     return (
       '<section class="module-card chm-card" aria-label="Filtros principales"><div class="chm-filters">' +
       '<label class="field">División' +
@@ -233,10 +232,11 @@
       '<label class="field">Programa' +
       App.PSelect.render({ id: 'chm-prog', value: v.prog, placeholder: 'Seleccione programa', options: App.PSelect.options(PROGRAMAS), height: 44, onChange: 'chm.prog', disabled: v.running }) +
       '</label>' +
+      // Solo lectura: el sistema asigna el periodo al elegir División y Programa.
       '<div class="field chm-per"><label for="chm-per">Periodo</label><div class="chm-per__row">' +
-      '<input id="chm-per" class="input chm-per__input" type="text" value="' + esc(v.per) + '" disabled aria-describedby="chm-per-h"' +
-      ' title="El sistema define el periodo automáticamente"></div>' +
-      '<span id="chm-per-h" class="chm-per__hint">' + (lleno ? 'Definido automáticamente por el sistema' : 'Se completa al elegir División y Programa') + '</span>' +
+      '<input id="chm-per" class="chm-per__input" type="text" value="' + esc(v.per) + '" readonly placeholder="Se asigna automáticamente"' +
+      ' title="El sistema define el periodo automáticamente">' +
+      '<span class="chm-per__icon" aria-hidden="true">' + App.icon('lock', 16) + '</span></div>' +
       '</div></div></section>'
     );
   }
@@ -305,7 +305,7 @@
       '<div class="chm-sub"><span class="chm-sub__title">Productos matriculados</span>' +
       '<span class="chm-count">' + num(v.sel.length) + (v.sel.length === 1 ? ' producto seleccionado' : ' productos seleccionados') + '</span></div>' +
       scrim(s) +
-      '<div class="chm-tblwrap"><table class="tbl tbl--compact chm-tbl"><thead><tr class="tbl__head">' +
+      '<div class="chm-tblwrap"><div class="tbl-scroll"><table class="tbl tbl--compact chm-tbl"><thead><tr class="tbl__head">' +
       th(s, 'p', 'cod', 'CÓDIGO PRODUCTO', 'chm-th-cod') + th(s, 'p', 'nom', 'NOMBRE PRODUCTO') + th(s, 'p', 'sel', 'SELECCIONAR', 'chm-th-sel') +
       '</tr></thead><tbody>' +
       v.list.map(([cod, nom]) => {
@@ -317,7 +317,7 @@
           '<td class="chm-td-sel">' + App.ui.ck(on) + '</td></tr>'
         );
       }).join('') +
-      '</tbody></table>' +
+      '</tbody></table></div>' +
       (v.list.length ? '' : '<div class="empty-state empty-state--sm">No hay productos con estos filtros.</div>') +
       '</div>' +
       '<div class="chm-foot">' +
@@ -333,7 +333,7 @@
       '<div class="chm-sub chm-sub--top"><span class="chm-sub__title">Alumnos matriculados</span>' +
       '<span class="chm-count">' + num(v.stuSel) + ' de ' + num(v.pool.length) + ' alumnos seleccionados</span></div>' +
       scrim(s) +
-      '<div class="chm-tblwrap"><table class="tbl tbl--compact chm-tbl chm-tbl--stu"><thead><tr class="tbl__head">' +
+      '<div class="chm-tblwrap"><div class="tbl-scroll"><table class="tbl tbl--compact chm-tbl chm-tbl--stu"><thead><tr class="tbl__head">' +
       th(s, 'a', 'pcod', 'CÓDIGO PRODUCTO', 'chm-th-cod') + th(s, 'a', 'pnom', 'NOMBRE PRODUCTO', 'chm-th-pnom') +
       th(s, 'a', 'sec', 'SECCIÓN', 'chm-th-secc') + th(s, 'a', 'cod', 'CÓDIGO ALUM', 'chm-th-alum') +
       th(s, 'a', 'nom', 'APELLIDOS Y NOMBRES') + th(s, 'a', 'sel', 'SELECCIONAR', 'chm-th-sel') +
@@ -350,7 +350,7 @@
           '<td class="chm-td-sel">' + App.ui.ck(on) + '</td></tr>'
         );
       }).join('') +
-      '</tbody></table>' +
+      '</tbody></table></div>' +
       (v.stu.length ? '' : '<div class="empty-state empty-state--sm">No hay alumnos con estos filtros.</div>') +
       '</div>' +
       App.Paginator.render(paged.pager) +
@@ -373,7 +373,7 @@
       '<div class="chm-sub chm-sub--top"><span class="chm-sub__title">Resultados del proceso</span>' +
       '<span class="chm-count">' + (v.running ? 'Procesando…' : v.resumen ? 'Proceso finalizado' : 'Grabando…') + '</span></div>' +
       scrim(s) +
-      '<div class="chm-tblwrap"><table class="tbl tbl--compact chm-tbl chm-tbl--res"><thead><tr class="tbl__head">' +
+      '<div class="chm-tblwrap"><div class="tbl-scroll"><table class="tbl tbl--compact chm-tbl chm-tbl--res"><thead><tr class="tbl__head">' +
       th(s, 'r', 'prod', 'PRODUCTO', 'chm-th-prod') + th(s, 'r', 'cod', 'CÓDIGO', 'chm-th-alum') + th(s, 'r', 'nom', 'ALUMNO', 'chm-th-anom') +
       th(s, 'r', 'est', 'ESTADO', 'chm-th-est') + th(s, 'r', 'obs', 'OBSERVACIÓN') +
       '</tr></thead><tbody>' +
@@ -385,7 +385,7 @@
         '<td class="chm-td-est"><span class="' + App.cx('chip chip--estado', a.est === 'OK' ? 'chip--ok' : 'chip--ko') + '">' + a.est + '</span></td>' +
         '<td class="tbl__cell chm-td-obs" title="' + esc(a.obs) + '">' + esc(a.obs) + '</td></tr>'
       ).join('') +
-      '</tbody></table>' +
+      '</tbody></table></div>' +
       (v.res.length ? '' : '<div class="empty-state empty-state--sm">' + (v.hechos.length ? 'No hay registros con estos filtros.' : 'Iniciando el proceso…') + '</div>') +
       '</div>' +
       App.Paginator.render(paged.pager) +
@@ -395,7 +395,8 @@
       '<span class="chm-run__meta" aria-live="polite"># Registros: <strong>' + num(run.done) + '</strong><span class="chm-run__sep"></span>Avance: <strong>' + pct + ' %</strong></span></div>' +
       '<div class="chm-stats">' + stat('Total', v.hechos.length) + stat('Correctos', v.nOk, 'ok') + stat('Errados', v.hechos.length - v.nOk, 'ko') + '</div>' +
       '</div>' +
-      '<div class="chm-foot"><div class="chm-foot__actions">' + btn('btn--secondary', 'Anterior', 'chm.prev', !v.running && !s.chmAviso, App.icon('chevLeft', 15, { sw: 2.2 })) + '</div></div>'
+      // Tras «Finalizar» el proceso ya está grabado: no se puede volver a las pestañas anteriores.
+      ''
     );
   }
 
@@ -427,8 +428,8 @@
     const body = v.tab === 0 ? criterios(v) : v.tab === 1 ? datos(s, v) : v.tab === 2 ? alumnos(s, v) : resultados(s, v);
     return (
       '<div data-key="carga-habil-mejorada">' +
-      App.ui.crumbs(['Matrícula'], 'Generación Carga Hábil') +
-      App.ui.pageHead('Proceso Carga Hábil', 'Configura los parámetros y criterios para ejecutar la generación de carga hábil por periodo.') +
+      App.ui.crumbs(['Inicio', 'Matrícula'], 'Generación Carga Hábil') +
+      App.ui.pageHead('Generación Carga Hábil', 'Configura los parámetros y criterios para ejecutar la generación de carga hábil por periodo.') +
       filtros(v) +
       '<section class="module-card chm-card chm-card--main">' +
       '<div class="chm-tabsbar">' + tabs(v) + '</div>' +

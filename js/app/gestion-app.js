@@ -48,13 +48,6 @@
   /* ------------------------------------------------------------------ */
   /* Enrutado del contenido principal                                     */
   /* ------------------------------------------------------------------ */
-  /** Módulo y opción activos del menú (título del estado vacío de la Vista mejorada). */
-  function actual(s) {
-    if (s.tab === 'Dashboard') return { modulo: 'Inicio', label: 'Dashboard' };
-    const g = App.nav.groups(s).find((x) => x.kids.some((k) => k[2]));
-    const k = g && g.kids.find((x) => x[2]);
-    return k ? { modulo: g.label, label: k[0] } : { modulo: s.tab, label: s.tab };
-  }
 
   /**
    * Modo de visualización: el flujo construido solo se muestra con «Propuesta UX».
@@ -70,8 +63,8 @@
       if (s.tab === 'Matrícula' && s.matItem === 'batch') return App.preMatriculaMejorada.render(s);
       if (s.tab === 'Matrícula' && s.matItem === 'preInsc') return App.preInscripcionMejorada.render(s);
       if (s.tab === 'Matrícula' && s.matItem === 'preMat') return App.preMatMejorada.render(s);
-      const a = actual(s);
-      return App.vistaModo.vacio(App.ui.crumbs(['Inicio', a.modulo], a.label), a.label, a.modulo);
+      const a = App.nav.ruta(s);
+      return App.vistaModo.vacio(App.ui.crumbs(a.path, a.label), a.label, a.modulo);
     }
     return flujo(s);
   }
@@ -95,7 +88,7 @@
         if (s.matItem === 'preInsc') return App.preInscripcion.render(s);
         if (s.matItem === 'distGrp') return App.distribucionGrupos.render(s);
         if (s.matItem === 'cambioHor') return App.cambioHorario.render(s);
-        if (s.matItem === 'cons-ext') return App.retirosAula.render(s);
+        if (s.matItem === 'cons-ret') return App.retirosAula.render(s);
         return App.matriculaOtra.render(s);
       case 'Interface':
         return App.interfaceUnif.render(s);
@@ -141,6 +134,7 @@
   const root = document.getElementById('app');
   function paint(s) {
     App.morph(root, view(s));
+    App.access.aplicarUI(root); // botones de escritura sin permiso del rol
     App.responsive.afterRender(root); // primero: puede cambiar el alto de las tablas
     App.PSelect.afterRender();
     App.permisosLista.measureTabs();
@@ -150,6 +144,8 @@
   App.events.init();
   App.PSelect.initGlobal();
   paint(store.get());
+  // Permisos en vivo: al editar un rol en Configuración, el menú y los botones se actualizan sin volver a ingresar.
+  App.access.vigilarPermisos(store)(false);
   if (App.access.denegada) App.feedback.showBanner('No tienes acceso a la institución solicitada. Se abrió ' + App.ctx.instName + '.');
 
   // ?ir= : enlace directo desde una notificación de Configuración general.

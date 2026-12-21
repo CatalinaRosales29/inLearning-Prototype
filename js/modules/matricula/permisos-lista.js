@@ -78,9 +78,9 @@
     const ind = s.tabInd || { left: 0, width: 0 };
     return (
       '<div data-key="perm-list">' +
-      App.ui.crumbs(['Inicio', 'Matrícula'], 'Registro de permisos') +
+      App.ui.crumbs(['Inicio', 'Matrícula'], 'Registro de Permisos de Matrícula') +
       App.ui.pageHead(
-        'Registro de permisos de matrícula',
+        'Registro de Permisos de Matrícula',
         'Permisos asignados a un alumno o empresa para habilitar el registro de su matrícula.',
         '<button type="button" class="btn btn--primary page-head__action" data-click="permForm.new">' + App.icon('plus', 16) + 'Nuevo permiso</button>'
       ) +
@@ -94,11 +94,11 @@
       App.icon('filter', 18) + (fCount ? '<span class="filter-btn__count">' + fCount + '</span>' : '') + '</button>' +
       (s.pFiltOpen ? filterPopover(s) : '') +
       '</div></div>' +
-      '<table class="tbl tbl--ancha perm-tbl"><thead><tr class="tbl__head">' +
+      '<div class="tbl-scroll"><table class="tbl tbl--ancha perm-tbl"><thead><tr class="tbl__head">' +
       '<th class="th-pl" style="width:11.5%">NÚMERO</th><th style="width:23%">SOLICITANTE</th><th style="width:19%">PROGRAMA</th><th style="width:8%">PERIODO</th>' +
       '<th style="width:13%">SEDE</th><th style="width:15%">PERMISOS</th><th class="th-actions" style="width:10.5%">ACCIONES</th></tr></thead><tbody>' +
       paged.rows.map(row).join('') +
-      '</tbody></table>' +
+      '</tbody></table></div>' +
       (list.length ? '' : '<div class="empty-state">No hay permisos registrados con los filtros aplicados.</div>') +
       App.Paginator.render(paged.pager) +
       '</div></div>'

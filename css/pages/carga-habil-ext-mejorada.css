@@ -30,7 +30,7 @@
 .che-pre { display: flex; align-items: center; min-height: 40px; }
 .che-pre__ck { font-weight: var(--font-weight-semibold); }
 .che-pre__ck:disabled { opacity: 0.5; cursor: not-allowed; }
-.che-pre__ck:focus-visible { outline: 2px solid var(--zg-accent); outline-offset: 2px; }
+.che-pre__ck:focus-visible { outline: 1px solid var(--zg-accent); outline-offset: 2px; }
 
 .che-tbl th.che-th-cod, .che-tbl .che-td-cod { width: 200px; padding-left: var(--spacing-x-big); }
 .che-empty { display: flex; flex-direction: column; align-items: center; gap: var(--spacing-x-sm); padding: var(--spacing-xx-lg) var(--spacing-x-big); text-align: center; color: var(--zg-muted); font: var(--text-md-regular); letter-spacing: var(--letter-spacing-text-md); }
@@ -47,7 +47,7 @@
 .che-per { width: 640px; }
 .che-bus__tbl .tbl__row.is-on { background: var(--zg-tint); }
 .che-bus__tbl .tbl__cell { padding-right: var(--spacing-md); }
-.che-bus__tbl .tbl__row:focus-visible { outline: 2px solid var(--zg-accent); outline-offset: -2px; }
+.che-bus__tbl .tbl__row:focus-visible { outline: 1px solid var(--zg-accent); outline-offset: -2px; }
 
 /* ---------- Responsive ---------- */
 @media (max-width: 1023px) {

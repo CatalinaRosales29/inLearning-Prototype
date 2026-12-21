@@ -75,7 +75,7 @@
 .pmm-peropt { display: flex; align-items: center; gap: var(--spacing-sm); padding: var(--spacing-sm) var(--spacing-md); border: 1.5px solid var(--zg-line); border-radius: 10px; background: var(--color-white); cursor: pointer; text-align: left; font-family: inherit; }
 .pmm-peropt:hover { border-color: var(--zg-field-h); }
 .pmm-peropt.is-on { border-color: var(--zg-accent); background: var(--zg-tint); }
-.pmm-peropt:focus-visible { outline: 2px solid var(--zg-accent); outline-offset: 2px; }
+.pmm-peropt:focus-visible { outline: 1px solid var(--zg-accent); outline-offset: 2px; }
 .pmm-peropt__text { display: flex; flex-direction: column; gap: 2px; }
 .pmm-peropt__text strong { font: var(--text-md-semibold); letter-spacing: var(--letter-spacing-text-md); color: var(--zg-ink); }
 .pmm-peropt__text span { font: var(--text-sm-regular); letter-spacing: var(--letter-spacing-text-sm); color: var(--zg-muted); }

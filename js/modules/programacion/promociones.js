@@ -68,9 +68,9 @@
       '<div class="search prog-search"><span class="search__icon">' + App.icon('search', 17, { stroke: 'var(--color-gray-500)' }) + '</span>' +
       '<input class="search__input search__input--38" value="' + esc(s.search) + '" placeholder="Buscar promoción, sede..." aria-label="Buscar promociones" data-input="promo.set:search"></div>' +
       '<span class="prog-count">' + list.length + ' de ' + s.promos.length + ' promociones</span></div>' +
-      '<table class="tbl tbl--ancha"><thead><tr class="tbl__head">' +
+      '<div class="tbl-scroll"><table class="tbl tbl--ancha"><thead><tr class="tbl__head">' +
       COLS.map((c) => '<th class="' + (c[2] || '') + '" style="width:' + c[0] + '">' + c[1] + '</th>').join('') +
-      '</tr></thead><tbody>' + paged.rows.map(row).join('') + '</tbody></table>' +
+      '</tr></thead><tbody>' + paged.rows.map(row).join('') + '</tbody></table></div>' +
       (list.length ? '' : '<div class="empty-state">No se encontraron promociones con los filtros aplicados.</div>') +
       App.Paginator.render(paged.pager) +
       '</div>'

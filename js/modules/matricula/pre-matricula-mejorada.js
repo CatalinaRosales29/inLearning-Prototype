@@ -142,7 +142,7 @@
     }
     let n = 0;
     return (
-      '<div class="pmm-tblwrap"><table class="tbl tbl--compact pmm-tbl"><thead><tr class="tbl__head">' +
+      '<div class="pmm-tblwrap"><div class="tbl-scroll"><table class="tbl tbl--compact pmm-tbl"><thead><tr class="tbl__head">' +
       '<th class="pmm-th-num">N.º</th><th class="pmm-th-sec">SECCIÓN ANTERIOR</th><th class="pmm-th-frec">FRECUENCIA ANTERIOR</th>' +
       '<th class="pmm-th-hor">HORARIO ANTERIOR</th><th class="pmm-th-turno">TURNO ANTERIOR</th><th class="pmm-th-num2">MATRICULADOS</th>' +
       '<th class="pmm-th-num2">NETO</th><th class="pmm-th-prom">PROMOCIÓN DESTINO</th><th class="pmm-th-secd">SECCIÓN DESTINO</th><th class="pmm-th-n">ALUMNOS A MATRICULAR</th>' +
@@ -166,7 +166,7 @@
           );
         }).join('')
       ).join('') +
-      '</tbody></table></div>' + pie(v)
+      '</tbody></table></div></div>' + pie(v)
     );
   }
 
@@ -193,7 +193,7 @@
       '<span class="pmm-res__meta">Periodo ' + esc(r.per) + ' · ' + esc(r.div) + ' · ' + esc(r.prog) + '</span></div>' +
       '<div class="pmm-kpis">' + kpi('Secciones procesadas', num(r.filas.length)) + kpi('Alumnos pre-matriculados', num(total)) + kpi('Promociones destino', num(proms)) + '</div>' +
       '</div>' +
-      '<div class="pmm-tblwrap"><table class="tbl tbl--compact pmm-tbl pmm-tbl--res"><thead><tr class="tbl__head">' +
+      '<div class="pmm-tblwrap"><div class="tbl-scroll"><table class="tbl tbl--compact pmm-tbl pmm-tbl--res"><thead><tr class="tbl__head">' +
       '<th class="pmm-th-num">N.º</th><th class="pmm-th-sec">SECCIÓN ANTERIOR</th><th>PROMOCIÓN DESTINO</th><th class="pmm-th-secd">SECCIÓN DESTINO</th>' +
       '<th class="pmm-th-num2">SOLICITADOS</th><th class="pmm-th-num3">PRE-MATRICULADOS</th><th class="pmm-th-est">ESTADO</th>' +
       '</tr></thead><tbody>' +
@@ -206,7 +206,7 @@
         '<td class="tbl__cell tbl__cell--num pmm-td-r"><strong>' + f.matric + '</strong></td>' +
         '<td class="pmm-td-est"><span class="chip chip--estado chip--ok">' + App.icon('okCircle', 14) + 'Generado</span></td></tr>'
       ).join('') +
-      '</tbody></table></div>' +
+      '</tbody></table></div></div>' +
       '<div class="pmm-foot pmm-foot--res"><span class="pmm-foot__info">Se pre-matricula como máximo el neto de cada sección anterior.</span>' +
       '<button type="button" class="btn btn--secondary" data-click="pmm.tab:promo">' + App.icon('chevLeft', 15, { sw: 2.2 }) + 'Volver a Promociones y Secciones</button></div>'
     );
@@ -245,8 +245,8 @@
     const v = vm(s);
     return (
       '<div data-key="pre-matricula-mejorada">' +
-      App.ui.crumbs(['Matrícula'], 'Matrícula Batch') +
-      App.ui.pageHead('Pre - Matrícula Masiva', 'Selecciona la división, programa, periodo, producto y semestre para asignar promociones, secciones destino y ejecutar la pre-matrícula masiva.') +
+      App.ui.crumbs(['Inicio', 'Matrícula'], 'Matrícula Batch') +
+      App.ui.pageHead('Matrícula Batch', 'Selecciona la división, programa, periodo, producto y semestre para asignar promociones, secciones destino y ejecutar la pre-matrícula masiva.') +
       filtros(v) +
       '<section class="module-card pmm-card pmm-card--main" aria-labelledby="pmm-main-t">' +
       '<div class="pmm-head"><span id="pmm-main-t" class="pmm-title">Alumnos por matricular</span></div>' +

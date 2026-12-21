@@ -154,6 +154,26 @@
 /* Columna de selección */
 .tbl-ck { width: 48px; padding: 0 0 0 var(--spacing-md) !important; }
 
+/* Contenedor responsive de toda tabla (<div class="tbl-scroll"><table>…): cuando las columnas no caben
+   (tablet y pantallas medianas) aparece un desplazamiento horizontal suave en lugar de aplastar los textos
+   y los botones de acción. El ancho mínimo depende del número de columnas. */
+.tbl-scroll {
+  width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  overscroll-behavior-x: contain;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-gray-300) transparent;
+}
+.tbl-scroll > .tbl:not(.is-cards) { min-width: 560px; }
+.tbl-scroll > .tbl:not(.is-cards):has(thead th:nth-child(5)) { min-width: 880px; }
+.tbl-scroll > .tbl:not(.is-cards):has(thead th:nth-child(8)) { min-width: 1040px; }
+/* Dentro de modales y paneles laterales la tabla se ajusta a su caja, como antes */
+:is(.backdrop, .drawer, [role="dialog"]) .tbl-scroll > .tbl:not(.is-cards) { min-width: 0; }
+.tbl-scroll:has(> .is-cards) { overflow: visible; }
+.tbl .row-actions { flex-wrap: nowrap; }
+
 /* ---------- Responsive ---------- */
 /* Laptop angosta y tablet: las celdas usan varias líneas en lugar de recortar el texto */
 @media (max-width: 1199px) {
@@ -168,12 +188,11 @@
 }
 
 /* Cada fila se lee como una tarjeta (.is-cards, la pone App.responsive.adaptarTablas):
-     · móvil: todas las tablas, en dos columnas
-     · hasta 1199px: también las de muchas columnas (.tbl--ancha), en cuatro
+     · móvil: todas las tablas, en dos columnas (en tablet y pantallas medianas se desplazan en horizontal)
      · .tbl--par (concepto | importe) cabe entera y nunca se transforma
    El nombre de cada columna sale de data-label: no se pierde ningún dato ni hay que desplazarse
    en horizontal. .tbl.is-cards da la especificidad justa para ganar a los paddings de cada módulo. */
-.tbl-box:has(> .is-cards) { overflow-x: visible; }
+.tbl-box:has(.is-cards) { overflow-x: visible; }
 .tbl.is-cards,
 .tbl.is-cards tbody { display: block; width: 100%; min-width: 0; }
 .tbl.is-cards colgroup,

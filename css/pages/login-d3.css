@@ -51,15 +51,11 @@ html.login-d3 .l3-logo {
   filter: drop-shadow(0 4px 14px rgba(0, 0, 0, 0.45));
 }
 
-/* Título y subtítulo con barra de acento naranja; los indicadores del carrusel debajo */
-html.login-d3 .l2-art__copy { z-index: 2; left: 3.5rem; right: 3.5rem; bottom: clamp(28px, 5vh, 3.5rem); padding-left: 18px; }
-html.login-d3 .l2-art__copy::before {
-  content: ''; position: absolute; left: 0; top: 2px; width: 3px; border-radius: 2px; background: var(--l3-orange);
-  bottom: calc(8px + 22px); /* alto de los indicadores + su margen */
-}
+/* Título y subtítulo alineados con los indicadores del carrusel (sin barra de acento) */
+html.login-d3 .l2-art__copy { z-index: 2; left: 3.5rem; right: 3.5rem; bottom: clamp(28px, 5vh, 3.5rem); padding-left: 0; }
 html.login-d3 .l2-art__title { max-width: 420px; font-size: clamp(22px, 1.9vw, 26px); text-shadow: 0 1px 12px rgba(0, 0, 0, 0.35); }
 html.login-d3 .l2-art__sub { font-size: 15px; opacity: 0.9; }
-html.login-d3 .l2-dots { margin: 22px 0 0 -18px; }
+html.login-d3 .l2-dots { margin: 22px 0 0; }
 
 /* ---------- Panel derecho: formulario con alineación vertical equilibrada ---------- */
 html.login-d3 .lg-main { min-width: 0; height: 100%; padding: 0 clamp(24px, 4vw, 64px); overflow-y: auto; overscroll-behavior: contain; }
@@ -94,7 +90,7 @@ html.login-d3 .l3-help {
 }
 html.login-d3 body.login .l3-help a { font-weight: var(--font-weight-semibold); color: var(--zg-accent); text-decoration: none; }
 html.login-d3 body.login .l3-help a:hover { color: var(--zg-accent-h); text-decoration: underline; }
-html.login-d3 body.login .l3-help a:focus-visible { outline: 2px solid var(--color-info-main); outline-offset: 2px; border-radius: 2px; }
+html.login-d3 body.login .l3-help a:focus-visible { outline: 1px solid var(--color-info-main); outline-offset: 2px; border-radius: 2px; }
 
 /* Línea divisoria muy tenue, logos de las escuelas y derechos */
 html.login-d3 .l2-foot { margin-top: clamp(16px, 3vh, 28px); padding-top: clamp(14px, 2.4vh, 22px); border-top: 1px solid #f1f1f3; }
@@ -103,7 +99,7 @@ html.login-d3 .l2-logo--zegel { height: 30px; }
 html.login-d3 .l2-logo--idat { height: 36px; }
 html.login-d3 .l2-logo--ca { width: 94px; }
 html.login-d3 .l2-logo--its { width: 76px; }
-html.login-d3 .l2-copy { margin-top: clamp(8px, 1.4vh, 14px); }
+html.login-d3 .l2-copy { margin-top: clamp(16px, 2vh, 20px); }
 
 /* ---------- Pantallas bajas (≤ 720 px de alto): todo más compacto ---------- */
 @media (max-height: 720px) and (min-width: 1024px) {

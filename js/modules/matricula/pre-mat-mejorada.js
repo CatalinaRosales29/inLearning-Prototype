@@ -193,7 +193,7 @@
     const lista = filtrar(s, v.cursos);
     const todos = v.marcados.length === v.cursos.length;
     return (
-      '<div class="pin-tblwrap"><table class="tbl tbl--compact pin-tbl pma-tbl"><thead><tr class="tbl__head">' +
+      '<div class="pin-tblwrap"><div class="tbl-scroll"><table class="tbl tbl--compact pin-tbl pma-tbl"><thead><tr class="tbl__head">' +
       th(s, 'sel', 'SEL', 'pma-th-sel', App.ui.ckBtn(todos, { label: 'Marcar todos los cursos', click: 'pma.todos', disabled: !v.edit })) +
       th(s, 'cod', 'CÓDIGO', 'pma-th-cod') + th(s, 'nom', 'CURSO') + th(s, 'cond', 'TIPO DE CONDICIÓN', 'pma-th-cond') + th(s, 'hor', 'HORARIO', 'pma-th-hor') +
       '</tr></thead><tbody>' +
@@ -204,7 +204,7 @@
         '<td class="tbl__cell"><span class="' + App.cx('chip chip--estado', c.cond === 'REPITENTE' ? 'chip--warning' : 'chip--neutral') + '">' + c.cond + '</span></td>' +
         '<td class="tbl__cell pma-td-hor" title="' + esc(c.hor) + '">' + esc(c.hor) + '</td></tr>'
       ).join('') +
-      '</tbody></table>' + (lista.length ? '' : '<div class="empty-state empty-state--sm">Ningún curso coincide con los filtros.</div>') + '</div>' +
+      '</tbody></table></div>' + (lista.length ? '' : '<div class="empty-state empty-state--sm">Ningún curso coincide con los filtros.</div>') + '</div>' +
       '<p class="pin-note">' + v.marcados.length + ' de ' + v.cursos.length + ' cursos seleccionados' + (v.edit ? ' · Modo edición: marca o desmarca los cursos que llevará el alumno.' : '') + '</p>'
     );
   }
@@ -275,20 +275,20 @@
     return modal('alu', 'Buscar alumno', 'Alumnos con pre-matrícula en el periodo 2019-I.',
       '<div class="pin-modal__search"><div class="search"><span class="search__icon">' + App.icon('search', 17, { stroke: 'var(--color-gray-500)' }) + '</span>' +
       '<input id="pma-q" class="search__input" type="text" autocomplete="off" value="' + esc(s.pmaQ || '') + '" placeholder="Código, apellidos y nombres, matrícula o DNI" aria-label="Buscar alumno" data-input="pma.q"></div></div>' +
-      '<div class="pin-modal__body"><table class="tbl tbl--compact pin-mtbl"><thead><tr class="tbl__head"><th class="pin-mth-1">CÓDIGO</th><th>APELLIDOS Y NOMBRES</th><th class="pma-mth-n">MATRÍCULA</th><th class="pma-mth-c">CONDICIÓN</th></tr></thead><tbody>' +
+      '<div class="pin-modal__body"><div class="tbl-scroll"><table class="tbl tbl--compact pin-mtbl"><thead><tr class="tbl__head"><th class="pin-mth-1">CÓDIGO</th><th>APELLIDOS Y NOMBRES</th><th class="pma-mth-n">MATRÍCULA</th><th class="pma-mth-c">CONDICIÓN</th></tr></thead><tbody>' +
       lista.map((x) => fila('pma-a-' + x.cod, 'pma.elegir:' + x.cod,
         '<td class="tbl__cell tbl__cell--strong pin-mtd-1">' + x.cod + '</td><td class="tbl__cell">' + esc(x.nom) + '</td><td class="tbl__cell tbl__cell--num">' + x.nro + '</td><td class="tbl__cell">' + x.cond + '</td>',
         v.a && v.a.cod === x.cod)).join('') +
-      '</tbody></table>' + (lista.length ? '' : '<div class="empty-state empty-state--sm">No se encontraron alumnos.</div>') + '</div>', 'pin-modal--wide');
+      '</tbody></table></div>' + (lista.length ? '' : '<div class="empty-state empty-state--sm">No se encontraron alumnos.</div>') + '</div>', 'pin-modal--wide');
   }
 
   function modalSeccion(v) {
     return modal('sec', 'Cambiar sección', 'Promoción: <strong>' + esc(PROMO) + '</strong>',
-      '<div class="pin-modal__body"><table class="tbl tbl--compact pin-mtbl"><thead><tr class="tbl__head"><th class="pin-mth-1">SECCIÓN</th><th class="pin-mth-a">AULA</th><th>HORARIO</th><th class="pin-mth-v">VACANTES</th></tr></thead><tbody>' +
+      '<div class="pin-modal__body"><div class="tbl-scroll"><table class="tbl tbl--compact pin-mtbl"><thead><tr class="tbl__head"><th class="pin-mth-1">SECCIÓN</th><th class="pin-mth-a">AULA</th><th>HORARIO</th><th class="pin-mth-v">VACANTES</th></tr></thead><tbody>' +
       SECCIONES.map((x) => fila('pma-s-' + x[0], 'pma.sec:' + x[0],
         '<td class="tbl__cell tbl__cell--strong pin-mtd-1">' + x[0] + '</td><td class="tbl__cell">' + x[1] + '</td><td class="tbl__cell">' + x[2] + '</td><td class="tbl__cell tbl__cell--num pin-td-r">' + x[5] + '</td>',
         v.sec[0] === x[0])).join('') +
-      '</tbody></table></div>', 'pin-modal--wide');
+      '</tbody></table></div></div>', 'pin-modal--wide');
   }
 
   function modalCuotas(v) {
@@ -300,8 +300,8 @@
     return modal('cuotas', 'Detalle de cuotas', esc(v.a.cod + ' — ' + v.a.nom) + (v.orden ? ' · Orden de pago <strong>' + esc(v.orden) + '</strong>' : ''),
       '<div class="pin-modal__body">' +
       (v.cronograma.length
-        ? '<table class="tbl tbl--compact pin-mtbl"><thead><tr class="tbl__head"><th class="pin-mth-1">CUOTA</th><th>CONCEPTO</th><th class="pin-mth-f">VENCIMIENTO</th><th class="pin-mth-v">MONTO</th><th class="pma-mth-e">ESTADO</th></tr></thead><tbody>' + filas +
-          '</tbody></table><p class="pin-note pma-total">Total: <strong>' + soles(v.total) + '</strong>' + (v.beca[2] ? ' · ' + esc(v.beca[1]) + ' (' + v.beca[2] + ' %)' : '') + '</p>'
+        ? '<div class="tbl-scroll"><table class="tbl tbl--compact pin-mtbl"><thead><tr class="tbl__head"><th class="pin-mth-1">CUOTA</th><th>CONCEPTO</th><th class="pin-mth-f">VENCIMIENTO</th><th class="pin-mth-v">MONTO</th><th class="pma-mth-e">ESTADO</th></tr></thead><tbody>' + filas +
+          '</tbody></table></div><p class="pin-note pma-total">Total: <strong>' + soles(v.total) + '</strong>' + (v.beca[2] ? ' · ' + esc(v.beca[1]) + ' (' + v.beca[2] + ' %)' : '') + '</p>'
         : '<div class="empty-state empty-state--sm">Elige el número de cuotas para generar el cronograma.</div>') +
       '</div>' +
       pie('Cerrar', pendiente ? '<button type="button" class="btn btn--primary" data-click="pma.pagar">' + App.icon('check', 16) + 'Registrar pago de la cuota 1</button>' : ''));
@@ -375,7 +375,7 @@
     const v = vm(s);
     return (
       '<div data-key="pre-mat-mejorada">' +
-      App.ui.crumbs(['Matrícula'], 'Pre Matrícula') +
+      App.ui.crumbs(['Inicio', 'Matrícula'], 'Pre Matrícula') +
       App.ui.pageHead('Pre Matrícula', 'Busca al alumno para consultar, ajustar cursos o secciones de su pre-matrícula y verificar el estado de su pago.') +
       datos(v) + detalle(s, v) +
       (s.pmaFOpen ? '<div class="chm-scrim" data-click="pma.fClose"></div>' : '') +

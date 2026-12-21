@@ -87,11 +87,11 @@
     const p = pagina(s);
     return (
       '<div class="aud" data-key="auditoria">' +
-      App.ui.crumbs([{ label: 'Malla', click: 'nav.back' }, 'Configuración'], 'Auditoría') +
+      App.ui.crumbs(['Inicio', 'Configuración'], 'Auditoría') +
       App.ui.pageHead('Auditoría', 'Registro de accesos y cambios realizados en la plataforma.', exportar(s)) +
-      '<div class="module-card usr-card">' + barra(s) + '<table class="tbl tbl--ancha"><thead><tr class="tbl__head"><th class="tbl-ck">' + maestra(s, p.rows) + '</th>' +
+      '<div class="module-card usr-card">' + barra(s) + '<div class="tbl-scroll"><table class="tbl tbl--ancha"><thead><tr class="tbl__head"><th class="tbl-ck">' + maestra(s, p.rows) + '</th>' +
       COLS.map((c) => '<th class="' + (c[2] || '') + '"' + (c[0] ? ' style="width:' + c[0] + '"' : '') + '>' + c[1] + '</th>').join('') +
-      '</tr></thead><tbody>' + p.rows.map((r) => row(s, r)).join('') + '</tbody></table>' +
+      '</tr></thead><tbody>' + p.rows.map((r) => row(s, r)).join('') + '</tbody></table></div>' +
       (p.rows.length ? '' : '<div class="empty-state">No se encontraron registros con los filtros aplicados.</div>') +
       App.Paginator.render(p.pager) +
       '</div></div>'

@@ -209,9 +209,10 @@
  * mismo filtro, desenfoque y velo). Cada archivo extiende hacia la izquierda la fachada original,
  * que es vertical; solo se define la foto y su encuadre.
  */
-[data-theme="idat"] { --zg-hero-img: url(../../assets/img/portada-idat.jpg); --zg-hero-size: 124% auto; --zg-hero-pos: right 32%; }
-[data-theme="ca"] { --zg-hero-img: url(../../assets/img/portada-corriente.jpg); --zg-hero-size: 124% auto; --zg-hero-pos: right 29%; }
-[data-theme="its"] { --zg-hero-img: url(../../assets/img/portada-its.jpg); --zg-hero-size: 124% auto; --zg-hero-pos: right 27%; }
+[data-theme="zegel"] { --zg-hero-img: url(../../assets/img/hero-zegel.jpg); --zg-hero-size: cover; --zg-hero-pos: center right; }
+[data-theme="idat"] { --zg-hero-img: url(../../assets/img/hero-idat.jpg); --zg-hero-size: cover; --zg-hero-pos: center right; }
+[data-theme="ca"] { --zg-hero-img: url(../../assets/img/hero-corriente.jpg); --zg-hero-size: cover; --zg-hero-pos: center right; }
+[data-theme="its"] { --zg-hero-img: url(../../assets/img/hero-its.jpg); --zg-hero-size: cover; --zg-hero-pos: center right; }
 
 /* Modo «Colores sólidos» */
 [data-theme="inlearning"][data-flat="1"]{--zg-primary:var(--color-inlearning-orange-500);--zg-primary-h:var(--color-inlearning-orange-400);--zg-glow:transparent;--zg-shade:transparent}

@@ -6,10 +6,10 @@
  * En Angular: PreInscripcionMejoradaComponent.
  *
  * Flujo: «…» Interesado → «…» Promoción (Búsqueda de promociones) → «…» Sección (rellena fechas y horario)
- *        → pestañas Cursos Preinscritos / Pagante / Descuentos disponibles → Grabar → confirmación con
+ *        → pestañas Cursos Preinscritos / Pagante · «…» Descuento abre «Descuentos disponibles» → Grabar → confirmación con
  *        resumen → «Sí» graba, muestra el aviso y rellena el No. de Matrícula. Nuevo limpia todo.
  *
- * Estado: pinInt, pinProm, pinSec, pinModal ('int' | 'prom' | 'sec'), pinQ, pinPF { sede, div, prog, per, ciclo, q },
+ * Estado: pinInt, pinProm, pinSec, pinModal ('int' | 'prom' | 'sec' | 'desc'), pinQ, pinDescTmp (selección en el modal), pinPF { sede, div, prog, per, ciclo, q },
  *         pinTab, pinOff { [curso]: true }, pinDesc { [id]: true }, pinConfirm, pinAviso, pinNro, pinSeq,
  *         pinServ, pinConv, pinEmp, pinDescOn, pinCond, pinCuotas, pinSep, pinPre.
  */
@@ -69,6 +69,8 @@
     ['pronto', 'Descuento pronto pago', 'Pago completo antes del inicio de clases.', 5],
     ['convenio', 'Convenio empresarial', 'Alumno derivado por una empresa con convenio vigente.', 10],
     ['hermanos', 'Descuento por hermanos', 'Hermano matriculado en el periodo vigente.', 8],
+    ['excelencia', 'Beca por excelencia académica', 'Primer puesto del colegio de procedencia.', 15],
+    ['egresado', 'Descuento egresado', 'Egresado de un programa de la institución.', 7],
   ];
   const NRO_INICIAL = 19008097;
   const SERVICIOS = ['PRODUCT', 'SERVICE'];
@@ -173,7 +175,7 @@
   }
 
   function tabs(v) {
-    const t = [['cursos', 'Cursos Preinscritos', v.sec ? v.marcados.length : null], ['pagante', 'Pagante', null], ['desc', 'Descuentos disponibles', DESCUENTOS.length]];
+    const t = [['cursos', 'Cursos Preinscritos', v.sec ? v.marcados.length : null], ['pagante', 'Pagante', null]];
     return (
       '<div class="tabs pin-tabs" role="tablist" aria-label="Detalle de la pre-matrícula">' +
       t.map(([id, label, n]) => {
@@ -192,7 +194,7 @@
     if (!v.sec) return vacio('Elige el interesado, la promoción y la sección para ver los cursos del primer ciclo.');
     const todos = v.marcados.length === v.cursos.length;
     return (
-      '<div class="pin-tblwrap"><table class="tbl tbl--compact pin-tbl"><thead><tr class="tbl__head">' +
+      '<div class="pin-tblwrap"><div class="tbl-scroll"><table class="tbl tbl--compact pin-tbl"><thead><tr class="tbl__head">' +
       '<th class="pin-th-ck">' + App.ui.ckBtn(todos, { label: 'Marcar todos los cursos', click: 'pin.todos', disabled: v.grabado }) + '</th>' +
       '<th class="pin-th-cod">CÓDIGO</th><th>CURSO</th><th class="pin-th-cr">CRÉDITOS</th><th class="pin-th-ci">CICLO</th></tr></thead><tbody>' +
       v.cursos.map((c) => {
@@ -204,7 +206,7 @@
           '<td class="tbl__cell tbl__cell--num pin-td-r">' + c[2] + '</td><td class="tbl__cell pin-td-ci">I</td></tr>'
         );
       }).join('') +
-      '</tbody></table></div>' +
+      '</tbody></table></div></div>' +
       '<p class="pin-note">' + v.marcados.length + ' de ' + v.cursos.length + ' cursos preinscritos · ' + v.marcados.reduce((a, c) => a + c[2], 0) + ' créditos</p>'
     );
   }
@@ -228,13 +230,18 @@
     );
   }
 
-  function descuentos(v) {
+  /** Lista del modal «Descuentos disponibles»: marca sobre la selección temporal (pinDescTmp). */
+  function descuentos(s, v) {
+    const tmp = s.pinDescTmp || {};
+    const q = norm(s.pinQ);
+    const lista = q ? DESCUENTOS.filter((d) => norm(d[1] + ' ' + d[2]).includes(q)) : DESCUENTOS;
+    if (!lista.length) return '<div class="empty-state empty-state--sm">No se encontraron descuentos.</div>';
     return (
-      '<div class="pin-descs">' +
-      DESCUENTOS.map((d) => {
-        const on = !!v.desc[d[0]];
+      '<div class="pin-descs pin-descs--modal">' +
+      lista.map((d) => {
+        const on = !!tmp[d[0]];
         return (
-          '<button type="button" role="checkbox" aria-checked="' + on + '" class="' + App.cx('pin-desc', on && 'is-on') + '"' + (v.grabado ? ' disabled' : ' data-click="pin.desc:' + d[0] + '"') + '>' +
+          '<button type="button" role="checkbox" aria-checked="' + on + '" class="' + App.cx('pin-desc', on && 'is-on') + '"' + (v.grabado ? ' disabled' : ' data-key="pin-d-' + d[0] + '" data-click="pin.desc:' + d[0] + '"') + '>' +
           App.ui.ck(on) + '<span class="pin-desc__txt"><strong>' + esc(d[1]) + '</strong><span>' + esc(d[2]) + '</span></span>' +
           '<span class="pin-desc__pct">' + d[3] + ' %</span></button>'
         );
@@ -243,7 +250,7 @@
   }
 
   function detalle(v) {
-    const body = v.tab === 'pagante' ? pagante(v) : v.tab === 'desc' ? descuentos(v) : cursos(v);
+    const body = v.tab === 'pagante' ? pagante(v) : cursos(v);
     return (
       '<section class="module-card pin-card pin-card--main" aria-label="Detalle">' +
       '<div class="pin-tabsbar">' + tabs(v) + '</div>' +
@@ -273,11 +280,11 @@
     const lista = q ? INTERESADOS.filter((x) => norm(x.cod + ' ' + x.nom + ' ' + x.dni).includes(q)) : INTERESADOS;
     return modal('int', 'Buscar interesado', 'Postulantes registrados previamente.',
       '<div class="pin-modal__search">' + buscar('pin-q', s.pinQ, 'Código, apellidos y nombres o DNI', 'pin.q') + '</div>' +
-      '<div class="pin-modal__body"><table class="tbl tbl--compact pin-mtbl"><thead><tr class="tbl__head"><th class="pin-mth-1">CÓDIGO</th><th>APELLIDOS Y NOMBRES</th><th class="pin-mth-2">DNI</th></tr></thead><tbody>' +
+      '<div class="pin-modal__body"><div class="tbl-scroll"><table class="tbl tbl--compact pin-mtbl"><thead><tr class="tbl__head"><th class="pin-mth-1">CÓDIGO</th><th>APELLIDOS Y NOMBRES</th><th class="pin-mth-2">DNI</th></tr></thead><tbody>' +
       lista.map((x) => fila('pin-i-' + x.cod, 'pin.elegirInt:' + x.cod,
         '<td class="tbl__cell tbl__cell--strong pin-mtd-1">' + x.cod + '</td><td class="tbl__cell">' + esc(x.nom) + '</td><td class="tbl__cell tbl__cell--num">' + x.dni + '</td>',
         v.int && v.int.cod === x.cod)).join('') +
-      '</tbody></table>' + (lista.length ? '' : '<div class="empty-state empty-state--sm">No se encontraron interesados.</div>') + '</div>');
+      '</tbody></table></div>' + (lista.length ? '' : '<div class="empty-state empty-state--sm">No se encontraron interesados.</div>') + '</div>');
   }
 
   function modalPromocion(s, v) {
@@ -290,21 +297,30 @@
       '<div class="pin-pf">' + sel('sede', 'Sede', f.sede, SEDES) + sel('div', 'División', f.div, DIVISIONES) + sel('prog', 'Programa', f.prog, PROGRAMAS) +
       sel('per', 'Periodo', f.per, PERIODOS) + sel('ciclo', 'Ciclo', f.ciclo, CICLOS) +
       '<label class="field pin-pf__q">Texto de búsqueda' + buscar('pin-pf-q', f.q, 'Código o nombre de la promoción', 'pin.pfq') + '</label></div>' +
-      '<div class="pin-modal__body"><table class="tbl tbl--compact pin-mtbl"><thead><tr class="tbl__head"><th class="pin-mth-p">PROMOCIÓN</th><th>CARRERA</th><th class="pin-mth-2">PERIODO</th></tr></thead><tbody>' +
+      '<div class="pin-modal__body"><div class="tbl-scroll"><table class="tbl tbl--compact pin-mtbl"><thead><tr class="tbl__head"><th class="pin-mth-p">PROMOCIÓN</th><th>CARRERA</th><th class="pin-mth-2">PERIODO</th></tr></thead><tbody>' +
       lista.map((p) => fila('pin-p-' + p.n, 'pin.elegirProm:' + p.n,
         '<td class="tbl__cell tbl__cell--strong pin-mtd-1">' + esc(p.id) + '</td><td class="tbl__cell" title="' + esc(p.nombre) + '">' + esc(p.nombre) + '</td><td class="tbl__cell">' + esc(p.per) + '</td>',
         v.prom && v.prom.key === p.key)).join('') +
-      '</tbody></table>' + (lista.length ? '' : '<div class="empty-state empty-state--sm">No hay promociones con estos filtros.</div>') + '</div>', 'pin-modal--wide');
+      '</tbody></table></div>' + (lista.length ? '' : '<div class="empty-state empty-state--sm">No hay promociones con estos filtros.</div>') + '</div>', 'pin-modal--wide');
   }
 
   function modalSeccion(s, v) {
     return modal('sec', 'Seleccionar sección', 'Promoción: <strong>' + esc(promLabel(v.prom)) + '</strong>',
-      '<div class="pin-modal__body"><table class="tbl tbl--compact pin-mtbl"><thead><tr class="tbl__head"><th class="pin-mth-1">SECCIÓN</th><th class="pin-mth-a">AULA</th><th>HORARIO</th><th class="pin-mth-f">INICIO</th><th class="pin-mth-v">VACANTES</th></tr></thead><tbody>' +
+      '<div class="pin-modal__body"><div class="tbl-scroll"><table class="tbl tbl--compact pin-mtbl"><thead><tr class="tbl__head"><th class="pin-mth-1">SECCIÓN</th><th class="pin-mth-a">AULA</th><th>HORARIO</th><th class="pin-mth-f">INICIO</th><th class="pin-mth-v">VACANTES</th></tr></thead><tbody>' +
       v.prom.secciones.map((x) => fila('pin-s-' + x[0], 'pin.elegirSec:' + x[0],
         '<td class="tbl__cell tbl__cell--strong pin-mtd-1">' + x[0] + '</td><td class="tbl__cell">' + x[1] + '</td><td class="tbl__cell">' + x[2] + '</td>' +
         '<td class="tbl__cell tbl__cell--num">' + x[3] + '</td><td class="tbl__cell tbl__cell--num pin-td-r">' + x[5] + '</td>',
         v.sec && v.sec[0] === x[0])).join('') +
-      '</tbody></table></div>', 'pin-modal--wide');
+      '</tbody></table></div></div>', 'pin-modal--wide');
+  }
+
+  function modalDescuentos(s, v) {
+    return modal('desc', 'Descuentos disponibles', 'Elige uno o más descuentos para la pre-matrícula.',
+      '<div class="pin-modal__search">' + buscar('pin-dq', s.pinQ, 'Buscar descuento', 'pin.q') + '</div>' +
+      '<div class="pin-modal__body">' + descuentos(s, v) + '</div>' +
+      '<div class="modal__foot">' +
+      '<button type="button" class="btn btn--secondary" data-click="pin.cerrar">Cancelar</button>' +
+      '<button type="button" class="btn btn--primary" data-click="pin.aplicarDesc">Aplicar descuento</button></div>');
   }
 
   function confirmacion(v) {
@@ -339,6 +355,7 @@
     if (s.pinModal === 'int') return modalInteresado(s, v);
     if (s.pinModal === 'prom' && v.int) return modalPromocion(s, v);
     if (s.pinModal === 'sec' && v.prom) return modalSeccion(s, v);
+    if (s.pinModal === 'desc') return modalDescuentos(s, v);
     return '';
   }
 
@@ -346,8 +363,8 @@
     const v = vm(s);
     return (
       '<div data-key="pre-inscripcion-mejorada">' +
-      App.ui.crumbs(['Matrícula'], 'PreInscripción - Alumnos Nuevos') +
-      App.ui.pageHead('Pre-matrícula / Alumnos nuevos', 'Registro de pre-matrícula para alumnos ingresantes mediante selección de interesado, promoción, sección y condiciones de pago.') +
+      App.ui.crumbs(['Inicio', 'Matrícula'], 'Pre Inscripción / Alumnos Nuevos') +
+      App.ui.pageHead('Pre Inscripción / Alumnos Nuevos', 'Registro de pre-matrícula para alumnos ingresantes mediante selección de interesado, promoción, sección y condiciones de pago.') +
       datos(v) + detalle(v) + ventanas(s, v) +
       '</div>'
     );
@@ -366,12 +383,17 @@
     'pin.tog': (ctx) => store().set({ [ctx.arg]: !store().get()[ctx.arg] }),
     // Convenio habilita Empresa; al desmarcarlo se quita la empresa.
     'pin.conv': () => { const on = !store().get().pinConv; store().set(on ? { pinConv: true } : { pinConv: false, pinEmp: '' }); },
-    // Descuento habilita su «…», que lleva a la pestaña Descuentos disponibles.
+    // Descuento habilita su «…», que abre el modal «Descuentos disponibles».
     'pin.descOn': () => {
       const on = !store().get().pinDescOn;
-      store().set(on ? { pinDescOn: true, pinTab: 'desc' } : { pinDescOn: false, pinDesc: {} });
+      if (on) { store().set({ pinDescOn: true }); App.actions.run('pin.verDesc'); }
+      else store().set({ pinDescOn: false, pinDesc: {} });
     },
-    'pin.verDesc': () => store().set({ pinTab: 'desc' }),
+    'pin.verDesc': () => {
+      store().set((st) => ({ pinModal: 'desc', pinQ: '', pinDescTmp: Object.assign({}, st.pinDesc) }));
+      enfocar('#pin-dq');
+    },
+    'pin.aplicarDesc': () => store().set((st) => ({ pinDesc: Object.assign({}, st.pinDescTmp), pinModal: null })),
     'pin.abrir': (ctx) => {
       store().set({ pinModal: ctx.arg, pinQ: '' });
       enfocar(ctx.arg === 'int' ? '#pin-q' : ctx.arg === 'prom' ? '#pin-pf-q' : '.pin-modal .tbl__row');
@@ -402,9 +424,9 @@
       store().set({ pinOff: off });
     },
     'pin.desc': (ctx) => {
-      const d = Object.assign({}, store().get().pinDesc);
+      const d = Object.assign({}, store().get().pinDescTmp);
       d[ctx.arg] = !d[ctx.arg];
-      store().set({ pinDesc: d });
+      store().set({ pinDescTmp: d });
     },
     'pin.grabar': () => {
       const v = vm(store().get());

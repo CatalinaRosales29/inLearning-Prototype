@@ -1,5 +1,5 @@
 /**
- * Modal «Nuevo / Editar rol»: datos básicos, alcance de instituciones y permisos
+ * Modal «Nuevo / Editar rol»: datos básicos y permisos (el alcance por institución se asigna en Usuarios)
  * en acordeones por módulo (cada uno despliega sus submódulos y acciones).
  * En los roles del sistema solo se puede cambiar la descripción.
  * En Angular: RolFormComponent (diálogo) con un FormGroup y validadores.
@@ -15,7 +15,6 @@
   const D = () => App.data.roles;
   const MAX_DESC = 60; // la descripción ocupa una sola línea en la tabla
 
-  const instNombre = (id) => App.data.instituciones.short[id] || id;
   /** Permisos activos de una lista de submódulos ([id, etiqueta]). */
   const contarMods = (permisos, mods) => mods.reduce((n, m) => n + (permisos[m[0]] || '').length, 0);
   const totalMods = (mods) => mods.length * D().TODAS.length;
@@ -43,13 +42,12 @@
     const norm = App.format.norm;
     const limpio = (t) => t.trim().replace(/\s+/g, ' ');
     const f = Object.assign({}, s.rForm, { nombre: limpio(s.rForm.nombre), desc: limpio(s.rForm.desc) });
-    // Se guardan en el orden del catálogo, no en el orden en que se marcaron.
-    f.insts = D().INSTITUCIONES.filter((i) => f.insts.includes(i));
+    // El alcance por institución se asigna a cada usuario (modal de Usuarios); el rol no lo limita.
+    f.insts = D().INSTITUCIONES.slice();
     const err = {};
     if (!f.nombre) err.nombre = 'Ingresa el nombre del rol.';
     else if (s.roles.some((r) => r.id !== f.id && norm(r.nombre) === norm(f.nombre))) err.nombre = 'Ya existe un rol con este nombre.';
     if (!f.desc) err.desc = 'Describe el alcance del rol.';
-    if (!f.sistema && !f.insts.length) err.insts = 'Selecciona al menos una institución.';
     if (!App.roles.contar(f.permisos)) err.permisos = 'Selecciona al menos un permiso.';
     if (Object.keys(err).length) {
       store().set({ rErr: err });
@@ -76,33 +74,6 @@
     return '<label class="field">' + label +
       '<input id="rol-f-' + key + '" type="text" autocomplete="off" maxlength="' + max + '" class="' + App.cx('input rol-input', s.rErr[key] && 'is-error') + '" value="' + esc(s.rForm[key]) + '" placeholder="' + ph + '"' +
       (disabled ? ' disabled' : '') + (s.rErr[key] ? ' aria-invalid="true" aria-describedby="rol-e-' + key + '"' : '') + ' data-input="rolForm.field:' + key + '">' + error(s, key) + '</label>';
-  }
-
-  /* ---------- Alcance de instituciones ---------- */
-
-  function alcance(s) {
-    const sel = s.rForm.insts;
-    const todas = D().INSTITUCIONES;
-    const n = todas.filter((i) => sel.includes(i)).length;
-    const mixto = n > 0 && n < todas.length;
-    const chip = (id) => {
-      const on = sel.includes(id);
-      return '<button type="button" class="' + App.cx('rol-inst', on && 'is-on') + '" role="checkbox" aria-checked="' + on + '" data-click="rolForm.inst:' + id + '">' +
-        '<span class="rol-inst__ck" aria-hidden="true">' + (on ? App.icon('check', 11, { sw: 3.2 }) : '') + '</span>' +
-        '<span class="rol-inst__name">' + esc(instNombre(id)) + '</span></button>';
-    };
-    return (
-      '<section class="' + App.cx('rol-box', s.rErr.insts && 'is-error') + '" role="group" aria-labelledby="rol-alc-title" aria-describedby="rol-alc-sub">' +
-      '<div class="rol-box__head"><div class="rol-box__text">' +
-      '<span id="rol-alc-title" class="rol-box__title">Alcance de Instituciones</span>' +
-      '<span id="rol-alc-sub" class="rol-box__sub">Selecciona las escuelas donde este rol tendrá acceso operativo</span></div>' +
-      '<button type="button" class="check-toggle rol-all" role="checkbox" aria-checked="' + (mixto ? 'mixed' : n === todas.length) + '" data-click="rolForm.instTodas">' +
-      (mixto ? '<span class="ck is-on" aria-hidden="true"><span class="rol-all__dash"></span></span>' : App.ui.ck(n === todas.length)) +
-      '<span>Todas (' + todas.length + ')</span></button></div>' +
-      '<div class="rol-insts">' + todas.map(chip).join('') + '</div>' +
-      error(s, 'insts') +
-      '</section>'
-    );
   }
 
   /* ---------- Permisos: acordeones por módulo ---------- */
@@ -178,7 +149,7 @@
       '</div>' +
       (f.sistema
         ? '<div class="rol-note" role="note">' + App.icon('lock', 18) + '<span>Es un rol protegido del sistema: conserva todos los permisos en todas las instituciones y siempre está activo. Solo puedes cambiar su descripción.</span></div>'
-        : alcance(s) + permisosPanel(s)) +
+        : permisosPanel(s)) +
       '</div><div class="modal__foot">' +
       '<button type="button" class="btn btn--secondary" data-click="rolForm.close">Cancelar</button>' +
       '<button type="button" class="btn btn--primary" data-click="rolForm.save">' + (f.id ? 'Guardar cambios' : 'Crear rol') + '</button>' +
@@ -191,7 +162,6 @@
   const permisos = () => store().get().rForm.permisos;
   const setPermisos = (p) => patch('permisos', p);
   const setModulo = (id, p) => setPermisos(Object.assign({}, permisos(), { [id]: p }));
-  const insts = () => store().get().rForm.insts;
 
   App.actions.register({
     'rol.new': () => open(null),
@@ -199,16 +169,6 @@
     'rolForm.close': () => store().set({ rForm: null }),
     'rolForm.save': save,
     'rolForm.field': (ctx) => patch(ctx.arg, ctx.value),
-
-    // Alcance: una institución o todas.
-    'rolForm.inst': (ctx) => {
-      const sel = insts();
-      patch('insts', sel.includes(ctx.arg) ? sel.filter((i) => i !== ctx.arg) : sel.concat(ctx.arg));
-    },
-    'rolForm.instTodas': () => {
-      const todas = D().INSTITUCIONES;
-      patch('insts', todas.every((i) => insts().includes(i)) ? [] : todas.slice());
-    },
 
     // Acordeones: varios pueden estar abiertos; lo marcado se conserva aunque se plieguen.
     'rolForm.acc': (ctx) => {

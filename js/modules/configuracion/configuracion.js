@@ -47,7 +47,7 @@
     const V = App.data.permisos.VARIANTS;
     return (
       App.ui.crumbs(['Inicio', 'Configuración'], 'Formularios') +
-      App.ui.pageHead('Configuración', 'Preferencias de los formularios. Los cambios se guardan en este navegador.') +
+      App.ui.pageHead('Formularios', 'Preferencias de los formularios. Los cambios se guardan en este navegador.') +
       App.vistaModo.selector(s) +
       App.loginDiseno.selector(s) +
       PREFS.map((p) => prefCard(s, p)).join('') +

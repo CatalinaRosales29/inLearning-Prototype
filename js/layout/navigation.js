@@ -72,7 +72,8 @@
         { id: 'hors', mod: 'prog', group: 'Programación', label: 'Horarios', active: nv('hors'), white: false },
       ])
       .concat(planas(App.data.progSubmodulos, 'prog', nv))
-      .filter((i) => App.access.canTab(MOD_TAB[i.mod]));
+      // Módulo permitido y, si la opción figura en la matriz de permisos, con «Ver».
+      .filter((i) => App.access.canTab(MOD_TAB[i.mod]) && App.access.canItem(i.id));
     const q = App.format.norm(s.navQ || '');
     const cur = isMat ? 'mat' : isConf ? 'conf' : isInt ? 'int' : isDesc ? 'desc' : 'prog';
     if (!q) return all.filter((i) => i.mod === cur);
@@ -121,7 +122,25 @@
         here: s.tab === 'Programación' && progSubOf(s.view) === g,
         kids: g.items.map(([id, label]) => [label, id, nv(id)]),
       }))
-    ).filter((g) => App.access.canTab(g.tab));
+    )
+      // Opciones sin «Ver» fuera del menú; un grupo sin opciones tampoco se muestra.
+      .filter((g) => App.access.canTab(g.tab))
+      .map((g) => Object.assign({}, g, { kids: g.kids.filter((k) => App.access.canItem(k[1])) }))
+      .filter((g) => g.id === 'home' || g.kids.length);
+  }
+
+  /**
+   * Ruta del menú lateral para el breadcrumb: «Inicio › módulo › [grupo] › opción».
+   * El grupo se agrega solo cuando difiere del módulo (Consultas, Reportes, Beneficios…).
+   * label es el texto exacto de la opción en el menú (último elemento del breadcrumb y título H1).
+   */
+  function ruta(s) {
+    if (s.tab === 'Dashboard') return { path: ['Inicio'], label: 'Dashboard', modulo: 'Inicio' };
+    if (s.tab === 'Configuración') return { path: ['Inicio', 'Configuración'], label: 'Formularios', modulo: 'Configuración' };
+    const g = groups(s).find((x) => x.kids.some((k) => k[2]));
+    if (!g) return { path: ['Inicio'], label: s.tab, modulo: s.tab };
+    const path = ['Inicio', g.tab].concat(g.label !== g.tab ? [g.label] : []);
+    return { path: path, label: g.kids.find((k) => k[2])[0], modulo: g.label };
   }
 
   /** true si el sistema está dentro del selector de institución. */
@@ -152,7 +171,16 @@
   const closeMenus = { notifOpen: false, userOpen: false, navOpen: false };
 
   App.actions.register({
-    'nav.tab': (ctx) => store().set({ tab: ctx.arg, navOpen: false }),
+    // Si la opción recordada del módulo no está permitida, se abre la primera que sí lo está.
+    'nav.tab': (ctx) => {
+      const s = store().get();
+      const patch = { tab: ctx.arg, navOpen: false };
+      if (!App.access.permitido(Object.assign({}, s, patch))) {
+        const g = groups(s).find((x) => x.tab === ctx.arg && x.kids.length);
+        if (g) Object.assign(patch, itemPatch(g.kids[0][1]));
+      }
+      store().set(patch);
+    },
     'nav.item': (ctx) => {
       const patch = Object.assign(itemPatch(ctx.arg), { tip: null, navOpen: false });
       // Sin grupo (buscador o enlaces): undefined despliega el grupo de la opción abierta.
@@ -186,5 +214,5 @@
     },
   });
 
-  App.nav = { tabs, logout, RAIL_ICON, SECCIONES, subOf, descSubOf, progSubOf, descItem, itemPatch, navList, groups, intItem, backToMalla };
+  App.nav = { tabs, logout, RAIL_ICON, SECCIONES, subOf, descSubOf, progSubOf, descItem, itemPatch, navList, groups, ruta, intItem, backToMalla };
 })();

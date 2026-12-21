@@ -28,9 +28,11 @@
 .usr-name__text { font: var(--text-md-bold); letter-spacing: var(--letter-spacing-text-md); }
 
 /* Modal */
-.usr-modal { width: 560px; max-height: 100%; overflow: auto; }
-.usr-modal__body { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; gap: var(--spacing-md); padding: var(--spacing-big) var(--spacing-x-big); }
-.usr-modal__apps { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--spacing-x-sm); }
+.usr-modal { width: 680px; max-height: 100%; display: flex; flex-direction: column; overflow: hidden; --rol-on: #FF5500; --rol-on-bg: #FFF7ED; --rol-on-ink: var(--color-inlearning-orange-700); }
+.usr-modal__body { flex: 1; min-height: 0; overflow-y: auto; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; gap: var(--spacing-md); padding: var(--spacing-big) var(--spacing-x-big); }
+/* Alcance de Instituciones (estilos del bloque en roles.css): ocupa las dos columnas */
+.usr-alcance { grid-column: 1 / -1; }
+.usr-alcance .ck.is-on { border-color: var(--rol-on); background: var(--rol-on); }
 
 /* ---------- Responsive ---------- */
 @media (max-width: 767px) {
@@ -43,8 +45,19 @@
   .usr-search { width: auto; }
   .usr-filter--rol { grid-column: 1 / -1; grid-row: 2; }
   .usr-filters .btn { grid-column: 1 / -1; }
-  .usr-modal { display: flex; flex-direction: column; overflow: hidden; }
   .usr-modal__body { flex: 1; min-height: 0; overflow-y: auto; align-content: start; grid-template-columns: minmax(0, 1fr); padding: var(--spacing-md); }
-  .usr-modal__apps { grid-template-columns: minmax(0, 1fr); }
   .usr-modal .modal__foot { border-top: 1px solid var(--zg-soft); }
 }
+
+/* Contraseña con botón de mostrar/ocultar (mismo patrón que el login) */
+.usr-pass { position: relative; display: block; }
+.usr-pass__input { padding-right: 48px; }
+.usr-pass__eye {
+  position: absolute; right: 4px; top: 50%; transform: translateY(-50%);
+  width: 34px; height: 34px; display: flex; align-items: center; justify-content: center;
+  border: none; border-radius: 6px; background: transparent; color: var(--color-gray-500); cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+.usr-pass__eye:hover { background: var(--color-gray-100); color: var(--color-gray-900); }
+.usr-pass__eye:focus-visible { outline: 1px solid var(--zg-accent); outline-offset: 0; }
+.usr-hint { font: var(--text-sm-regular); letter-spacing: var(--letter-spacing-text-sm); color: var(--color-gray-500); }
