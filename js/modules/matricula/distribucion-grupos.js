@@ -154,7 +154,7 @@
   function controles(v) {
     const listo = !!(v.o.grupo && v.d.grupo);
     const btn = (lado, cls, icon, label) =>
-      '<button type="button" class="btn ' + cls + ' dg-move" title="' + label + '" aria-label="' + label + '" data-click="dg.move:' + lado + '"' +
+      '<button type="button" class="btn btn--medium ' + cls + ' dg-move" title="' + label + '" aria-label="' + label + '" data-click="dg.move:' + lado + '"' +
       (listo && v[lado].sel.length ? '' : ' disabled') + '>' + App.icon(icon, 18) + '</button>';
     return (
       '<div class="dg-ctrl" data-key="dg-ctrl">' +

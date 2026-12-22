@@ -26,3 +26,44 @@
   --spacing-xx-lg:            64px; /* 16 */
   --spacing-xxx-lg:           80px; /* 20 */
 }
+
+/* ==========================================================================
+   BORDER RADIUS · escala oficial de radios del Design System
+   --------------------------------------------------------------------------
+   border-radius usa solo estos tokens. Un valor fuera de la escala se ajusta
+   al token más cercano (p. ej. 12px, 14px o 16px → var(--border-radius-xl)).
+   Excepciones que no son de la escala: 0 (sin radio) y 50 % (círculos perfectos).
+   ========================================================================== */
+
+:root {
+  --border-radius-xs:         2px;
+  --border-radius-sm:         4px;
+  --border-radius-md:         6px;
+  --border-radius-lg:         8px;
+  --border-radius-xl:         10px;
+  --border-round:             500px; /* píldora: extremos totalmente redondos */
+}
+
+/* ==========================================================================
+   PADDING · escala de padding (× 4px)
+   ========================================================================== */
+
+:root {
+  --padding-1:    4px;
+  --padding-2:    8px;
+  --padding-3:    12px;
+  --padding-4:    16px;
+  --padding-5:    20px;
+  --padding-6:    24px;
+  --padding-7:    28px;
+  --padding-8:    32px;
+  --padding-9:    36px;
+  --padding-10:   40px;
+  --padding-11:   44px;
+  --padding-12:   48px;
+  --padding-13:   52px;
+  --padding-14:   56px;
+  --padding-15:   60px;
+  --padding-16:   64px;
+  --padding-25:   100px;
+}

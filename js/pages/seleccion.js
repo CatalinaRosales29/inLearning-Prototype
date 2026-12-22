@@ -16,8 +16,13 @@
   }
   App.access.vigilarSesion();
   // Si se edita el rol o la cuenta en otra pestaña, se vuelven a calcular instituciones y accesos.
+  // El evento también llega cuando guarda el sistema abierto en el iframe (Configuración › Usuarios
+  // o Roles): mientras esté abierto no se recarga (lo sacaría de su vista); se recarga al volver.
+  let recargarAlVolver = false;
   window.addEventListener('storage', (e) => {
-    if (e.key === App.db.KEYS.roles || e.key === App.db.KEYS.usuarios) window.location.reload();
+    if (e.key !== App.db.KEYS.roles && e.key !== App.db.KEYS.usuarios) return;
+    if (phase === 'select') window.location.reload();
+    else recargarAlVolver = true;
   });
   const $ = (id) => document.getElementById(id);
   const root = $('sel-root');
@@ -122,6 +127,8 @@
   }
 
   function back() {
+    // Roles o usuarios cambiaron mientras el sistema estaba abierto: se recalculan las tarjetas.
+    if (recargarAlVolver) return window.location.reload();
     clearTimeout(doneT);
     anims.forEach((a) => a.cancel());
     anims = [];

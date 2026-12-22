@@ -9,21 +9,21 @@
 .che-ro:disabled { height: 44px; background: var(--color-gray-100); border-color: var(--zg-line); color: var(--zg-ink2); -webkit-text-fill-color: var(--zg-ink2); opacity: 1; cursor: default; }
 
 /* Tarjeta 1: alumno */
-.che-alu { display: grid; grid-template-columns: minmax(220px, 300px) minmax(0, 1fr); gap: var(--spacing-md); padding: var(--spacing-x-big); }
+.che-alu { display: grid; grid-template-columns: minmax(220px, 300px) minmax(0, 1fr); gap: var(--spacing-md); padding: var(--padding-6); }
 .che-cod { display: flex; gap: var(--spacing-x-sm); }
 .che-cod .input { flex: 1; min-width: 0; }
 .che-sq { width: 44px; height: 44px; padding: 0; flex-shrink: 0; justify-content: center; }
 
 /* Encabezado de sección dentro de una tarjeta */
-.che-head { display: flex; align-items: center; justify-content: space-between; gap: var(--spacing-md); padding: var(--spacing-big) var(--spacing-x-big) 0; }
-.che-head--cursos { padding: var(--spacing-big) var(--spacing-x-big) var(--spacing-md); border-top: 1px solid var(--zg-soft); }
+.che-head { display: flex; align-items: center; justify-content: space-between; gap: var(--spacing-md); padding: var(--padding-5) var(--padding-6) 0; }
+.che-head--cursos { padding: var(--padding-5) var(--padding-6) var(--padding-4); border-top: 1px solid var(--zg-soft); }
 .che-title { font: var(--text-h5-bold); letter-spacing: var(--letter-spacing-h5); color: var(--zg-title); }
 
 /* Tarjeta 2: última matrícula (2 × 3) */
-.che-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--spacing-md); padding: var(--spacing-md) var(--spacing-x-big) var(--spacing-x-big); }
+.che-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--spacing-md); padding: var(--padding-4) var(--padding-6) var(--padding-6); }
 
 /* Tarjeta 3: destino, acción y cursos */
-.che-dest { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--spacing-md); padding: var(--spacing-x-big); align-items: start; }
+.che-dest { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--spacing-md); padding: var(--padding-6); align-items: start; }
 .che-act { display: flex; flex-direction: column; align-items: flex-start; gap: var(--spacing-sm); }
 .che-prom { font: var(--text-md-regular); letter-spacing: var(--letter-spacing-text-md); color: var(--zg-muted); }
 .che-prom strong { color: var(--zg-ink); font-weight: var(--font-weight-semibold); }
@@ -32,21 +32,21 @@
 .che-pre__ck:disabled { opacity: 0.5; cursor: not-allowed; }
 .che-pre__ck:focus-visible { outline: 1px solid var(--zg-accent); outline-offset: 2px; }
 
-.che-tbl th.che-th-cod, .che-tbl .che-td-cod { width: 200px; padding-left: var(--spacing-x-big); }
-.che-empty { display: flex; flex-direction: column; align-items: center; gap: var(--spacing-x-sm); padding: var(--spacing-xx-lg) var(--spacing-x-big); text-align: center; color: var(--zg-muted); font: var(--text-md-regular); letter-spacing: var(--letter-spacing-text-md); }
+.che-tbl th.che-th-cod, .che-tbl .che-td-cod { width: 200px; padding-left: var(--padding-6); }
+.che-empty { display: flex; flex-direction: column; align-items: center; gap: var(--spacing-x-sm); padding: var(--padding-16) var(--padding-6); text-align: center; color: var(--zg-muted); font: var(--text-md-regular); letter-spacing: var(--letter-spacing-text-md); }
 .che-empty svg { fill: var(--color-gray-400); }
 .che-foot { justify-content: flex-start; }
 
 /* Buscador de alumnos */
 .che-bus { width: 720px; max-height: 100%; display: flex; flex-direction: column; overflow: hidden; }
 .che-bus__titles { display: flex; flex-direction: column; gap: 2px; }
-.che-bus__search { padding: var(--spacing-md) var(--spacing-x-big); }
-.che-bus__body { overflow-y: auto; max-height: 420px; padding-bottom: var(--spacing-sm); }
-.che-bus__tbl th.che-th-cod, .che-bus__tbl .che-td-cod { width: 150px; padding-left: var(--spacing-x-big); }
+.che-bus__search { padding: var(--padding-4) var(--padding-6); }
+.che-bus__body { overflow-y: auto; max-height: 420px; padding-bottom: var(--padding-3); }
+.che-bus__tbl th.che-th-cod, .che-bus__tbl .che-td-cod { width: 150px; padding-left: var(--padding-6); }
 .che-bus__tbl th.che-th-prod { width: 34%; }
 .che-per { width: 640px; }
 .che-bus__tbl .tbl__row.is-on { background: var(--zg-tint); }
-.che-bus__tbl .tbl__cell { padding-right: var(--spacing-md); }
+.che-bus__tbl .tbl__cell { padding-right: var(--padding-4); }
 .che-bus__tbl .tbl__row:focus-visible { outline: 1px solid var(--zg-accent); outline-offset: -2px; }
 
 /* ---------- Responsive ---------- */
@@ -56,12 +56,12 @@
 @media (max-width: 767px) {
   .che-card { margin-top: var(--spacing-md); }
   .che-card + .che-card { margin-top: var(--spacing-md); }
-  .che-alu, .che-dest { grid-template-columns: 1fr; padding: var(--spacing-md); }
-  .che-grid { grid-template-columns: 1fr; padding: var(--spacing-sm) var(--spacing-md) var(--spacing-md); }
-  .che-head, .che-head--cursos { padding-left: var(--spacing-md); padding-right: var(--spacing-md); }
-  .che-tbl th.che-th-cod, .che-tbl .che-td-cod { width: 110px; padding-left: var(--spacing-md); }
+  .che-alu, .che-dest { grid-template-columns: 1fr; padding: var(--padding-4); }
+  .che-grid { grid-template-columns: 1fr; padding: var(--padding-3) var(--padding-4) var(--padding-4); }
+  .che-head, .che-head--cursos { padding-left: var(--padding-4); padding-right: var(--padding-4); }
+  .che-tbl th.che-th-cod, .che-tbl .che-td-cod { width: 110px; padding-left: var(--padding-4); }
   .che-act .btn { width: 100%; justify-content: center; }
-  .che-bus__search { padding: var(--spacing-md); }
+  .che-bus__search { padding: var(--padding-4); }
   .che-bus__tbl th.che-th-prod, .che-bus__tbl .che-td-prod { display: none; }
-  .che-bus__tbl th.che-th-cod, .che-bus__tbl .che-td-cod { width: 120px; padding-left: var(--spacing-md); }
+  .che-bus__tbl th.che-th-cod, .che-bus__tbl .che-td-cod { width: 120px; padding-left: var(--padding-4); }
 }

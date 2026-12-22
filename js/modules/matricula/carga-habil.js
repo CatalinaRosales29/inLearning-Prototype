@@ -64,8 +64,8 @@
   }
 
   const nextBtn = (action, disabled) =>
-    '<button type="button" class="' + App.cx('btn btn--primary', disabled && 'is-faded') + '" data-click="' + action + '"' + (disabled ? ' disabled' : '') + '>Continuar' + App.icon('arrowRight', 16) + '</button>';
-  const prevBtn = '<button type="button" class="btn btn--secondary" data-click="ch.prev">' + App.icon('chevLeft', 15, { sw: 2.2 }) + 'Anterior</button>';
+    '<button type="button" class="' + App.cx('btn btn--medium btn--primary', disabled && 'is-faded') + '" data-click="' + action + '"' + (disabled ? ' disabled' : '') + '>Continuar' + App.icon('arrowRight', 16) + '</button>';
+  const prevBtn = '<button type="button" class="btn btn--medium btn--secondary" data-click="ch.prev">' + App.icon('chevLeft', 15, { sw: 2.2 }) + 'Anterior</button>';
 
   function step1(s, v) {
     return (
@@ -121,7 +121,7 @@
       '</div></label>' +
       '<div class="search ch-search__box"><span class="search__icon">' + App.icon('search', 17, { stroke: 'var(--color-gray-500)' }) + '</span>' +
       '<input class="search__input" value="' + esc(s.chSearch || '') + '" placeholder="Texto de búsqueda" aria-label="Texto de búsqueda" data-input="ch.searchInput" data-keydown="ch.searchKey"></div>' +
-      '<button type="button" class="btn btn--secondary" data-click="ch.search">Buscar</button>' +
+      '<button type="button" class="btn btn--medium btn--secondary" data-click="ch.search">Buscar</button>' +
       (v.q ? '<button type="button" class="link-btn" data-click="ch.clearSearch">Ver todos</button>' : '') +
       '</div><button type="button" class="check-toggle check-toggle--10" data-click="ch.allStu">' + App.ui.ck(listAll) + 'Marcar todos</button></div>' +
       '<div class="tbl-scroll"><table class="tbl tbl--compact ch-tbl"><thead><tr class="tbl__head"><th class="ch-th-ck"></th><th style="width:16%">CÓD. ALUMNO</th><th>APELLIDOS Y NOMBRES</th><th style="width:26%">PRODUCTO</th><th class="ch-th-pr" style="width:15%">SECCIÓN</th></tr></thead><tbody>' +
@@ -139,7 +139,7 @@
       App.Paginator.render(paged.pager) +
       '<div class="ch-foot"><span class="ch-foot__info"># Registros: ' + num(v.pool.length) + ' · ' + num(v.selCount) + ' seleccionados</span>' +
       '<div class="ch-foot__actions">' + prevBtn +
-      '<button type="button" class="' + App.cx('btn btn--primary', !v.selCount && 'is-faded') + '" data-click="ch.ask"' + (v.selCount ? '' : ' disabled') + '>Finalizar</button></div></div>'
+      '<button type="button" class="' + App.cx('btn btn--medium btn--primary', !v.selCount && 'is-faded') + '" data-click="ch.ask"' + (v.selCount ? '' : ' disabled') + '>Finalizar</button></div></div>'
     );
   }
 
@@ -175,7 +175,7 @@
       (resList.length === 0 ? '<div class="empty-state empty-state--sm">' + (processed.length ? 'No hay registros con este estado.' : 'Iniciando el proceso…') + '</div>' : '') +
       App.Paginator.render(paged.pager) +
       '<div class="ch-foot"><span class="ch-foot__info">' + (v.running ? 'El proceso continúa. No cierres esta vista.' : 'Correctos: ' + num(nOk) + ' · Errados: ' + num(nKo)) + '</span>' +
-      '<button type="button" class="' + App.cx('btn btn--secondary', v.running && 'is-faded') + '" data-click="ch.restart"' + (v.running ? ' disabled' : '') + '>' + App.icon('chevLeft', 15, { sw: 2.2 }) + 'Regresar</button></div>'
+      '<button type="button" class="' + App.cx('btn btn--medium btn--secondary', v.running && 'is-faded') + '" data-click="ch.restart"' + (v.running ? ' disabled' : '') + '>' + App.icon('chevLeft', 15, { sw: 2.2 }) + 'Regresar</button></div>'
     );
   }
 

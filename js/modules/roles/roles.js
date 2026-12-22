@@ -53,7 +53,7 @@
       App.ui.pageHead(
         'Roles',
         'Define los roles de la plataforma y los permisos que otorga cada uno.',
-        App.access.can('roles.c') ? '<button type="button" class="btn btn--primary page-head__action" data-click="rol.new">' + App.icon('plus', 16) + 'Nuevo rol</button>' : ''
+        App.access.can('roles.c') ? '<button type="button" class="btn btn--medium btn--primary page-head__action" data-click="rol.new">' + App.icon('plus', 16) + 'Nuevo rol</button>' : ''
       ) +
       '<div class="module-card usr-card"><div class="tbl-scroll"><table class="tbl tbl--ancha rol-tbl"><thead><tr class="tbl__head tbl__head--nobt">' +
       COLS.map((c) => '<th class="' + (c[2] || '') + '" style="width:' + c[0] + '">' + c[1] + '</th>').join('') +
@@ -79,7 +79,7 @@
     return (
       '<div class="backdrop" data-key="rol-ver"><div class="modal rol-modal" role="dialog" aria-modal="true" aria-labelledby="rol-ver-title">' +
       '<div class="modal__head"><span id="rol-ver-title" class="modal__title">Detalle del rol</span>' +
-      '<button type="button" id="rol-ver-close" class="close-btn close-btn--sm" title="Cerrar" aria-label="Cerrar" data-click="rol.cerrar">' + App.icon('close', 18) + '</button></div>' +
+      '<button type="button" id="rol-ver-close" class="close-btn close-btn--small" title="Cerrar" aria-label="Cerrar" data-click="rol.cerrar">' + App.icon('close', 18) + '</button></div>' +
       '<div class="rol-modal__body" tabindex="0" role="region" aria-labelledby="rol-ver-title">' +
       '<dl class="confirm__summary">' +
       dato('Rol', '<span class="rol-name"><span>' + esc(r.nombre) + '</span>' + sistema(r) + '</span>') +
@@ -88,8 +88,8 @@
       dato('Permisos', permisosTxt(r)) +
       dato('Asignado a', plural(usuariosDe(s, r), 'usuario', 'usuarios')) +
       '</dl>' + secciones + '</div>' +
-      '<div class="' + App.cx('modal__foot', !App.access.can('roles.e') && 'aud-foot') + '"><button type="button" class="btn btn--secondary" data-click="rol.cerrar">Cerrar</button>' +
-      (App.access.can('roles.e') ? '<button type="button" class="btn btn--primary" data-click="rol.edit:' + r.id + '">Editar rol</button>' : '') + '</div></div></div>'
+      '<div class="' + App.cx('modal__foot', !App.access.can('roles.e') && 'aud-foot') + '"><button type="button" class="btn btn--medium btn--secondary" data-click="rol.cerrar">Cerrar</button>' +
+      (App.access.can('roles.e') ? '<button type="button" class="btn btn--medium btn--primary" data-click="rol.edit:' + r.id + '">Editar rol</button>' : '') + '</div></div></div>'
     );
   }
 

@@ -254,6 +254,18 @@
   --color-overlay-56:                          #0000008f; /* overlay 56% */
   --color-notification:                        #ef4444; /* notification */
 
+  /* ---------------------------------------------------------------------- */
+  /* Elevation · sombras Light (effect/elevation)                           */
+  /* Color #2E263D con opacidad creciente. Escala por nivel de elevación:    */
+  /*   xs controles y botones · sm tarjetas, menús ligeros · md superficies  */
+  /*   lg desplegables y popovers · xl modales y paneles flotantes          */
+  /* ---------------------------------------------------------------------- */
+  --shadow-xs:                                 0 2px 4px 0 rgba(46, 38, 61, 0.16);
+  --shadow-sm:                                 0 3px 6px 0 rgba(46, 38, 61, 0.18);
+  --shadow-md:                                 0 4px 10px 0 rgba(46, 38, 61, 0.20);
+  --shadow-lg:                                 0 6px 16px 0 rgba(46, 38, 61, 0.22);
+  --shadow-xl:                                 0 8px 28px 0 rgba(46, 38, 61, 0.24);
+
   /* ====================================================================== */
   /* 2 · COMPOSICIONES (solo tokens oficiales; sin valores propios)          */
   /* ====================================================================== */
@@ -282,7 +294,6 @@
 :root {
   --pop-bg:                                    #FFFFFF;
   --pop-border:                                1px solid #E5E7EB;
-  --pop-radius:                                6px;
-  --pop-shadow:                                0px 6px 16px 0px rgba(46, 38, 61, 0.22);
-  --pop-item-radius:                           6px;
+  --pop-radius:                                var(--border-radius-md);
+  --pop-item-radius:                           var(--border-radius-md);
 }

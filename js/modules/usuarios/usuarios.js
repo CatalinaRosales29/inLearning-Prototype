@@ -1,9 +1,9 @@
 /**
  * Configuración › Usuarios: filtros, búsqueda, tabla paginada y acciones por fila
- * (editar, restablecer contraseña, eliminar).
+ * (editar, restablecer contraseña).
  * En Angular: UsuariosComponent + UsuariosService.
  *
- * Estado: usuarios, uApp, uRol, uEstado, uSearch, pg.usr, uConfirm = { tipo: 'reset' | 'del', id }.
+ * Estado: usuarios, uApp, uRol, uEstado, uSearch, pg.usr, uConfirm = { tipo: 'reset', id }.
  */
 (function () {
   'use strict';
@@ -37,8 +37,6 @@
       // Acciones según los permisos del rol de quien inició sesión (Configuración › Usuarios).
       (App.access.can('usuarios.e') ? App.ui.accion('editar', { nombre: u.nombre, click: 'usr.edit:' + u.id }) +
         App.ui.accion('contrasena', { nombre: u.nombre, click: 'usr.askReset:' + u.id }) : '') +
-      // La cuenta principal (Administrador general) no se puede eliminar: su botón queda deshabilitado.
-      (App.access.can('usuarios.d') ? App.ui.accion('eliminar', App.db.esAdmin(u) ? { nombre: u.nombre, label: 'Cuenta principal protegida' } : { nombre: u.nombre, click: 'usr.askDel:' + u.id }) : '') +
       '</div></td></tr>'
     );
   }
@@ -60,13 +58,13 @@
       App.ui.pageHead(
         'Usuarios',
         'Administra las cuentas de la plataforma, su rol y los aplicativos a los que pueden ingresar.',
-        App.access.can('usuarios.c') ? '<button type="button" class="btn btn--primary page-head__action" data-click="usr.new">' + App.icon('plus', 16) + 'Nuevo usuario</button>' : ''
+        App.access.can('usuarios.c') ? '<button type="button" class="btn btn--medium btn--primary page-head__action" data-click="usr.new">' + App.icon('plus', 16) + 'Nuevo usuario</button>' : ''
       ) +
       '<div class="module-card usr-card"><div class="usr-toolbar"><div class="usr-filters">' +
       filter('Aplicativo', 'uApp', s.uApp, 'usr-filter--app', o('Todos=Todos', D().APLICATIVOS, 'id', 'nombre')) +
       filter('Rol', 'uRol', s.uRol, 'usr-filter--rol', o('Todos=Todos', s.roles.map((r) => r.nombre))) +
       filter('Estado', 'uEstado', s.uEstado, 'usr-filter--estado', o('Todos=Todos', D().ESTADOS)) +
-      '<button type="button" class="btn btn--secondary" data-click="usr.clear">' + App.icon('Sync', 16) + 'Limpiar</button></div>' +
+      '<button type="button" class="btn btn--medium btn--secondary" data-click="usr.clear">' + App.icon('Sync', 16) + 'Limpiar</button></div>' +
       '<div class="search usr-search"><span class="search__icon">' + App.icon('search', 17, { stroke: 'var(--color-gray-500)' }) + '</span>' +
       '<input class="search__input" value="' + esc(s.uSearch) + '" placeholder="Buscar usuario..." aria-label="Buscar por nombre o correo" data-input="usr.set:uSearch"></div></div>' +
       '<div class="tbl-scroll"><table class="tbl tbl--ancha"><thead><tr class="tbl__head">' +
@@ -78,19 +76,12 @@
     );
   }
 
-  /** Confirmación de restablecer contraseña o de eliminar. */
+  /** Confirmación de restablecer contraseña. */
   function dialog(s) {
     const c = s.uConfirm;
     const u = c && s.usuarios.find((x) => x.id === c.id);
     if (!u) return '';
     const quien = esc(u.nombre) + '&nbsp;· <strong>' + esc(u.correo) + '</strong>';
-    if (c.tipo === 'del') {
-      return App.ui.dialogo({
-        key: 'usr-del', tipo: 'error', icon: 'trashLg', titulo: '¿Eliminar este usuario?', desc: quien,
-        nota: 'Esta acción es permanente y la persona perderá el acceso a la plataforma.',
-        no: ['Cancelar', 'usr.cancel'], si: ['Sí, eliminar', 'usr.del'],
-      });
-    }
     return App.ui.dialogo({
       key: 'usr-reset', tipo: 'warning', icon: 'lock', titulo: '¿Restablecer la contraseña?', desc: quien,
       nota: 'Enviaremos a este correo un enlace para crear una nueva contraseña.',
@@ -108,23 +99,11 @@
     'usr.set': (ctx) => store().set((s) => Object.assign({ [ctx.arg]: ctx.value }, primeraPagina(s))),
     'usr.clear': () => store().set((s) => Object.assign({}, SIN_FILTROS, primeraPagina(s))),
     'usr.askReset': ask('reset'),
-    'usr.askDel': (ctx) => {
-      const u = store().get().usuarios.find((x) => x.id === Number(ctx.arg));
-      if (App.db.esAdmin(u)) return App.feedback.show('error', 'La cuenta principal está protegida y no se puede eliminar');
-      if (u && u.correo === App.access.perfil().email) return App.feedback.show('error', 'No puedes eliminar tu propia cuenta');
-      ask('del')(ctx);
-    },
     'usr.cancel': () => store().set({ uConfirm: null }),
     'usr.reset': () => {
       const u = elegido();
       store().set({ uConfirm: null });
       if (u) App.feedback.show('success', 'Enlace enviado a ' + u.correo);
-    },
-    'usr.del': () => {
-      const u = elegido();
-      if (App.db.esAdmin(u)) return store().set({ uConfirm: null });
-      store().set((s) => ({ usuarios: s.usuarios.filter((x) => x !== u), uConfirm: null }));
-      if (u) App.feedback.show('success', 'Usuario ' + u.nombre + ' eliminado');
     },
   });
 

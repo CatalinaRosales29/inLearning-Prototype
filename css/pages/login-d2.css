@@ -17,7 +17,7 @@ html.login-d2 {
 
 /* ---------- Fondo crema con decoración de puntos y contenedor central ---------- */
 html.login-d2 body.login {
-  min-height: 100vh; min-height: 100dvh; overflow: auto; padding: 32px;
+  min-height: 100vh; min-height: 100dvh; overflow: auto; padding: var(--padding-8);
   display: flex; align-items: center; justify-content: center;
   background: var(--l2-cream); font-family: 'Mulish', var(--font-family-body); color: var(--l2-text);
 }
@@ -31,9 +31,9 @@ html.login-d2 body.login::after { bottom: 0; left: 0; -webkit-mask-image: linear
 
 html.login-d2 .lg {
   position: relative; z-index: 1; width: 100%; max-width: 1072px;
-  height: min(680px, calc(100vh - 64px)); min-height: 600px; padding: 18px; gap: 0;
-  border: 1px solid #F1E9E1; border-radius: 26px; overflow: hidden;
-  box-shadow: 0 30px 70px rgba(122, 74, 30, 0.10), 0 2px 6px rgba(0, 0, 0, 0.04);
+  height: min(680px, calc(100vh - 64px)); min-height: 600px; padding: var(--padding-5); gap: 0;
+  border: 1px solid #F1E9E1; border-radius: var(--border-radius-xl); overflow: hidden;
+  box-shadow: var(--shadow-xl);
   /* Iluminación difusa en la esquina inferior derecha: esfera muy suave con el naranja de marca */
   background:
     radial-gradient(620px 460px at 104% 108%, var(--color-alpha-inlearning-orange-32) 0%, var(--color-alpha-inlearning-orange-16) 34%, var(--color-alpha-inlearning-orange-8) 56%, transparent 76%),
@@ -42,7 +42,7 @@ html.login-d2 .lg {
 }
 
 /* ---------- Panel izquierdo: carrusel institucional ---------- */
-html.login-d2 .l2-art { display: block; position: relative; flex: 0 0 48.5%; border-radius: 18px; overflow: hidden; background: #2A1B12; color: var(--color-white); }
+html.login-d2 .l2-art { display: block; position: relative; flex: 0 0 48.5%; border-radius: var(--border-radius-xl); overflow: hidden; background: #2A1B12; color: var(--color-white); }
 .l2-slides { position: absolute; inset: 0; }
 .l2-slide { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 0.8s ease; }
 .l2-slide.is-on { opacity: 1; }
@@ -59,13 +59,13 @@ html.login-d2 .l2-art { display: block; position: relative; flex: 0 0 48.5%; bor
 .l2-art__title { margin: 0; font: 700 22px/1.25 'Mulish', var(--font-family-body); letter-spacing: -0.01em; text-wrap: balance; }
 .l2-art__sub { margin: 8px 0 0; font: 400 14px/1.4 'Mulish', var(--font-family-body); opacity: 0.85; }
 .l2-dots { display: flex; align-items: center; gap: 6px; margin-top: 20px; }
-.l2-dot { width: 8px; height: 8px; padding: 0; border: none; border-radius: 999px; background: rgba(255, 255, 255, 0.5); cursor: pointer; transition: width 0.3s ease, background-color 0.3s ease; }
+.l2-dot { width: 8px; height: 8px; padding: 0; border: none; border-radius: var(--border-round); background: rgba(255, 255, 255, 0.5); cursor: pointer; transition: width 0.3s ease, background-color 0.3s ease; }
 .l2-dot.is-on { width: 28px; background: var(--color-white); }
 .l2-dot:focus-visible { outline: 1px solid var(--color-white); outline-offset: 2px; }
 
 /* ---------- Panel derecho: formulario ---------- */
-html.login-d2 .lg-main { padding: 0 clamp(28px, 5vw, 64px); overflow-y: auto; }
-html.login-d2 .lg-main__center { align-items: center; padding: 24px 0; }
+html.login-d2 .lg-main { padding: 0 clamp(var(--padding-7), 5vw, var(--padding-16)); overflow-y: auto; }
+html.login-d2 .lg-main__center { align-items: center; padding: var(--padding-6) 0; }
 html.login-d2 .lg-form { max-width: 464px; }
 .l2-title { margin: 0 0 14px; font: 700 40px/1.1 'Urbanist', var(--font-family-body); letter-spacing: -0.02em; color: var(--l2-ink); }
 .l2-lead { margin: 0 0 4px; font: 400 17px/1.4 'Mulish', var(--font-family-body); color: var(--l2-text); }
@@ -75,7 +75,7 @@ html.login-d2 .lg-form { max-width: 464px; }
 html.login-d2 .lg-label { margin-bottom: 8px; font: var(--text-md-semibold); letter-spacing: var(--letter-spacing-text-md); color: var(--l2-text); }
 html.login-d2 .lg-input-wrap { margin-bottom: 4px; }
 html.login-d2 .lg-input {
-  height: 48px; padding: 0 var(--spacing-md) 0 48px; border: 1px solid var(--color-gray-300); border-radius: 10px;
+  height: 48px; padding: 0 var(--padding-4) 0 var(--padding-12); border: 1px solid var(--color-gray-300); border-radius: var(--border-radius-xl);
   background: linear-gradient(180deg, var(--color-white) 0%, var(--color-gray-50) 100%);
   box-shadow: inset 0 1px 2px rgba(23, 23, 23, 0.05);
   color: var(--l2-ink); font: var(--text-md-regular); font-size: 15px; letter-spacing: 0.01em;
@@ -88,14 +88,14 @@ html.login-d2 .lg-input:focus {
   box-shadow: inset 0 1px 2px rgba(23, 23, 23, 0.04);
 }
 html.login-d2 .lg-input.is-error { border-color: var(--color-error-main); }
-html.login-d2 .lg-input--pass { padding-right: 52px; letter-spacing: 0.08em; }
+html.login-d2 .lg-input--pass { padding-right: var(--padding-13); letter-spacing: 0.08em; }
 html.login-d2 .lg-input--pass[type="text"] { letter-spacing: 0.01em; }
-html.login-d2 .lg-input--select { padding-right: 44px; }
+html.login-d2 .lg-input--select { padding-right: var(--padding-11); }
 /* Iconos: alineados a 16 px del borde, en gris; el del campo toma el naranja de marca con el foco */
 html.login-d2 .lg-input-wrap > svg { left: 16px; transition: stroke 0.15s ease; }
 html.login-d2 .lg-input-wrap:focus-within > svg:first-child { stroke: var(--color-inlearning-orange-600); }
 html.login-d2 .lg-input-wrap > .lg-select__chev { left: auto; right: 16px; }
-html.login-d2 .lg-eye { right: 6px; width: 36px; height: 36px; border-radius: 8px; color: var(--color-gray-500); transition: background-color 0.15s ease, color 0.15s ease; }
+html.login-d2 .lg-eye { right: 6px; width: 36px; height: 36px; border-radius: var(--border-radius-lg); color: var(--color-gray-500); transition: background-color 0.15s ease, color 0.15s ease; }
 html.login-d2 .lg-eye:hover { background: var(--color-gray-100); color: var(--color-gray-900); }
 html.login-d2 .lg-eye:focus-visible { outline: 1px solid var(--color-info-main); outline-offset: 1px; }
 
@@ -112,7 +112,7 @@ html.login-d2 .lg-err--pass { margin-bottom: 4px; }
 .l2-opts { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 20px; }
 .l2-check { position: relative; display: inline-flex; align-items: center; gap: 8px; font: 400 14px/1 'Mulish', var(--font-family-body); color: var(--l2-text); cursor: pointer; user-select: none; }
 .l2-check input { position: absolute; opacity: 0; width: 18px; height: 18px; margin: 0; cursor: pointer; }
-.l2-check__box { width: 18px; height: 18px; flex-shrink: 0; border: 1.5px solid #B8C1CE; border-radius: 4px; background: var(--color-white); display: inline-flex; align-items: center; justify-content: center; transition: background-color 0.15s, border-color 0.15s; }
+.l2-check__box { width: 18px; height: 18px; flex-shrink: 0; border: 1.5px solid #B8C1CE; border-radius: var(--border-radius-sm); background: var(--color-white); display: inline-flex; align-items: center; justify-content: center; transition: background-color 0.15s, border-color 0.15s; }
 .l2-check__box { border-color: var(--color-gray-400); }
 .l2-check:hover .l2-check__box { border-color: var(--color-gray-500); }
 .l2-check input:checked + .l2-check__box { background: var(--color-inlearning-orange-500); border-color: var(--color-inlearning-orange-500); }
@@ -122,12 +122,12 @@ html.login-d2 .lg-err--pass { margin-bottom: 4px; }
 html.login-d2 body.login a.l2-forgot { font: var(--text-md-semibold); letter-spacing: var(--letter-spacing-text-md); color: var(--zg-accent); }
 html.login-d2 body.login a.l2-forgot:hover { color: var(--zg-accent-h); }
 
-/* Botón principal = .btn .btn--primary .btn--lg del Design System con el tema inLearning:
-   degradado --zg-primary (orange-500 → 600), hover --zg-primary-h, radio --zg-btn-r, sombra --zg-btn-sh,
+/* Botón principal = .btn .btn--primary .btn--large del Design System con el tema inLearning:
+   degradado --zg-primary (orange-500 → 600), hover --zg-primary-h, radio --zg-btn-r, sombra --shadow-xs,
    tipografía text-md-semibold, alto 44 px, deshabilitado al 50 % y foco con contorno info. */
 html.login-d2 .lg-submit {
-  height: 44px; padding: 0 var(--spacing-big); border: none; border-radius: var(--zg-btn-r);
-  background: var(--zg-primary); color: var(--color-white); box-shadow: var(--zg-btn-sh);
+  height: 44px; padding: 0 var(--padding-5); border: none; border-radius: var(--zg-btn-r);
+  background: var(--zg-primary); color: var(--color-white); box-shadow: var(--shadow-xs);
   font: var(--text-md-semibold); letter-spacing: var(--letter-spacing-text-md); transition: none;
 }
 html.login-d2 .lg-submit:hover { background: var(--zg-primary-h); }
@@ -141,7 +141,7 @@ html.login-d2 .lg-submit:not(:disabled)::after {
 }
 
 /* Separador, logos institucionales y soporte */
-.l2-foot { margin-top: 28px; padding-top: 20px; border-top: 1px solid var(--l2-line); }
+.l2-foot { margin-top: 28px; padding-top: var(--padding-5); border-top: 1px solid var(--l2-line); }
 .l2-logos { list-style: none; margin: 0; padding: 0; display: flex; align-items: center; justify-content: center; gap: 26px; flex-wrap: wrap; }
 .l2-logos li { display: flex; align-items: center; }
 .l2-logo { display: block; filter: brightness(0); opacity: 0.82; }
@@ -154,9 +154,9 @@ html.login-d2 body.login .l2-copy a { color: var(--l2-muted); }
 
 /* ---------- Pantallas bajas: el formulario se desplaza dentro de su panel ---------- */
 @media (max-height: 780px) and (min-width: 1024px) {
-  html.login-d2 body.login { padding: 16px; }
+  html.login-d2 body.login { padding: var(--padding-4); }
   html.login-d2 .lg { height: calc(100vh - 32px); min-height: 0; }
-  html.login-d2 .lg-main__center { padding: 8px 0; }
+  html.login-d2 .lg-main__center { padding: var(--padding-2) 0; }
   .l2-title { font-size: 32px; margin-bottom: 8px; }
   .l2-lead { font-size: 15px; }
   .l2-desc { margin-bottom: 12px; font-size: 13px; }
@@ -164,7 +164,7 @@ html.login-d2 body.login .l2-copy a { color: var(--l2-muted); }
   html.login-d2 .lg-hint { margin-bottom: 4px; }
   html.login-d2 .lg-err { margin-bottom: 2px; }
   .l2-opts { margin-bottom: 14px; }
-  .l2-foot { margin-top: 16px; padding-top: 12px; }
+  .l2-foot { margin-top: 16px; padding-top: var(--padding-3); }
   .l2-copy { margin-top: 8px; }
   .l2-logo--zegel { height: 28px; }
   .l2-logo--idat { height: 32px; }
@@ -174,26 +174,26 @@ html.login-d2 body.login .l2-copy a { color: var(--l2-muted); }
 
 /* ---------- Tablet: panel de imagen arriba, formulario debajo ---------- */
 @media (max-width: 1023px) {
-  html.login-d2 body.login { display: block; padding: 24px; }
+  html.login-d2 body.login { display: block; padding: var(--padding-6); }
   html.login-d2 .lg { height: auto; min-height: 0; margin: 0 auto; flex-direction: column; }
   html.login-d2 .l2-art { flex: none; height: 320px; }
-  html.login-d2 .lg-main { overflow: visible; padding: 8px 24px 8px; }
-  html.login-d2 .lg-main__center { padding: 24px 0 16px; }
+  html.login-d2 .lg-main { overflow: visible; padding: var(--padding-2) var(--padding-6) var(--padding-2); }
+  html.login-d2 .lg-main__center { padding: var(--padding-6) 0 var(--padding-4); }
 }
 
 /* ---------- Móvil ---------- */
 @media (max-width: 767px) {
-  html.login-d2 body.login { padding: 12px; }
-  html.login-d2 .lg { padding: 10px; border-radius: 20px; }
-  html.login-d2 .l2-art { height: 240px; border-radius: 14px; }
+  html.login-d2 body.login { padding: var(--padding-3); }
+  html.login-d2 .lg { padding: var(--padding-3); border-radius: var(--border-radius-xl); }
+  html.login-d2 .l2-art { height: 240px; border-radius: var(--border-radius-xl); }
   .l2-art__logo { top: 18px; left: 18px; width: 150px; }
   .l2-art__copy { left: 18px; right: 18px; bottom: 16px; }
   .l2-art__title { font-size: 18px; }
   .l2-art__sub { font-size: 13px; }
   .l2-dots { margin-top: 12px; }
   /* Anula la hoja superpuesta del Diseño 1 en móvil */
-  html.login-d2 .lg-main { margin-top: 0; border-radius: 0; box-shadow: none; background: transparent; padding: 4px 8px 4px; }
-  html.login-d2 .lg-main__center { padding: 20px 0 8px; }
+  html.login-d2 .lg-main { margin-top: 0; border-radius: 0; box-shadow: none; background: transparent; padding: var(--padding-1) var(--padding-2) var(--padding-1); }
+  html.login-d2 .lg-main__center { padding: var(--padding-5) 0 var(--padding-2); }
   .l2-title { font-size: 32px; }
   .l2-lead { font-size: 16px; }
   html.login-d2 .lg-input { font-size: 16px; }
@@ -242,14 +242,14 @@ html.login-d2:not(.login-d3) body.login::after {
 
 /* 2. Tarjeta bento: blanca, radio 24, sombra ambiental difusa */
 html.login-d2:not(.login-d3) .lg {
-  max-width: 1200px; padding: 16px; border-radius: 24px; border: 1px solid rgba(255, 255, 255, 0.8);
+  max-width: 1200px; padding: var(--padding-4); border-radius: var(--border-radius-xl); border: 1px solid rgba(255, 255, 255, 0.8);
   background: var(--color-white);
-  box-shadow: 0 32px 80px rgba(120, 84, 48, 0.12), 0 8px 24px rgba(120, 84, 48, 0.06), 0 1px 2px rgba(0, 0, 0, 0.04);
+  box-shadow: var(--shadow-xl);
 }
 
 /* 3. Foto enmarcada (radio 16) con degradado oscuro arquitectónico de arriba hacia abajo */
 /* La foto crece con la tarjeta; la columna del formulario conserva su ancho (554 px, el mismo de antes) */
-html.login-d2:not(.login-d3) .l2-art { flex: 0 0 calc(100% - 554px); border-radius: 16px; }
+html.login-d2:not(.login-d3) .l2-art { flex: 0 0 calc(100% - 554px); border-radius: var(--border-radius-xl); }
 html.login-d2:not(.login-d3) .l2-art::before {
   inset: 0; height: auto; z-index: 1; /* por encima de las fotos del carrusel */
   background: linear-gradient(180deg, rgba(18, 18, 20, 0.62) 0%, rgba(18, 18, 20, 0.18) 30%, rgba(18, 18, 20, 0.12) 50%, rgba(18, 18, 20, 0.55) 76%, rgba(18, 18, 20, 0.86) 100%);
@@ -263,8 +263,8 @@ html.login-d2:not(.login-d3) .l2-art__sub { margin-top: 8px; opacity: 0.9; }
 html.login-d2:not(.login-d3) .l2-dots { margin: 24px 0 0; }
 
 /* 4. Formulario: respiro de 40–48 px y escala de 4 / 8 px */
-html.login-d2:not(.login-d3) .lg-main { padding: 0 clamp(40px, 4vw, 48px); }
-html.login-d2:not(.login-d3) .lg-main__center { padding: 32px 0; }
+html.login-d2:not(.login-d3) .lg-main { padding: 0 clamp(var(--padding-10), 4vw, var(--padding-12)); }
+html.login-d2:not(.login-d3) .lg-main__center { padding: var(--padding-8) 0; }
 html.login-d2:not(.login-d3) .lg-form { max-width: 420px; }
 /* Cabecera centrada: 8 px entre título y subtítulo, 28 px hasta los campos */
 html.login-d2:not(.login-d3) .l2-title { margin: 0 0 8px; text-align: center; font: 700 36px/1.1 'Urbanist', var(--font-family-body); letter-spacing: -0.02em; color: #18181B; }
@@ -273,7 +273,7 @@ html.login-d2:not(.login-d3) .l2-desc { margin: 0; text-align: center; font: 400
 html.login-d2:not(.login-d3) .l2-desc { margin-bottom: 28px; }
 /* Etiqueta → campo: 8 px · campo → campo: 24 px (16 de mensaje + 8) */
 html.login-d2:not(.login-d3) .lg-label { margin-bottom: 8px; }
-html.login-d2:not(.login-d3) .lg-input { height: 48px; border-radius: 10px; }
+html.login-d2:not(.login-d3) .lg-input { height: 48px; border-radius: var(--border-radius-xl); }
 html.login-d2:not(.login-d3) .lg-hint { min-height: 16px; margin-bottom: 8px; }
 html.login-d2:not(.login-d3) .lg-err { min-height: 16px; margin-bottom: 8px; }
 html.login-d2:not(.login-d3) .lg-err--pass { margin-bottom: 8px; }
@@ -285,8 +285,8 @@ html.login-d2:not(.login-d3) body.login a.l2-forgot:hover { color: #D94F03; }
 html.login-d2:not(.login-d3) .l3-help { margin: 24px 0 0; text-align: center; font: 400 14px/1.4 'Mulish', var(--font-family-body); color: var(--color-gray-700); }
 html.login-d2:not(.login-d3) body.login .l3-help a { font-weight: var(--font-weight-semibold); color: #F25C05; text-decoration: none; }
 html.login-d2:not(.login-d3) body.login .l3-help a:hover { color: #D94F03; text-decoration: underline; }
-html.login-d2:not(.login-d3) body.login .l3-help a:focus-visible { outline: 1px solid var(--color-info-main); outline-offset: 2px; border-radius: 2px; }
-html.login-d2:not(.login-d3) .l2-foot { margin-top: 24px; padding-top: 24px; border-top: 1px solid var(--color-gray-200); }
+html.login-d2:not(.login-d3) body.login .l3-help a:focus-visible { outline: 1px solid var(--color-info-main); outline-offset: 2px; border-radius: var(--border-radius-xs); }
+html.login-d2:not(.login-d3) .l2-foot { margin-top: 24px; padding-top: var(--padding-6); border-top: 1px solid var(--color-gray-200); }
 html.login-d2:not(.login-d3) .l2-logos { gap: 24px; }
 html.login-d2:not(.login-d3) .l2-logo--zegel { height: 28px; }
 html.login-d2:not(.login-d3) .l2-logo--idat { height: 32px; }
@@ -296,7 +296,7 @@ html.login-d2:not(.login-d3) .l2-copy { margin-top: 16px; }
 
 /* Pantallas bajas: se compacta el ritmo (siempre en múltiplos de 4) para que la tarjeta no desborde */
 @media (max-height: 780px) and (min-width: 1024px) {
-  html.login-d2:not(.login-d3) .lg-main__center { padding: 16px 0; }
+  html.login-d2:not(.login-d3) .lg-main__center { padding: var(--padding-4) 0; }
   html.login-d2:not(.login-d3) .l2-title { font-size: 32px; }
   html.login-d2:not(.login-d3) .l2-lead,
   html.login-d2:not(.login-d3) .l2-desc { font-size: 14px; }
@@ -306,7 +306,7 @@ html.login-d2:not(.login-d3) .l2-copy { margin-top: 16px; }
   html.login-d2:not(.login-d3) .lg-err,
   html.login-d2:not(.login-d3) .lg-err--pass { margin-bottom: 4px; }
   html.login-d2:not(.login-d3) .l3-help { margin-top: 16px; font-size: 13px; }
-  html.login-d2:not(.login-d3) .l2-foot { margin-top: 16px; padding-top: 16px; }
+  html.login-d2:not(.login-d3) .l2-foot { margin-top: 16px; padding-top: var(--padding-4); }
   html.login-d2:not(.login-d3) .l2-copy { margin-top: 12px; }
   html.login-d2:not(.login-d3) .l2-logo--zegel { height: 24px; }
   html.login-d2:not(.login-d3) .l2-logo--idat { height: 28px; }
@@ -316,16 +316,16 @@ html.login-d2:not(.login-d3) .l2-copy { margin-top: 16px; }
 /* Tablet y móvil: la foto arriba con su propio alto y textos algo menores */
 @media (max-width: 1023px) {
   html.login-d2:not(.login-d3) .l2-art { flex: none; }
-  html.login-d2:not(.login-d3) .lg-main { padding: 0 24px; }
+  html.login-d2:not(.login-d3) .lg-main { padding: 0 var(--padding-6); }
 }
 @media (max-width: 767px) {
-  html.login-d2:not(.login-d3) .lg { padding: 8px; border-radius: 20px; }
-  html.login-d2:not(.login-d3) .l2-art { border-radius: 14px; }
+  html.login-d2:not(.login-d3) .lg { padding: var(--padding-2); border-radius: var(--border-radius-xl); }
+  html.login-d2:not(.login-d3) .l2-art { border-radius: var(--border-radius-xl); }
   html.login-d2:not(.login-d3) .l2-art__logo { top: 20px; left: 20px; width: 156px; }
   html.login-d2:not(.login-d3) .l2-art__copy { left: 20px; right: 20px; bottom: 20px; }
   html.login-d2:not(.login-d3) .l2-art__title { font-size: 19px; }
-  html.login-d2:not(.login-d3) .lg-main { padding: 0 12px; }
-  html.login-d2:not(.login-d3) .lg-main__center { padding: 24px 0 8px; }
+  html.login-d2:not(.login-d3) .lg-main { padding: 0 var(--padding-3); }
+  html.login-d2:not(.login-d3) .lg-main__center { padding: var(--padding-6) 0 var(--padding-2); }
   html.login-d2:not(.login-d3) .l2-title { font-size: 32px; }
   html.login-d2:not(.login-d3) .lg-input { font-size: 16px; }
   html.login-d2:not(.login-d3) .l3-help { font-size: 13px; }

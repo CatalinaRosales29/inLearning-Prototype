@@ -17,8 +17,8 @@
 :root {
   --surface-bg: var(--color-white);
   --surface-border: none;
-  --surface-radius: 6px;
-  --surface-shadow: 0 4px 10px 0 var(--color-alpha-black-24);
+  --surface-radius: var(--border-radius-md);
+  --surface-shadow: var(--shadow-md);
 }
 [data-sombras="0"] { --surface-shadow: none; }
 

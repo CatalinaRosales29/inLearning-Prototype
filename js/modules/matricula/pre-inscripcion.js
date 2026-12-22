@@ -230,8 +230,8 @@
       '<div class="card-foot">' +
       '<p class="pi-summary">' + v.cursosSel.length + (v.cursosSel.length === 1 ? ' curso' : ' cursos') + '<span class="pi-summary__dot" aria-hidden="true">•</span>Total <strong>' + money(v.total) + '</strong></p>' +
       '<div class="card-foot__actions">' +
-      '<button type="button" class="btn btn--secondary" data-click="pi.cancel">Cancelar</button>' +
-      '<button type="button" class="' + App.cx('btn btn--primary', v.hecho && 'is-faded') + '" data-click="pi.ask"' + (v.hecho ? ' disabled title="El alumno ya tiene una pre-matrícula registrada"' : '') + '>' +
+      '<button type="button" class="btn btn--medium btn--secondary" data-click="pi.cancel">Cancelar</button>' +
+      '<button type="button" class="' + App.cx('btn btn--medium btn--primary', v.hecho && 'is-faded') + '" data-click="pi.ask"' + (v.hecho ? ' disabled title="El alumno ya tiene una pre-matrícula registrada"' : '') + '>' +
       'Registrar Pre-Matrícula' + App.icon('arrowRight', 16) + '</button>' +
       '</div></div>'
     );

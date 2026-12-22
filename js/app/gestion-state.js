@@ -58,6 +58,7 @@
       flat: ls(K.flat) !== '0',
       sombras: ls(K.sombras) !== '0',
       vistaModo: App.vistaModo.inicial(),
+      colores: App.coloresGraficos.inicial(),
     };
   }
 

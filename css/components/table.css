@@ -16,12 +16,12 @@
 
 .tbl th {
   text-align: left;
-  padding: var(--spacing-md) 0;
+  padding: var(--padding-4) 0;
   font: var(--text-caption);
   letter-spacing: var(--letter-spacing-caption);
   color: var(--zg-ink2);
 }
-.tbl--compact th { padding: var(--spacing-sm) 0; }
+.tbl--compact th { padding: var(--padding-3) 0; }
 
 .tbl__row { border-bottom: 1px solid var(--zg-line); }
 .tbl__row--hover:hover { background: var(--color-gray-100); }
@@ -29,7 +29,7 @@
 
 /* Celda de texto de una sola línea con elipsis */
 .tbl__cell {
-  padding: var(--spacing-sm) 0;
+  padding: var(--padding-3) 0;
   font: var(--text-md-regular);
   letter-spacing: var(--letter-spacing-text-md);
   color: var(--zg-ink);
@@ -46,7 +46,7 @@
 .row-actions { display: flex; gap: var(--spacing-xx-sm); justify-content: center; }
 
 /* Avatar Group (App.ui.avatares): círculos apilados con el color de cada instituto */
-.avatars { display: flex; padding-left: var(--spacing-xx-sm); }
+.avatars { display: flex; padding-left: var(--padding-1); }
 .avatar {
   position: relative;
   width: 30px;
@@ -81,19 +81,19 @@
 
 /* Estado vacío */
 .empty-state {
-  padding: var(--spacing-x-lg) var(--spacing-big);
+  padding: var(--padding-12) var(--padding-5);
   text-align: center;
   font: var(--text-md-regular);
   letter-spacing: var(--letter-spacing-text-md);
   color: var(--zg-muted);
 }
-.empty-state--sm { padding: var(--spacing-lg) var(--spacing-big); }
+.empty-state--sm { padding: var(--padding-10) var(--padding-5); }
 
 /* Barra de ocupación (Promociones / Secciones) */
 .occ { display: flex; flex-direction: column; gap: var(--spacing-x-sm); width: 130px; }
-.occ__track { height: 7px; border-radius: 4px; background: var(--color-gray-200); overflow: hidden; }
+.occ__track { height: 7px; border-radius: var(--border-radius-sm); background: var(--color-gray-200); overflow: hidden; }
 .occ__bar { height: 100%; }
-.occ__bar--round { border-radius: 4px; }
+.occ__bar--round { border-radius: var(--border-radius-sm); }
 .occ__text { font: var(--text-sm-regular); letter-spacing: var(--letter-spacing-text-sm); color: var(--zg-muted); white-space: nowrap; }
 
 /* Chips de estado */
@@ -101,18 +101,18 @@
   display: inline-flex;
   align-items: center;
   gap: var(--spacing-x-sm);
-  padding: var(--spacing-xx-sm) var(--spacing-x-sm);
-  border-radius: 12px;
+  padding: var(--padding-1) var(--padding-2);
+  border-radius: var(--border-round);
   font: var(--text-sm-semibold);
   letter-spacing: var(--letter-spacing-text-sm);
   white-space: nowrap;
 }
 .chip__dot { width: 5px; height: 5px; border-radius: 50%; }
-.chip--tipo { padding: 2px var(--spacing-x-sm); border-radius: 10px; gap: 0; }
+.chip--tipo { padding: var(--padding-1) var(--padding-2); border-radius: var(--border-radius-xl); gap: 0; }
 .chip--estado {
   height: 24px;
-  padding: 0 var(--spacing-sm);
-  border-radius: 9999px;
+  padding: 0 var(--padding-3);
+  border-radius: var(--border-round);
   font: var(--text-sm-bold);
   letter-spacing: var(--letter-spacing-text-sm);
 }
@@ -126,8 +126,8 @@
 /* Variante compacta para celdas de tabla */
 .chip--soft {
   height: 22px;
-  padding: 0 var(--spacing-x-sm);
-  border-radius: 9999px;
+  padding: 0 var(--padding-2);
+  border-radius: var(--border-round);
   font: var(--text-sm-semibold);
   letter-spacing: var(--letter-spacing-text-sm);
 }
@@ -137,22 +137,22 @@
 .tbl-box {
   margin-top: var(--spacing-md);
   border: 1px solid var(--zg-line);
-  border-radius: 10px;
+  border-radius: var(--border-radius-xl);
   overflow-x: auto;
 }
 .tbl--cells th {
-  padding: var(--spacing-sm);
+  padding: var(--padding-3);
   font: var(--text-md-semibold);
   letter-spacing: var(--letter-spacing-text-md);
   color: var(--zg-ink);
   white-space: nowrap;
 }
-.tbl--cells .tbl__cell { padding: var(--spacing-sm); }
+.tbl--cells .tbl__cell { padding: var(--padding-3); }
 .tbl__row--line { border-bottom: 1px solid var(--zg-line); }
 .tbl__row--line:last-child { border-bottom: none; }
 .tbl__row--line.is-off .tbl__cell { color: var(--zg-muted); }
 /* Columna de selección */
-.tbl-ck { width: 48px; padding: 0 0 0 var(--spacing-md) !important; }
+.tbl-ck { width: 48px; padding: 0 0 0 var(--padding-4) !important; }
 
 /* Contenedor responsive de toda tabla (<div class="tbl-scroll"><table>…): cuando las columnas no caben
    (tablet y pantallas medianas) aparece un desplazamiento horizontal suave en lugar de aplastar los textos
@@ -180,11 +180,11 @@
   .tbl__cell { white-space: normal; overflow: visible; overflow-wrap: break-word; }
   .tbl__cell--num { white-space: nowrap; }
   .tbl--cells th,
-  .tbl--cells .tbl__cell { padding-left: var(--spacing-x-sm); padding-right: var(--spacing-x-sm); }
+  .tbl--cells .tbl__cell { padding-left: var(--padding-2); padding-right: var(--padding-2); }
   .tbl--cells th { white-space: normal; }
   .tbl .chip--estado,
-  .tbl .chip--soft { height: auto; min-height: 22px; padding: 2px var(--spacing-x-sm); white-space: normal; }
-  .tbl th { padding-right: var(--spacing-xx-sm); }
+  .tbl .chip--soft { height: auto; min-height: 22px; padding: var(--padding-1) var(--padding-2); white-space: normal; }
+  .tbl th { padding-right: var(--padding-1); }
 }
 
 /* Cada fila se lee como una tarjeta (.is-cards, la pone App.responsive.adaptarTablas):
@@ -208,7 +208,7 @@
   gap: var(--spacing-xx-sm);
   position: relative;
   width: auto;
-  padding: var(--spacing-xx-sm) var(--spacing-md) !important;
+  padding: var(--padding-1) var(--padding-4) !important;
 }
 .tbl.is-cards thead th:has(.ck-btn)::after { content: attr(data-label); font: var(--text-md-semibold); letter-spacing: var(--letter-spacing-text-md); }
 /* Toda la franja acciona la casilla */
@@ -219,7 +219,7 @@
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: var(--spacing-sm) var(--spacing-md);
-  padding: var(--spacing-md);
+  padding: var(--padding-4);
 }
 .tbl.is-cards tbody tr:last-child { border-bottom: none; }
 .tbl.is-cards td {
@@ -242,6 +242,14 @@
 }
 .tbl.is-cards td[data-label]::first-letter { text-transform: uppercase; }
 
+/* Las reglas de columna de cada módulo (ancho fijo, max-width: 0 para recortar con «…», padding con !important)
+   están pensadas para la tabla de escritorio. Dentro de la tarjeta móvil cada celda es un bloque de la grilla:
+   sin ellas la celda no se queda en 0 px ni se parte letra por letra (p. ej. «Horario» en Cursos Preinscritos). */
+.tbl.is-cards td { width: auto; max-width: none; text-overflow: clip; hyphens: manual; }
+.tbl.is-cards td.pin-td-r,
+.tbl.is-cards td.pma-td-hor,
+.tbl.is-cards td.pmm-td-r { padding: 0 !important; }
+
 /* El primer dato identifica el registro y las acciones cierran la tarjeta: a todo el ancho */
 .tbl.is-cards td:first-child,
 .tbl.is-cards td:has(> .ck-btn) + td,
@@ -252,7 +260,7 @@
 
 /* Casilla de selección en la esquina de la tarjeta */
 .tbl.is-cards td:empty { display: none; }
-.tbl.is-cards tbody tr:has(> td > .ck-btn, > td > .ck) { padding-left: var(--spacing-x-lg); }
+.tbl.is-cards tbody tr:has(> td > .ck-btn, > td > .ck) { padding-left: var(--padding-12); }
 .tbl.is-cards td:has(> .ck-btn),
 .tbl.is-cards td:has(> .ck) { position: absolute; grid-area: auto; left: var(--spacing-md); top: var(--spacing-md); width: auto; padding: 0 !important; }
 .tbl.is-cards td > .ck-btn { margin: calc(var(--spacing-sm) * -1); }
@@ -260,13 +268,18 @@
 .tbl.is-cards .occ { width: auto; max-width: 180px; }
 
 @media (min-width: 768px) {
-  .tbl.is-cards tbody tr { grid-template-columns: repeat(4, minmax(0, 1fr)); padding: var(--spacing-md) var(--spacing-big); }
+  .tbl.is-cards tbody tr { grid-template-columns: repeat(4, minmax(0, 1fr)); padding: var(--padding-4) var(--padding-5); }
   .tbl.is-cards td:first-child,
   .tbl.is-cards td:has(> .ck-btn) + td,
   .tbl.is-cards td:has(> .ck) + td { grid-column: auto; }
   .tbl.is-cards td:has(> .row-actions) { grid-column: 4; align-self: center; }
 }
 
+/* Pantallas muy angostas (< 340px): una sola columna para que ningún dato quede aplastado */
+@media (max-width: 339px) {
+  .tbl.is-cards tbody tr { grid-template-columns: minmax(0, 1fr); }
+}
+
 @media (max-width: 767px) {
-  .empty-state { padding: var(--spacing-lg) var(--spacing-md); }
+  .empty-state { padding: var(--padding-10) var(--padding-4); }
 }

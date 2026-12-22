@@ -101,7 +101,7 @@
       periodo(pm, v) +
       sel('Producto', 'pm-prod', pm.f.prod, v.prods.map((p) => ({ value: p[0], label: p[1] })), 'pm.f:prod') +
       sel('Semestre', 'pm-sem', pm.f.sem, PM().SEMESTRES.map((x) => ({ value: x, label: x + ' Semestre' })), 'pm.f:sem') +
-      '<button type="button" class="btn btn--primary btn--lg pm-filters__btn" data-click="pm.buscar">' + App.icon('search', 16) + 'Buscar</button>' +
+      '<button type="button" class="btn btn--primary btn--large pm-filters__btn" data-click="pm.buscar">' + App.icon('search', 16) + 'Buscar</button>' +
       '</div></section>'
     );
   }
@@ -186,8 +186,8 @@
       v.sel.length + (v.sel.length === 1 ? ' sección seleccionada' : ' secciones seleccionadas') +
       '<span class="pm-summary__dot" aria-hidden="true">•</span>' + num(v.total) + ' alumnos totales</span>' +
       '<div class="card-foot__actions">' +
-      '<button type="button" class="btn btn--secondary" data-click="pm.cancel">Cancelar</button>' +
-      '<button type="button" class="' + App.cx('btn btn--primary', !v.canRun && 'is-faded') + '" data-click="pm.ask"' + (v.canRun ? '' : ' disabled') + '>Ejecutar Pre-Matrícula' + App.icon('arrowRight', 16) + '</button>' +
+      '<button type="button" class="btn btn--medium btn--secondary" data-click="pm.cancel">Cancelar</button>' +
+      '<button type="button" class="' + App.cx('btn btn--medium btn--primary', !v.canRun && 'is-faded') + '" data-click="pm.ask"' + (v.canRun ? '' : ' disabled') + '>Ejecutar Pre-Matrícula' + App.icon('arrowRight', 16) + '</button>' +
       '</div></div>'
     );
   }

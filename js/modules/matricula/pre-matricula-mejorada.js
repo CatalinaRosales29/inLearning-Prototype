@@ -82,7 +82,7 @@
       App.PSelect.render({ id: 'pmm-prog', value: v.prog, options: App.PSelect.options(PROGRAMAS), height: 44, onChange: 'pmm.set:pmmProg' }) + '</label>' +
       '<div class="field"><label for="pmm-per">Periodo</label><div class="pmm-row">' +
       '<input id="pmm-per" class="input pmm-ro" type="text" value="' + esc(v.per) + '" disabled>' +
-      '<button type="button" class="btn btn--secondary pmm-btn" data-click="pmm.abrirPer">' + App.icon('search', 16) + 'Periodo</button>' +
+      '<button type="button" class="btn btn--medium btn--secondary pmm-btn" data-click="pmm.abrirPer">' + App.icon('search', 16) + 'Periodo</button>' +
       '</div></div>' +
       '<span class="pmm-filters__gap" aria-hidden="true"></span>' +
       '<label class="field">Producto' +
@@ -90,7 +90,7 @@
       '<div class="field"><span id="pmm-sem-l">Semestre</span><div class="pmm-row">' +
       '<div class="pmm-row__grow">' +
       App.PSelect.render({ id: 'pmm-sem', value: v.sem, options: opts(TODOS, SEMESTRES), height: 44, onChange: 'pmm.set:pmmSem', ariaLabel: 'Semestre' }) + '</div>' +
-      '<button type="button" class="btn btn--primary pmm-btn" data-click="pmm.buscar">' + App.icon('search', 16, { stroke: 'var(--color-white)' }) + 'Buscar</button>' +
+      '<button type="button" class="btn btn--medium btn--primary pmm-btn" data-click="pmm.buscar">' + App.icon('search', 16, { stroke: 'var(--color-white)' }) + 'Buscar</button>' +
       '</div></div>' +
       '</div></section>'
     );
@@ -174,9 +174,9 @@
     const hay = v.todas.length > 0;
     return (
       '<div class="pmm-foot">' +
-      '<button type="button" class="btn btn--secondary" ' + (hay ? 'data-click="pmm.marcar"' : 'disabled') + '>' + App.icon('check', 16) + 'Marcar</button>' +
-      '<button type="button" class="btn btn--secondary" ' + (hay ? 'data-click="pmm.desmarcar"' : 'disabled') + '>' + App.icon('close', 16) + 'Desmarcar</button>' +
-      '<button type="button" class="btn btn--primary" ' + (hay ? 'data-click="pmm.grabar"' : 'disabled') + '>' + ICON_SAVE + 'Grabar</button>' +
+      '<button type="button" class="btn btn--medium btn--secondary" ' + (hay ? 'data-click="pmm.marcar"' : 'disabled') + '>' + App.icon('check', 16) + 'Marcar</button>' +
+      '<button type="button" class="btn btn--medium btn--secondary" ' + (hay ? 'data-click="pmm.desmarcar"' : 'disabled') + '>' + App.icon('close', 16) + 'Desmarcar</button>' +
+      '<button type="button" class="btn btn--medium btn--primary" ' + (hay ? 'data-click="pmm.grabar"' : 'disabled') + '>' + ICON_SAVE + 'Grabar</button>' +
       '<span class="pmm-foot__info">' + v.marcadas.length + ' de ' + v.todas.length + ' filas marcadas</span>' +
       '</div>'
     );
@@ -208,7 +208,7 @@
       ).join('') +
       '</tbody></table></div></div>' +
       '<div class="pmm-foot pmm-foot--res"><span class="pmm-foot__info">Se pre-matricula como máximo el neto de cada sección anterior.</span>' +
-      '<button type="button" class="btn btn--secondary" data-click="pmm.tab:promo">' + App.icon('chevLeft', 15, { sw: 2.2 }) + 'Volver a Promociones y Secciones</button></div>'
+      '<button type="button" class="btn btn--medium btn--secondary" data-click="pmm.tab:promo">' + App.icon('chevLeft', 15, { sw: 2.2 }) + 'Volver a Promociones y Secciones</button></div>'
     );
   }
 
@@ -225,7 +225,7 @@
         '<div class="backdrop" data-key="pmm-per" data-keydown="pmm.perKey"><div class="modal modal--plain pmm-permodal" role="dialog" aria-modal="true" aria-labelledby="pmm-per-t">' +
         '<div class="modal__head"><div class="pmm-permodal__titles"><span id="pmm-per-t" class="modal__title">Seleccionar periodo</span>' +
         '<span class="modal__sub">Elige el periodo de la pre-matrícula.</span></div>' +
-        '<button type="button" class="close-btn close-btn--sm" title="Cerrar" aria-label="Cerrar" data-click="pmm.cerrarPer">' + App.icon('close', 18) + '</button></div>' +
+        '<button type="button" class="close-btn close-btn--small" title="Cerrar" aria-label="Cerrar" data-click="pmm.cerrarPer">' + App.icon('close', 18) + '</button></div>' +
         '<div class="pmm-permodal__list" role="radiogroup" aria-labelledby="pmm-per-t">' +
         PERIODOS.map(([id, desc], i) => {
           const on = v.per === id;

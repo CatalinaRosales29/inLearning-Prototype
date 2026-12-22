@@ -60,7 +60,7 @@
       '<div class="modal__head"><div class="promo-modal__head-text">' +
       '<span id="promo-modal-title" class="modal__title">' + (edit ? 'Editar promoción' : 'Nueva promoción') + '</span>' +
       '<span class="modal__sub">Código: <strong>' + esc(D.codeOf(f)) + '</strong></span></div>' +
-      '<button type="button" class="close-btn close-btn--sm" title="Cerrar" aria-label="Cerrar" data-click="promoForm.close">' + App.icon('close', 18) + '</button></div>' +
+      '<button type="button" class="close-btn close-btn--small" title="Cerrar" aria-label="Cerrar" data-click="promoForm.close">' + App.icon('close', 18) + '</button></div>' +
       '<div class="promo-modal__body">' +
       sel('Producto', 'producto', f, o('', D.PRODUCTOS, 'code', 'name'), true) +
       sel('Periodo', 'periodo', f, o('', D.PERIODOS_FORM)) +
@@ -72,8 +72,8 @@
       sel('Estado', 'estado', f, o('', D.ESTADOS), true) +
       (s.formError ? App.feedback.inline({ type: 'error', title: 'No se puede guardar la promoción', text: s.formError, cls: 'form-error' }) : '') +
       '</div><div class="modal__foot">' +
-      '<button type="button" class="btn btn--secondary" data-click="promoForm.close">Cancelar</button>' +
-      '<button type="button" class="btn btn--primary" data-click="promoForm.save">' + (edit ? 'Guardar cambios' : 'Crear promoción') + '</button>' +
+      '<button type="button" class="btn btn--medium btn--secondary" data-click="promoForm.close">Cancelar</button>' +
+      '<button type="button" class="btn btn--medium btn--primary" data-click="promoForm.save">' + (edit ? 'Guardar cambios' : 'Crear promoción') + '</button>' +
       '</div></div></div>'
     );
   }

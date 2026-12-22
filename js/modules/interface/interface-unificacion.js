@@ -152,8 +152,8 @@
       '<p class="iu-audit">Creado por: ' + esc(r.creado.por) + ' (' + esc(r.creado.fecha) + ')' +
       '<span class="iu-audit__dot" aria-hidden="true">•</span>Actualizado por: ' + esc(r.actualizado.por) + ' (' + esc(r.actualizado.fecha) + ')</p>' +
       '<div class="card-foot__actions">' +
-      '<button type="button" class="btn btn--secondary" data-click="iu.grabar">Grabar</button>' +
-      '<button type="button" class="' + App.cx('btn btn--primary', !v.canRun && 'is-faded') + '" data-click="iu.ask"' +
+      '<button type="button" class="btn btn--medium btn--secondary" data-click="iu.grabar">Grabar</button>' +
+      '<button type="button" class="' + App.cx('btn btn--medium btn--primary', !v.canRun && 'is-faded') + '" data-click="iu.ask"' +
       (v.canRun ? '' : ' disabled title="' + (r.unif ? 'Las cuotas de este alumno ya se unificaron' : 'Selecciona al menos dos cuotas') + '"') + '>' +
       'Ejecutar Unificación' + App.icon('arrowRight', 16) + '</button>' +
       '</div></div>'

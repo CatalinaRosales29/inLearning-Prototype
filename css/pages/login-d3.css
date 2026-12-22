@@ -58,8 +58,8 @@ html.login-d3 .l2-art__sub { font-size: 15px; opacity: 0.9; }
 html.login-d3 .l2-dots { margin: 22px 0 0; }
 
 /* ---------- Panel derecho: formulario con alineación vertical equilibrada ---------- */
-html.login-d3 .lg-main { min-width: 0; height: 100%; padding: 0 clamp(24px, 4vw, 64px); overflow-y: auto; overscroll-behavior: contain; }
-html.login-d3 .lg-main__center { min-height: 100%; align-items: center; justify-content: center; padding: clamp(24px, 5vh, 56px) 0; }
+html.login-d3 .lg-main { min-width: 0; height: 100%; padding: 0 clamp(var(--padding-6), 4vw, var(--padding-16)); overflow-y: auto; overscroll-behavior: contain; }
+html.login-d3 .lg-main__center { min-height: 100%; align-items: center; justify-content: center; padding: clamp(var(--padding-6), 5vh, var(--padding-14)) 0; }
 html.login-d3 .lg-form { width: 100%; max-width: 420px; }
 
 /* Encabezado centrado */
@@ -90,10 +90,10 @@ html.login-d3 .l3-help {
 }
 html.login-d3 body.login .l3-help a { font-weight: var(--font-weight-semibold); color: var(--zg-accent); text-decoration: none; }
 html.login-d3 body.login .l3-help a:hover { color: var(--zg-accent-h); text-decoration: underline; }
-html.login-d3 body.login .l3-help a:focus-visible { outline: 1px solid var(--color-info-main); outline-offset: 2px; border-radius: 2px; }
+html.login-d3 body.login .l3-help a:focus-visible { outline: 1px solid var(--color-info-main); outline-offset: 2px; border-radius: var(--border-radius-xs); }
 
 /* Línea divisoria muy tenue, logos de las escuelas y derechos */
-html.login-d3 .l2-foot { margin-top: clamp(16px, 3vh, 28px); padding-top: clamp(14px, 2.4vh, 22px); border-top: 1px solid #f1f1f3; }
+html.login-d3 .l2-foot { margin-top: clamp(16px, 3vh, 28px); padding-top: clamp(var(--padding-4), 2.4vh, var(--padding-6)); border-top: 1px solid #f1f1f3; }
 html.login-d3 .l2-logos { gap: 24px; }
 html.login-d3 .l2-logo--zegel { height: 30px; }
 html.login-d3 .l2-logo--idat { height: 36px; }
@@ -121,8 +121,8 @@ html.login-d3 .l2-copy { margin-top: clamp(16px, 2vh, 20px); }
   html.login-d3 .l2-art { flex: none; height: 340px; border-radius: 0; }
   html.login-d3 .l3-logo { top: 28px; left: 32px; width: 180px; }
   html.login-d3 .l2-art__copy { left: 32px; right: 32px; bottom: 24px; }
-  html.login-d3 .lg-main { height: auto; overflow: visible; padding: 0 32px; }
-  html.login-d3 .lg-main__center { min-height: 0; padding: 32px 0 28px; }
+  html.login-d3 .lg-main { height: auto; overflow: visible; padding: 0 var(--padding-8); }
+  html.login-d3 .lg-main__center { min-height: 0; padding: var(--padding-8) 0 var(--padding-7); }
 }
 @media (max-width: 767px) {
   html.login-d3 .lg { padding: 0; }
@@ -131,8 +131,8 @@ html.login-d3 .l2-copy { margin-top: clamp(16px, 2vh, 20px); }
   html.login-d3 .l2-art__copy { left: 20px; right: 20px; bottom: 18px; }
   html.login-d3 .l2-art__title { font-size: 19px; }
   html.login-d3 .l2-art__sub { font-size: 13px; }
-  html.login-d3 .lg-main { padding: 0 20px; }
-  html.login-d3 .lg-main__center { padding: 24px 0 20px; }
+  html.login-d3 .lg-main { padding: 0 var(--padding-5); }
+  html.login-d3 .lg-main__center { padding: var(--padding-6) 0 var(--padding-5); }
   html.login-d3 .l2-title { font-size: 34px; }
   html.login-d3 .l3-help { font-size: 13px; }
 }

@@ -56,7 +56,7 @@
       App.ui.pageHead(
         'Promociones',
         'Oferta académica por periodo, producto, ciclo y sede. Desde aquí se abren las secciones y la matrícula.',
-        App.when(App.access.can('promo.crear'), '<button type="button" class="btn btn--primary page-head__action" data-click="promo.new">' + App.icon('plus', 16) + 'Nueva promoción</button>')
+        App.when(App.access.can('promo.crear'), '<button type="button" class="btn btn--medium btn--primary page-head__action" data-click="promo.new">' + App.icon('plus', 16) + 'Nueva promoción</button>')
       ) +
       '<div class="filters">' +
       sh.filterField('Periodo', 'filters__w200', { id: 'f-periodo', value: s.fPeriodo, options: App.PSelect.options('Todos=Todos', periodos), onChange: 'promo.set:fPeriodo' }, true) +

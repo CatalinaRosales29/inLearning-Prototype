@@ -122,7 +122,7 @@
     return (
       '<div class="backdrop" data-key="usr-modal"><div class="modal usr-modal" role="dialog" aria-modal="true" aria-labelledby="usr-modal-title">' +
       '<div class="modal__head"><span id="usr-modal-title" class="modal__title">' + (f.id ? 'Editar usuario' : 'Nuevo usuario') + '</span>' +
-      '<button type="button" class="close-btn close-btn--sm" title="Cerrar" aria-label="Cerrar" data-click="usrForm.close">' + App.icon('close', 18) + '</button></div>' +
+      '<button type="button" class="close-btn close-btn--small" title="Cerrar" aria-label="Cerrar" data-click="usrForm.close">' + App.icon('close', 18) + '</button></div>' +
       '<div class="usr-modal__body">' +
       text(s, 'Nombre y apellido', 'nombre', 'text', 'Ej. Lucía Fernández') +
       text(s, 'Correo electrónico', 'correo', 'text', 'nombre@inlearning.edu.pe') +
@@ -132,8 +132,8 @@
       (App.db.esAdmin(s.usuarios.find((u) => u.id === f.id)) ? sel(s, 'Estado', 'estado', D().ESTADOS, { disabled: true, hint: 'La cuenta principal siempre está activa.' }) : sel(s, 'Estado', 'estado', D().ESTADOS)) +
       alcance(s) +
       '</div><div class="modal__foot">' +
-      '<button type="button" class="btn btn--secondary" data-click="usrForm.close">Cancelar</button>' +
-      '<button type="button" class="btn btn--primary" data-click="usrForm.save">' + (f.id ? 'Guardar cambios' : 'Crear usuario') + '</button>' +
+      '<button type="button" class="btn btn--medium btn--secondary" data-click="usrForm.close">Cancelar</button>' +
+      '<button type="button" class="btn btn--medium btn--primary" data-click="usrForm.save">' + (f.id ? 'Guardar cambios' : 'Crear usuario') + '</button>' +
       '</div></div></div>'
     );
   }

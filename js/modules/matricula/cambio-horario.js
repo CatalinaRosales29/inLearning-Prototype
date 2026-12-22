@@ -94,7 +94,7 @@
       '<div class="hf-ctx__top"><div class="hf-ctx__id"><span class="hf-ctx__avatar" aria-hidden="true">' + App.format.initials(a.nombre) + '</span>' +
       '<div class="hf-ctx__text"><h2 id="hf-nombre" class="hf-ctx__name">' + esc(a.nombre) + '</h2>' +
       '<div class="hf-ctx__meta"><span>' + a.codigo + '</span>' + a.estados.map((e) => chip(e === 'Matriculado' ? 'ok' : 'neutral', e)).join('') + '</div></div></div>' +
-      '<button type="button" class="btn btn--secondary" id="hf-btn-seccion" data-click="hf.abrir">' + App.icon('Sync', 16) + 'Cambiar turno/sección completa</button></div>' +
+      '<button type="button" class="btn btn--medium btn--secondary" id="hf-btn-seccion" data-click="hf.abrir">' + App.icon('Sync', 16) + 'Cambiar turno/sección completa</button></div>' +
       '<dl class="info-strip hf-strip">' +
       [['Promoción / Carrera', a.programa.promocion], ['Sección actual', v.seccion.id + ' · ' + v.seccion.turno], ['Periodo', a.periodo],
         ['Fecha de inicio', App.format.dates(a.inicio)], ['Condición', a.condicion]]
@@ -157,8 +157,8 @@
           '</span></button>'
         );
       }).join('') +
-      '</div><div class="modal__foot hf-dr__foot"><button type="button" class="btn btn--secondary" data-click="hf.cerrar">Cancelar</button>' +
-      '<button type="button" class="btn btn--primary" data-click="hf.aplicar"' + (!p.sel || p.sel === enUso(v, p.curso) ? ' disabled' : '') + '>' + (curso ? 'Aplicar horario' : 'Aplicar a todos') + '</button></div>' +
+      '</div><div class="modal__foot hf-dr__foot"><button type="button" class="btn btn--medium btn--secondary" data-click="hf.cerrar">Cancelar</button>' +
+      '<button type="button" class="btn btn--medium btn--primary" data-click="hf.aplicar"' + (!p.sel || p.sel === enUso(v, p.curso) ? ' disabled' : '') + '>' + (curso ? 'Aplicar horario' : 'Aplicar a todos') + '</button></div>' +
       '</div></div>'
     );
   }

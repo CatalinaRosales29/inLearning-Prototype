@@ -93,7 +93,7 @@
 
   /* ------------------------- Formulario (4 filas) ------------------------- */
   const sq = (action, enabled, label, contenido) =>
-    '<button type="button" class="btn btn--secondary pin-dots" aria-label="' + esc(label) + '" title="' + esc(label) + '"' +
+    '<button type="button" class="btn btn--medium btn--secondary pin-dots" aria-label="' + esc(label) + '" title="' + esc(label) + '"' +
     (enabled ? ' data-click="' + action + '"' : ' disabled') + '>' + (contenido || '<span aria-hidden="true">…</span>') + '</button>';
   const input = (id, valor, label, cls) =>
     '<input id="' + id + '" class="' + App.cx('input pin-ro', cls) + '" type="text" value="' + esc(valor || '') + '" disabled title="' + esc(valor || '') + '"' + (label ? ' aria-label="' + esc(label) + '"' : '') + '>';
@@ -171,7 +171,7 @@
         : '<div class="chm-fpop" role="dialog" aria-label="Filtrar ' + esc(label) + '">' +
           '<input id="pma-f-' + col + '" class="input chm-fpop__input" type="text" autocomplete="off" placeholder="Contiene…" value="' + esc(val) + '" data-input="pma.fText:' + col + '" data-keydown="pma.fKey">' +
           '<div class="chm-fpop__foot">' + (val ? '<button type="button" class="link-btn" data-click="pma.fClear:' + col + '">Limpiar</button>' : '<span></span>') +
-          '<button type="button" class="btn btn--primary btn--sm" data-click="pma.fClose">Aplicar</button></div></div>';
+          '<button type="button" class="btn btn--primary btn--small" data-click="pma.fClose">Aplicar</button></div></div>';
     }
     return (
       '<th class="' + App.cx('chm-th', cls) + '"><span class="chm-th__in">' + (lead || esc(label)) +
@@ -230,7 +230,7 @@
   function detalle(s, v) {
     const t = [['cursos', 'Cursos Preinscritos', v.a ? v.marcados.length : null], ['pagante', 'Pagante', null]];
     const btn = (label, icono, action, enabled, cls) =>
-      '<button type="button" class="' + App.cx('btn', cls || 'btn--secondary') + '" ' + (enabled ? 'data-click="' + action + '"' : 'disabled aria-disabled="true"') + '>' + icono + esc(label) + '</button>';
+      '<button type="button" class="' + App.cx('btn btn--medium', cls || 'btn--secondary') + '" ' + (enabled ? 'data-click="' + action + '"' : 'disabled aria-disabled="true"') + '>' + icono + esc(label) + '</button>';
     const vivo = v.a && !v.anulado;
     const estado = !v.a ? 'Busca un alumno para empezar'
       : v.anulado ? 'Pre-matrícula anulada'
@@ -262,12 +262,12 @@
   const modal = (key, titulo, sub, cuerpo, cls) =>
     '<div class="backdrop" data-key="pma-' + key + '" data-keydown="pma.modalKey"><div class="' + App.cx('modal modal--plain pin-modal', cls) + '" role="dialog" aria-modal="true" aria-labelledby="pma-' + key + '-t">' +
     '<div class="modal__head"><div class="pin-modal__titles"><span id="pma-' + key + '-t" class="modal__title">' + esc(titulo) + '</span><span class="modal__sub">' + sub + '</span></div>' +
-    '<button type="button" class="close-btn close-btn--sm" title="Cerrar" aria-label="Cerrar" data-click="pma.cerrar">' + App.icon('close', 18) + '</button></div>' +
+    '<button type="button" class="close-btn close-btn--small" title="Cerrar" aria-label="Cerrar" data-click="pma.cerrar">' + App.icon('close', 18) + '</button></div>' +
     cuerpo + '</div></div>';
   const fila = (key, action, celdas, on) =>
     '<tr class="' + App.cx('tbl__row tbl__row--hover tbl__row--click', on && 'is-on') + '" tabindex="0" data-key="' + key + '" data-click="' + action + '" data-keydown="pma.filaKey" data-act="' + action + '">' + celdas + '</tr>';
   const pie = (cancelar, primario) =>
-    '<div class="pma-mfoot"><button type="button" class="btn btn--secondary" data-click="pma.cerrar">' + esc(cancelar) + '</button>' + (primario || '') + '</div>';
+    '<div class="pma-mfoot"><button type="button" class="btn btn--medium btn--secondary" data-click="pma.cerrar">' + esc(cancelar) + '</button>' + (primario || '') + '</div>';
 
   function modalAlumno(s, v) {
     const q = norm(s.pmaQ);
@@ -304,7 +304,7 @@
           '</tbody></table></div><p class="pin-note pma-total">Total: <strong>' + soles(v.total) + '</strong>' + (v.beca[2] ? ' · ' + esc(v.beca[1]) + ' (' + v.beca[2] + ' %)' : '') + '</p>'
         : '<div class="empty-state empty-state--sm">Elige el número de cuotas para generar el cronograma.</div>') +
       '</div>' +
-      pie('Cerrar', pendiente ? '<button type="button" class="btn btn--primary" data-click="pma.pagar">' + App.icon('check', 16) + 'Registrar pago de la cuota 1</button>' : ''));
+      pie('Cerrar', pendiente ? '<button type="button" class="btn btn--medium btn--primary" data-click="pma.pagar">' + App.icon('check', 16) + 'Registrar pago de la cuota 1</button>' : ''));
   }
 
   function modalBeca(s, v) {
@@ -316,14 +316,14 @@
         App.ui.radio(elegida === b[0]) + '<span class="pin-desc__txt"><strong>' + esc(b[1]) + '</strong><span>Cuota: ' + soles(TARIFA * (1 - b[2] / 100)) + '</span></span>' +
         '<span class="pin-desc__pct">' + b[2] + ' %</span></button>').join('') + '</div>' +
       '<p class="pin-note">Al aplicar la beca la ficha pasa a edición; graba para regenerar la orden de pago.</p>' +
-      pie('Cancelar', '<button type="button" class="btn btn--primary" data-click="pma.becaOk">Aplicar</button>'));
+      pie('Cancelar', '<button type="button" class="btn btn--medium btn--primary" data-click="pma.becaOk">Aplicar</button>'));
   }
 
   function modalVincular(s, v) {
     return modal('vinc', 'Vincular a ticket', 'Relaciona esta pre-matrícula con el ticket de atención del alumno.',
       '<div class="pma-vinc"><label class="field">Nro. de ticket<input id="pma-tk" class="input" type="text" autocomplete="off" placeholder="Ej. TK-2019-00451" value="' + esc(s.pmaTk != null ? s.pmaTk : v.ticket) + '" data-input="pma.tk"></label>' +
       '<label class="field">Observación<textarea id="pma-tkobs" class="input pma-textarea" rows="3" placeholder="Motivo del ajuste (opcional)" data-input="pma.tkObs">' + esc(s.pmaTkObs || '') + '</textarea></label></div>' +
-      pie('Cancelar', '<button type="button" class="btn btn--primary" data-click="pma.vincular">' + ICO.link + 'Vincular</button>'));
+      pie('Cancelar', '<button type="button" class="btn btn--medium btn--primary" data-click="pma.vincular">' + ICO.link + 'Vincular</button>'));
   }
 
   function confirmacion(s, v) {
@@ -354,7 +354,7 @@
       '<span class="confirm__icon">' + App.icon('info', 28) + '</span>' +
       '<span id="pma-aviso-t" class="confirm__title pin-dlg__msg">' + esc(s.pmaAviso.t) + '</span>' +
       (s.pmaAviso.d ? '<span id="pma-aviso-d" class="confirm__desc">' + s.pmaAviso.d + '</span>' : '') +
-      '<div class="confirm__actions pin-dlg__actions"><button type="button" id="pma-aviso-ok" class="btn btn--primary" data-click="pma.aceptar">Aceptar</button></div>' +
+      '<div class="confirm__actions pin-dlg__actions"><button type="button" id="pma-aviso-ok" class="btn btn--medium btn--primary" data-click="pma.aceptar">Aceptar</button></div>' +
       '</div></div>'
     );
   }

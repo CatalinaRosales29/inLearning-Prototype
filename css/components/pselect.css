@@ -12,9 +12,9 @@
   width: 100%;
   height: 44px;
   border: 1px solid var(--zg-field);
-  border-radius: 6px;
+  border-radius: var(--border-radius-md);
   background: var(--color-white);
-  box-shadow: 0 1px 2px 0 var(--color-alpha-black-8);
+  box-shadow: var(--shadow-xs);
   cursor: pointer;
   transition: border-color 0.2s, box-shadow 0.2s;
   outline: none;
@@ -34,7 +34,7 @@
 .ps__label {
   flex: 1;
   min-width: 0;
-  padding: 0 var(--spacing-sm);
+  padding: 0 var(--padding-3);
   font: var(--text-md-regular);
   letter-spacing: var(--letter-spacing-text-md);
   color: var(--zg-ink);
@@ -60,14 +60,14 @@
   max-width: min(480px, calc(100vw - var(--spacing-md)));
   background: var(--color-white);
   border: 1px solid var(--zg-line);
-  border-radius: 6px;
-  box-shadow: 0 4px 6px -1px var(--color-alpha-black-8), 0 2px 4px -2px var(--color-alpha-black-8);
+  border-radius: var(--border-radius-md);
+  box-shadow: var(--shadow-sm);
   overflow: hidden;
 }
 
 .ps__list {
   margin: 0;
-  padding: var(--spacing-xx-sm);
+  padding: var(--padding-1);
   list-style: none;
   max-height: min(240px, var(--ps-max, 240px)); /* --ps-max: alto libre en la ventana (pselect.js) */
   overflow-x: hidden;
@@ -82,8 +82,8 @@
 
 .ps__opt {
   flex-shrink: 0; /* conserva su alto: si no caben todas, la lista se desplaza */
-  padding: var(--spacing-x-sm) var(--spacing-sm);
-  border-radius: 4px;
+  padding: var(--padding-2) var(--padding-3);
+  border-radius: var(--border-radius-sm);
   font: var(--text-md-regular);
   letter-spacing: var(--letter-spacing-text-md);
   cursor: pointer;
@@ -97,7 +97,7 @@
 .ps__opt.is-sel.is-focus { background: var(--zg-tint2); }
 
 .ps__empty {
-  padding: var(--spacing-x-sm) var(--spacing-sm);
+  padding: var(--padding-2) var(--padding-3);
   font: var(--text-md-regular);
   letter-spacing: var(--letter-spacing-text-md);
   color: var(--zg-muted);
@@ -106,7 +106,7 @@
 /* Buscador dentro del panel (PSelect con search: true) */
 .ps__search {
   position: relative;
-  padding: var(--spacing-x-sm) var(--spacing-x-sm) var(--spacing-xx-sm);
+  padding: var(--padding-2) var(--padding-2) var(--padding-1);
   border-bottom: 1px solid var(--zg-soft);
 }
 .ps__search-icon {
@@ -121,9 +121,9 @@
 .ps__search-input {
   width: 100%;
   height: 36px;
-  padding: 0 var(--spacing-sm) 0 var(--spacing-xxx-big);
+  padding: 0 var(--padding-3) 0 var(--padding-8);
   border: 1px solid var(--zg-line);
-  border-radius: 6px;
+  border-radius: var(--border-radius-md);
   background: var(--color-white);
   color: var(--zg-ink);
   font: var(--text-md-regular);
@@ -143,7 +143,7 @@
 @media (max-width: 1023px) {
   /* El valor elegido se lee completo, en dos líneas si hace falta (gana a la altura en línea) */
   .ps__box { height: auto !important; }
-  .ps__label { white-space: normal; padding: var(--spacing-x-sm) 0 var(--spacing-x-sm) var(--spacing-sm); }
+  .ps__label { white-space: normal; padding: var(--padding-2) 0 var(--padding-2) var(--padding-3); }
   .ps__arrow { height: 42px; }
 }
 

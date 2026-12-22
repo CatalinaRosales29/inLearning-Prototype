@@ -108,7 +108,7 @@
       '<div class="rol-acc__head" data-click="rolForm.acc:' + i + '">' +
       '<button type="button" class="rol-acc__toggle" id="rol-acc-h-' + i + '" aria-expanded="' + open + '" aria-controls="rol-acc-p-' + i + '">' + esc(nombre) + '</button>' +
       '<span class="' + App.cx('rol-acc__count', n > 0 && 'is-on') + '" aria-label="' + n + ' de ' + total + ' permisos activos">' + n + '/' + total + '</span>' +
-      '<button type="button" class="btn btn--secondary rol-mini" data-click="rolForm.seccion:' + i + '">' + (n === total ? 'Quitar módulo' : 'Marcar módulo') + '</button>' +
+      '<button type="button" class="btn btn--medium btn--secondary rol-mini" data-click="rolForm.seccion:' + i + '">' + (n === total ? 'Quitar módulo' : 'Marcar módulo') + '</button>' +
       '<span class="rol-acc__chev" aria-hidden="true">' + App.icon('chevDown', 18) + '</span>' +
       '</div>' +
       // Siempre en el DOM para animar la altura; cerrado queda inerte (fuera del foco y del lector).
@@ -126,8 +126,8 @@
       '<div class="rol-perm__bar"><div class="rol-perm__title"><span id="rol-f-perm">Permisos del rol</span>' +
       '<span class="rol-badge" aria-live="polite">' + n + ' de ' + total + ' activos</span></div>' +
       '<div class="rol-perm__acts">' +
-      '<button type="button" class="btn btn--secondary rol-mini" data-click="rolForm.todos:1"' + (n === total ? ' disabled' : '') + '>Marcar todo</button>' +
-      '<button type="button" class="btn btn--secondary rol-mini" data-click="rolForm.todos:0"' + (n === 0 ? ' disabled' : '') + '>Quitar todo</button>' +
+      '<button type="button" class="btn btn--medium btn--secondary rol-mini" data-click="rolForm.todos:1"' + (n === total ? ' disabled' : '') + '>Marcar todo</button>' +
+      '<button type="button" class="btn btn--medium btn--secondary rol-mini" data-click="rolForm.todos:0"' + (n === 0 ? ' disabled' : '') + '>Quitar todo</button>' +
       '</div></div>' +
       error(s, 'permisos') +
       '<div class="' + App.cx('rol-accs', s.rErr.permisos && 'is-error') + '">' + D().SECCIONES.map((sec, k) => acordeon(s, sec, k)).join('') + '</div>' +
@@ -141,7 +141,7 @@
     return (
       '<div class="backdrop" data-key="rol-form"><div class="modal rol-modal rol-modal--form" role="dialog" aria-modal="true" aria-labelledby="rol-form-title">' +
       '<div class="modal__head"><span id="rol-form-title" class="modal__title">' + (f.id ? 'Editar rol' : 'Nuevo rol') + '</span>' +
-      '<button type="button" class="close-btn close-btn--sm" title="Cerrar" aria-label="Cerrar" data-click="rolForm.close">' + App.icon('close', 18) + '</button></div>' +
+      '<button type="button" class="close-btn close-btn--small" title="Cerrar" aria-label="Cerrar" data-click="rolForm.close">' + App.icon('close', 18) + '</button></div>' +
       '<div class="rol-modal__body">' +
       '<div class="rol-basic">' +
       text(s, 'Nombre del rol', 'nombre', 40, 'Ej. Coordinador académico', f.sistema) +
@@ -151,8 +151,8 @@
         ? '<div class="rol-note" role="note">' + App.icon('lock', 18) + '<span>Es un rol protegido del sistema: conserva todos los permisos en todas las instituciones y siempre está activo. Solo puedes cambiar su descripción.</span></div>'
         : permisosPanel(s)) +
       '</div><div class="modal__foot">' +
-      '<button type="button" class="btn btn--secondary" data-click="rolForm.close">Cancelar</button>' +
-      '<button type="button" class="btn btn--primary" data-click="rolForm.save">' + (f.id ? 'Guardar cambios' : 'Crear rol') + '</button>' +
+      '<button type="button" class="btn btn--medium btn--secondary" data-click="rolForm.close">Cancelar</button>' +
+      '<button type="button" class="btn btn--medium btn--primary" data-click="rolForm.save">' + (f.id ? 'Guardar cambios' : 'Crear rol') + '</button>' +
       '</div></div></div>'
     );
   }

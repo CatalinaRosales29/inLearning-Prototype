@@ -1,87 +1,463 @@
-/* Botones del sistema (gestión académica) */
+/* Botones del sistema (gestión académica) · Design System EVA 2.0 · «Icon + label»
+   Estructura modular: la base solo define estructura; el tamaño sale de .btn--small | .btn--medium | .btn--large
+   (siempre se escribe explícito: <button class="btn btn--medium btn--primary-idat">); el color, de la variante.
+   El radio, la sombra, el grosor del borde y el peso del texto son los propios del proyecto.
+   Solo usa tokens existentes (colors.css, themes.css, typography.css, spacing.css).
 
+   Orden:
+     1. Base (estructura, sin dimensiones)
+     2. Tamaños (small, medium, large)
+     3. Paleta por marca (tokens que comparten primarios y secundarios)
+     4. Primarios por marca (relleno)
+     5. Secundarios por marca (contorno)
+     6. Neutros del Figma (neutral, tertiary, white, dark)
+     7. Clases del proyecto que ya usan las vistas
+     8. Estados (disabled, faded, loader)
+     9. Otros botones del sistema
+    10. Responsive */
+
+/* ==========================================================================
+   1. Base: neutra en dimensiones (sin height, padding horizontal ni font-size)
+   ========================================================================== */
 .btn {
-  height: 40px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: var(--spacing-x-sm);
   white-space: nowrap;
   border-radius: var(--zg-btn-r);
-  font: var(--text-md-semibold);
-  letter-spacing: var(--letter-spacing-text-md);
+  font-weight: var(--font-weight-semibold);
   cursor: pointer;
   flex-shrink: 0;
+  transition: background-color 0.15s ease, border-color 0.15s ease, opacity 0.15s ease;
 }
-.btn--sm { height: 36px; font: var(--text-md-semibold); letter-spacing: var(--letter-spacing-text-md); }
-.btn--lg { height: 44px; }
-.btn--block { width: 100%; }
 
-/* Primario: fondo de marca */
+.btn svg,
+.btn i {
+  flex-shrink: 0;
+}
+
+.btn--block {
+  width: 100%;
+}
+
+/* ==========================================================================
+   2. Tamaños «Icon + label» (de menor a mayor): alto · padding horizontal · texto · ícono
+   --btn-halo es el radio del círculo de hover de los secundarios, proporcional al alto.
+   ========================================================================== */
+
+/* Small: 32px · texto 12px · ícono 14px */
+.btn--small {
+  --btn-halo: 22px;
+  height: 32px;
+  padding: 0 var(--padding-6);
+  font: var(--text-sm-semibold);
+  letter-spacing: var(--letter-spacing-text-sm);
+}
+
+.btn--small svg,
+.btn--small i {
+  width: 14px;
+  height: 14px;
+  font-size: 14px;
+}
+
+/* Medium: 40px · texto 14px · ícono 16px */
+.btn--medium {
+  --btn-halo: 28px;
+  height: 40px;
+  padding: 0 var(--padding-6);
+  font: var(--text-md-semibold);
+  letter-spacing: var(--letter-spacing-text-md);
+}
+
+.btn--medium svg,
+.btn--medium i {
+  width: 16px;
+  height: 16px;
+  font-size: 16px;
+}
+
+/* Large: 48px · texto 14px · ícono 20px */
+.btn--large {
+  --btn-halo: 33px;
+  height: 48px;
+  padding: 0 var(--padding-6);
+  font: var(--text-md-semibold);
+  letter-spacing: var(--letter-spacing-text-md);
+}
+
+.btn--large svg,
+.btn--large i {
+  width: 20px;
+  height: 20px;
+  font-size: 20px;
+}
+
+/* ==========================================================================
+   3. Paleta por marca
+   Cada marca declara cuatro tonos que usan sus dos variantes (primaria y secundaria):
+     --b-main (500) · --b-hover (400) · --b-press (600) · --b-soft (50)
+   ========================================================================== */
+.btn--primary-idat,
+.btn--secondary-idat {
+  --b-main: var(--color-idat-500);
+  --b-hover: var(--color-idat-400);
+  --b-press: var(--color-idat-600);
+  --b-soft: var(--color-idat-50);
+}
+
+.btn--primary-zegel,
+.btn--secondary-zegel {
+  --b-main: var(--color-zegel-500);
+  --b-hover: var(--color-zegel-400);
+  --b-press: var(--color-zegel-600);
+  --b-soft: var(--color-zegel-50);
+}
+
+.btn--primary-corriente,
+.btn--secondary-corriente {
+  --b-main: var(--color-corriente-500);
+  --b-hover: var(--color-corriente-400);
+  --b-press: var(--color-corriente-600);
+  --b-soft: var(--color-corriente-50);
+}
+
+.btn--primary-its,
+.btn--secondary-its {
+  --b-main: var(--color-its-500);
+  --b-hover: var(--color-its-400);
+  --b-press: var(--color-its-600);
+  --b-soft: var(--color-its-50);
+}
+
+.btn--primary-cdi,
+.btn--secondary-cdi {
+  --b-main: var(--color-cdi-500);
+  --b-hover: var(--color-cdi-400);
+  --b-press: var(--color-cdi-600);
+  --b-soft: var(--color-cdi-50);
+}
+
+.btn--primary-inl-orange,
+.btn--secondary-inl-orange {
+  --b-main: var(--color-inlearning-orange-500);
+  --b-hover: var(--color-inlearning-orange-400);
+  --b-press: var(--color-inlearning-orange-600);
+  --b-soft: var(--color-inlearning-orange-50);
+}
+
+.btn--primary-inl-violet,
+.btn--secondary-inl-violet {
+  --b-main: var(--color-inlearning-violet-500);
+  --b-hover: var(--color-inlearning-violet-400);
+  --b-press: var(--color-inlearning-violet-600);
+  --b-soft: var(--color-inlearning-violet-50);
+}
+
+/* Idioma inLearning: tonos con nombre (main, hover, surface). No hay un tono más oscuro que main: pressed usa main. */
+.btn--primary-idioma,
+.btn--secondary-idioma {
+  --b-main: var(--color-idioma-primary-main);
+  --b-hover: var(--color-idioma-primary-hover);
+  --b-press: var(--color-idioma-primary-main);
+  --b-soft: var(--color-idioma-primary-surface);
+}
+
+.btn--primary-idioma-accent,
+.btn--secondary-idioma-accent {
+  --b-main: var(--color-idioma-accent-main);
+  --b-hover: var(--color-idioma-accent-hover);
+  --b-press: var(--color-idioma-accent-main);
+  --b-soft: var(--color-idioma-accent-surface);
+}
+
+/* ==========================================================================
+   4. Primarios por marca (relleno)
+   Default 500 · hover 400 · pressed 600 · texto blanco.
+   Clases: .btn--primary (tema activo) y .btn--primary-{idat|zegel|corriente|its|cdi|inl-orange|inl-violet|idioma|idioma-accent}
+   ========================================================================== */
+
+/* Primario del tema activo (cambia con la institución) */
 .btn--primary {
-  padding: 0 var(--spacing-big);
   border: none;
   background: var(--zg-primary);
   color: var(--color-white);
-  box-shadow: var(--zg-btn-sh);
+  box-shadow: var(--shadow-xs);
 }
-.btn--primary:hover { background: var(--zg-primary-h); }
-.btn--primary.is-disabled,
-.btn--primary:disabled { opacity: 0.5; }
 
-/* Secundario: borde de línea, hover con tinte */
-.btn--secondary {
-  padding: 0 var(--spacing-md);
-  border: 1px solid var(--zg-line);
-  background: var(--color-white);
-  color: var(--zg-ink);
+.btn--primary:hover {
+  background: var(--zg-primary-h);
 }
-.btn--secondary:hover { background: var(--zg-hov1); }
+
+/* Primarios fijos por marca */
+[class*="btn--primary-"] {
+  border: none;
+  background: var(--b-main);
+  color: var(--color-white);
+  box-shadow: var(--shadow-xs);
+}
+
+[class*="btn--primary-"]:hover {
+  background: var(--b-hover);
+}
+
+[class*="btn--primary-"]:active {
+  background: var(--b-press);
+}
+
+/* ==========================================================================
+   5. Secundarios (contorno): .btn--secondary toma los tonos del instituto activo (themes.css:
+   --b-main · --b-hover · --b-press · --b-soft); .btn--secondary-{marca} los fija a una marca concreta.
+   Normal: fondo blanco, texto y borde 500 · Hover: halo circular 50 al centro ·
+   Focus: borde 400 · Active: borde 600 con halo. El grosor del borde (1px) es el del proyecto.
+   Clases: .btn--secondary (tema activo), .btn--accent (sección 7) y .btn--secondary-{marca}
+   ========================================================================== */
+.btn--secondary,
+[class*="btn--secondary-"] {
+  border: 1px solid var(--b-main);
+  background: var(--color-white);
+  color: var(--b-main);
+}
+
+.btn--secondary:hover,
+.btn--secondary:active,
+[class*="btn--secondary-"]:hover,
+[class*="btn--secondary-"]:active {
+  background:
+    radial-gradient(circle var(--btn-halo) at center, var(--b-soft) 98%, transparent 100%),
+    var(--color-white);
+}
+
+.btn--secondary:focus-visible,
+[class*="btn--secondary-"]:focus-visible {
+  border-color: var(--b-hover);
+}
+
+.btn--secondary:active,
+[class*="btn--secondary-"]:active {
+  border-color: var(--b-press);
+}
+
+/* ==========================================================================
+   6. Neutros del Figma
+   Neutral (Secondary gris del Figma) · Tertiary (sin fondo) · White (para fondos de color) · Dark
+   ========================================================================== */
+.btn--neutral {
+  --btn-bg: var(--color-gray-200);
+  --btn-bg-h: var(--color-gray-100);
+  --btn-bg-a: var(--color-gray-300);
+  --btn-fg: var(--color-gray-800);
+}
+
+.btn--tertiary {
+  --btn-bg: transparent;
+  --btn-bg-h: var(--color-gray-100);
+  --btn-bg-a: var(--color-gray-200);
+  --btn-fg: var(--color-gray-800);
+}
+
+.btn--white {
+  --btn-bg: var(--color-white);
+  --btn-bg-h: var(--color-gray-50);
+  --btn-bg-a: var(--color-gray-200);
+  --btn-fg: var(--color-gray-800);
+}
+
+.btn--dark {
+  --btn-bg: var(--color-gray-900);
+  --btn-bg-h: var(--color-gray-800);
+  --btn-bg-a: var(--color-gray-700);
+  --btn-fg: var(--color-white);
+  box-shadow: var(--shadow-xs);
+}
+
+.btn--neutral,
+.btn--tertiary,
+.btn--white,
+.btn--dark {
+  border: none;
+  background: var(--btn-bg);
+  color: var(--btn-fg);
+}
+
+:is(.btn--neutral, .btn--tertiary, .btn--white, .btn--dark):hover {
+  background: var(--btn-bg-h);
+}
+
+:is(.btn--neutral, .btn--tertiary, .btn--white, .btn--dark):active {
+  background: var(--btn-bg-a);
+}
+
+/* ==========================================================================
+   7. Clases del proyecto que ya usan las vistas (se conservan)
+   ========================================================================== */
+
+/* Secundario de marca del tema activo (contorno) */
+.btn--accent {
+  border: 1px solid var(--zg-accent);
+  background: var(--color-white);
+  color: var(--zg-active);
+}
+
+.btn--accent:hover {
+  background: var(--zg-tint);
+}
+
+.btn--accent:active {
+  background: var(--zg-hov2);
+}
 
 /* Contorno de campo (Cancelar / Atrás de formularios) */
 .btn--field {
-  padding: 0 var(--spacing-big);
   border: 1px solid var(--zg-field);
   background: var(--color-white);
 }
-.btn--field:hover { background: var(--zg-soft); }
+
+.btn--field:hover {
+  background: var(--zg-soft);
+}
 
 /* Fantasma */
 .btn--ghost {
-  padding: 0 var(--spacing-md);
   border: none;
   background: transparent;
   color: var(--zg-ink2);
 }
-.btn--ghost:hover { background: var(--zg-soft); }
 
-/* Contorno de acento (Probar ahora, Agregar) */
-.btn--accent {
-  padding: 0 var(--spacing-big);
-  border: 1px solid var(--zg-accent);
-  background: var(--color-white);
-  color: var(--zg-accent);
+.btn--ghost:hover {
+  background: var(--zg-soft);
 }
-.btn--accent:hover { background: var(--zg-tint); }
 
 /* Peligro (confirmar eliminación) */
 .btn--danger {
-  padding: 0 var(--spacing-big);
   border: none;
   background: var(--color-error-main);
   color: var(--color-white);
-  box-shadow: var(--zg-btn-sh);
+  box-shadow: var(--shadow-xs);
 }
-.btn--danger:hover { background: var(--color-error-optional); }
+
+.btn--danger:hover {
+  background: var(--color-error-optional);
+}
 
 /* Neutro suave (Cancelar del modal de eliminación) */
 .btn--soft {
-  padding: 0 var(--spacing-big);
   border: none;
   background: var(--zg-soft);
   color: var(--zg-ink);
 }
-.btn--soft:hover { background: var(--zg-line); }
+
+.btn--soft:hover {
+  background: var(--zg-line);
+}
+
+/* ==========================================================================
+   8. Estados
+   ========================================================================== */
+
+/* Deshabilitado (Figma: opacidad 20 %); hover y pulsado no cambian el aspecto */
+.btn:disabled,
+.btn.is-disabled {
+  opacity: 0.2;
+  cursor: not-allowed;
+}
+
+.btn--primary:is(:disabled, .is-disabled):hover {
+  background: var(--zg-primary);
+}
+
+.btn--accent:is(:disabled, .is-disabled):is(:hover, :active) {
+  background: var(--color-white);
+}
+
+[class*="btn--primary-"]:is(:disabled, .is-disabled):is(:hover, :active) {
+  background: var(--b-main);
+}
+
+:is(.btn--secondary, [class*="btn--secondary-"]):is(:disabled, .is-disabled):is(:hover, :active) {
+  background: var(--color-white);
+  border-color: var(--b-main);
+}
+
+:is(.btn--neutral, .btn--tertiary, .btn--white, .btn--dark):is(:disabled, .is-disabled):is(:hover, :active) {
+  background: var(--btn-bg);
+}
+
+/* Atenuado (paso aún no completado) */
+.btn.is-faded {
+  opacity: 0.5;
+}
+
+/* Cargando (Figma: tres puntos de 6px en 25×12)
+   Uso: <button class="btn btn--secondary-idat btn--loading" aria-busy="true">Texto</button>
+   El texto se oculta pero conserva su espacio, así el botón mantiene el ancho que le da su contenido.
+   Color de los puntos: blanco en rellenos de color, el 500 de la marca en secundarios, gris 800 en neutros claros. */
+.btn--loading {
+  --btn-loader-c: var(--zg-active);
+  position: relative;
+  color: transparent;
+  pointer-events: none;
+}
+
+.btn--loading > * {
+  visibility: hidden;
+}
+
+.btn--loading:is(.btn--primary, .btn--danger, .btn--dark, [class*="btn--primary-"]) {
+  --btn-loader-c: var(--color-white);
+}
+
+.btn--loading:is(.btn--secondary, [class*="btn--secondary-"]) {
+  --btn-loader-c: var(--b-main);
+}
+
+.btn--loading:is(.btn--neutral, .btn--tertiary, .btn--white) {
+  --btn-loader-c: var(--color-gray-800);
+}
+
+.btn--loading::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 25px;
+  height: 12px;
+  margin: -6px 0 0 -12.5px;
+  background-image:
+    radial-gradient(circle, var(--btn-loader-c) 0 3px, transparent 3.5px),
+    radial-gradient(circle, var(--btn-loader-c) 0 3px, transparent 3.5px),
+    radial-gradient(circle, var(--btn-loader-c) 0 3px, transparent 3.5px);
+  background-size: 6px 6px;
+  background-repeat: no-repeat;
+  background-position: 0 6px, 9px 0, 19px 4px;
+  animation: btnLoader 1.2s ease-in-out infinite;
+}
+
+@keyframes btnLoader {
+  0%,
+  100% {
+    background-position: 0 6px, 9px 0, 19px 4px;
+  }
+
+  33% {
+    background-position: 0 0, 9px 4px, 19px 6px;
+  }
+
+  66% {
+    background-position: 0 4px, 9px 6px, 19px 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn--loading::after {
+    animation: none;
+  }
+}
+
+/* ==========================================================================
+   9. Otros botones del sistema
+   ========================================================================== */
 
 /* Enlace de texto (Limpiar filtros, Editar, Ver todos) */
 .link-btn {
@@ -106,21 +482,78 @@
   cursor: pointer;
   flex-shrink: 0;
 }
-.icon-btn--blue { background: var(--color-info-surface); color: var(--color-info-main); }
-.icon-btn--blue:hover { background: var(--color-info-main); color: var(--color-white); }
-.icon-btn--indigo { background: var(--color-indigo-50); color: var(--color-indigo-500); }
-.icon-btn--indigo:hover { background: var(--color-indigo-500); color: var(--color-white); }
-.icon-btn--red { background: var(--color-error-surface); color: var(--color-error-main); }
-.icon-btn--red:hover { background: var(--color-error-main); color: var(--color-white); }
-.icon-btn--amber { background: var(--color-orange-50); color: var(--color-orange-500); }
-.icon-btn--amber:hover { background: var(--color-orange-500); color: var(--color-white); }
-.icon-btn--green { background: var(--color-success-surface); color: var(--color-success-optional); }
-.icon-btn--green:hover { background: var(--color-success-optional); color: var(--color-white); }
-.icon-btn--gray { background: var(--color-gray-200); color: var(--color-gray-600); }
-.icon-btn--gray:hover { background: var(--color-gray-600); color: var(--color-white); }
-.icon-btn:focus-visible { outline: 1px solid var(--color-info-main); outline-offset: 2px; }
+
+.icon-btn--blue {
+  background: var(--color-info-surface);
+  color: var(--color-info-main);
+}
+
+.icon-btn--blue:hover {
+  background: var(--color-info-main);
+  color: var(--color-white);
+}
+
+.icon-btn--indigo {
+  background: var(--color-indigo-50);
+  color: var(--color-indigo-500);
+}
+
+.icon-btn--indigo:hover {
+  background: var(--color-indigo-500);
+  color: var(--color-white);
+}
+
+.icon-btn--red {
+  background: var(--color-error-surface);
+  color: var(--color-error-main);
+}
+
+.icon-btn--red:hover {
+  background: var(--color-error-main);
+  color: var(--color-white);
+}
+
+.icon-btn--amber {
+  background: var(--color-orange-50);
+  color: var(--color-orange-500);
+}
+
+.icon-btn--amber:hover {
+  background: var(--color-orange-500);
+  color: var(--color-white);
+}
+
+.icon-btn--green {
+  background: var(--color-success-surface);
+  color: var(--color-success-optional);
+}
+
+.icon-btn--green:hover {
+  background: var(--color-success-optional);
+  color: var(--color-white);
+}
+
+.icon-btn--gray {
+  background: var(--color-gray-200);
+  color: var(--color-gray-600);
+}
+
+.icon-btn--gray:hover {
+  background: var(--color-gray-600);
+  color: var(--color-white);
+}
+
+.icon-btn:focus-visible {
+  outline: 1px solid var(--color-info-main);
+  outline-offset: 2px;
+}
+
 .icon-btn:disabled,
-.icon-btn:disabled:hover { background: var(--color-gray-100); color: var(--color-gray-400); cursor: not-allowed; }
+.icon-btn:disabled:hover {
+  background: var(--color-gray-100);
+  color: var(--color-gray-400);
+  cursor: not-allowed;
+}
 
 /* Botón de cierre (X) de modales y paneles */
 .close-btn {
@@ -128,7 +561,7 @@
   height: 36px;
   border: none;
   background: transparent;
-  border-radius: 8px;
+  border-radius: var(--border-radius-lg);
   cursor: pointer;
   color: var(--color-gray-600);
   display: flex;
@@ -136,24 +569,32 @@
   justify-content: center;
   flex-shrink: 0;
 }
-.close-btn--sm { width: 34px; height: 34px; }
-.close-btn:hover { background: var(--zg-soft); }
+
+.close-btn--sm {
+  width: 34px;
+  height: 34px;
+}
+
+.close-btn:hover {
+  background: var(--zg-soft);
+}
 
 /* Control segmentado (2026 | 2026 vs 2025, Todos / OK / KO) */
 .segmented {
   display: flex;
   align-items: center;
   gap: 2px;
-  padding: 3px;
-  border-radius: 8px;
+  padding: var(--padding-1);
+  border-radius: var(--border-radius-lg);
   background: var(--color-gray-100);
   flex-shrink: 0;
 }
+
 .segmented__btn {
   height: 28px;
-  padding: 0 var(--spacing-sm);
+  padding: 0 var(--padding-3);
   border: none;
-  border-radius: 6px;
+  border-radius: var(--border-radius-md);
   background: transparent;
   color: var(--color-gray-500);
   font: var(--text-sm-semibold);
@@ -161,29 +602,59 @@
   cursor: pointer;
   transition: background 0.15s;
 }
+
 .segmented__btn.is-on {
   background: var(--color-white);
-  box-shadow: 0 1px 3px var(--color-alpha-black-16);
+  box-shadow: var(--shadow-xs);
   color: var(--color-gray-900);
 }
-.segmented--lg .segmented__btn { height: 30px; font: var(--text-sm-semibold); letter-spacing: var(--letter-spacing-text-sm); }
 
-/* Botón atenuado (paso aún no completado) */
-.btn.is-faded { opacity: 0.5; }
+.segmented--lg .segmented__btn {
+  height: 30px;
+  font: var(--text-sm-semibold);
+  letter-spacing: var(--letter-spacing-text-sm);
+}
 
-/* ---------- Responsive: áreas táctiles cómodas en tablet, móvil y pantallas táctiles ---------- */
+/* ==========================================================================
+   10. Responsive: áreas táctiles cómodas en tablet, móvil y pantallas táctiles
+   ========================================================================== */
 @media (max-width: 1023px), (pointer: coarse) {
-  .btn,
-  .btn--sm { height: auto; min-height: 44px; }
-  .icon-btn { width: 40px; height: 40px; }
+  .btn--small,
+  .btn--medium {
+    height: auto;
+    min-height: 44px;
+  }
+
+  .icon-btn {
+    width: 40px;
+    height: 40px;
+  }
+
   .close-btn,
-  .close-btn--sm { width: 44px; height: 44px; }
+  .close-btn--sm {
+    width: 44px;
+    height: 44px;
+  }
+
   .segmented__btn,
-  .segmented--lg .segmented__btn { height: 40px; }
-  .link-btn { min-height: 40px; }
+  .segmented--lg .segmented__btn {
+    height: 40px;
+  }
+
+  .link-btn {
+    min-height: 40px;
+  }
 }
 
 @media (max-width: 767px) {
-  .icon-btn { width: 44px; height: 44px; }
-  .btn { padding-top: var(--spacing-x-sm); padding-bottom: var(--spacing-x-sm); white-space: normal; }
+  .icon-btn {
+    width: 44px;
+    height: 44px;
+  }
+
+  .btn {
+    padding-top: var(--padding-2);
+    padding-bottom: var(--padding-2);
+    white-space: normal;
+  }
 }

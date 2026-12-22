@@ -9,8 +9,8 @@
 .iu-strip { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr) minmax(0, 1.3fr) minmax(0, 0.5fr); }
 
 /* ---------- Card inferior: tabs + cuotas ---------- */
-.iu-body { padding: var(--spacing-x-sm) var(--spacing-x-big) var(--spacing-x-big); }
-.iu-panel { padding-top: var(--spacing-big); }
+.iu-body { padding: var(--padding-2) var(--padding-6) var(--padding-6); }
+.iu-panel { padding-top: var(--padding-5); }
 .iu-tbl { min-width: 640px; }
 
 .iu-note { margin-bottom: var(--spacing-md); }
@@ -32,7 +32,7 @@
 @media (max-width: 767px) {
   .iu-card,
   .iu-card--main { margin-top: var(--spacing-md); }
-  .iu-body { padding: var(--spacing-xx-sm) var(--spacing-md) var(--spacing-md); }
-  .iu-panel { padding-top: var(--spacing-md); }
+  .iu-body { padding: var(--padding-1) var(--padding-4) var(--padding-4); }
+  .iu-panel { padding-top: var(--padding-4); }
   .iu-audit__dot { display: block; height: 0; overflow: hidden; } /* cada dato en su línea */
 }

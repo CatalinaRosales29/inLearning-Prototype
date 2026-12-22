@@ -60,7 +60,7 @@
       crumbsHtml +
       '<h1 class="page-title page-title--spaced">' + esc(title) + '</h1>' +
       '<div class="placeholder"><span>' + esc(text) + '</span>' +
-      '<button type="button" class="btn btn--primary" data-click="' + btnAction + '">' + esc(btnLabel) + '</button></div>'
+      '<button type="button" class="btn btn--medium btn--primary" data-click="' + btnAction + '">' + esc(btnLabel) + '</button></div>'
     );
   }
 
@@ -158,8 +158,8 @@
       '<span id="' + id + '-t" class="confirm__title">' + o.titulo + '</span>' +
       '<span id="' + id + '-d" class="confirm__desc">' + o.desc + '</span>' +
       '<span id="' + id + '-n" class="confirm__note">' + o.nota + '</span>' + (o.extra || '') +
-      '<div class="confirm__actions"><button type="button" id="' + id + '-no" class="btn btn--secondary" data-click="' + o.no[1] + '">' + o.no[0] + '</button>' +
-      '<button type="button" class="btn ' + (o.tipo === 'error' ? 'btn--danger' : 'btn--primary') + '" data-click="' + o.si[1] + '">' + o.si[0] + '</button></div></div></div>'
+      '<div class="confirm__actions"><button type="button" id="' + id + '-no" class="btn btn--medium btn--secondary" data-click="' + o.no[1] + '">' + o.no[0] + '</button>' +
+      '<button type="button" class="btn btn--medium ' + (o.tipo === 'error' ? 'btn--danger' : 'btn--primary') + '" data-click="' + o.si[1] + '">' + o.si[0] + '</button></div></div></div>'
     );
   }
 
@@ -174,8 +174,8 @@
     return (
       '<div class="save-bar" role="region" aria-label="Cambios pendientes" data-key="save-bar">' +
       '<div class="save-bar__text"><span aria-live="polite">' + o.text + '</span>' + (o.hint ? '<span class="save-bar__hint">' + esc(o.hint) + '</span>' : '') + '</div>' +
-      '<div class="save-bar__actions"><button type="button" class="btn btn--secondary" data-click="' + o.discard[1] + '">' + esc(o.discard[0]) + '</button>' +
-      '<button type="button" class="btn btn--primary" data-click="' + o.save[1] + '">' + esc(o.save[0]) + '</button></div></div>'
+      '<div class="save-bar__actions"><button type="button" class="btn btn--medium btn--secondary" data-click="' + o.discard[1] + '">' + esc(o.discard[0]) + '</button>' +
+      '<button type="button" class="btn btn--medium btn--primary" data-click="' + o.save[1] + '">' + esc(o.save[0]) + '</button></div></div>'
     );
   }
 

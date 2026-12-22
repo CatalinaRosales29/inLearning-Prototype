@@ -2,7 +2,7 @@
    Usada en Interface › Actualización de Interface y Matrícula › Pre-Matrícula / Alumnos Nuevos. */
 
 .stu-search,
-.stu-info { padding: var(--spacing-x-big); }
+.stu-info { padding: var(--padding-6); }
 .stu-info { border-top: 1px solid var(--zg-line); }
 .stu-search__row {
   display: grid;
@@ -21,8 +21,8 @@
   grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
   gap: var(--spacing-x-big);
   margin: var(--spacing-md) 0 0;
-  padding: var(--spacing-md) var(--spacing-big);
-  border-radius: 8px;
+  padding: var(--padding-4) var(--padding-5);
+  border-radius: var(--border-radius-lg);
   background: var(--color-gray-100);
 }
 .stu-info > .info-strip:first-child { margin-top: 0; } /* franja sin título */
@@ -45,7 +45,7 @@
   flex-direction: column;
   align-items: center;
   gap: var(--spacing-x-sm);
-  padding: var(--spacing-lg) var(--spacing-x-big) var(--spacing-x-lg);
+  padding: var(--padding-10) var(--padding-6) var(--padding-12);
   border-top: 1px solid var(--zg-line);
   text-align: center;
 }
@@ -79,9 +79,9 @@
 /* ---------- Responsive ---------- */
 @media (max-width: 767px) {
   .stu-search,
-  .stu-info { padding: var(--spacing-md); }
+  .stu-info { padding: var(--padding-4); }
   .stu-search__row { grid-template-columns: minmax(0, 1fr); }
-  .info-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--spacing-md); padding: var(--spacing-md); }
+  .info-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--spacing-md); padding: var(--padding-4); }
   .info-strip__item dd { overflow-wrap: anywhere; }
-  .state-msg { padding: var(--spacing-x-big) var(--spacing-md) var(--spacing-xxx-big); }
+  .state-msg { padding: var(--padding-6) var(--padding-4) var(--padding-8); }
 }

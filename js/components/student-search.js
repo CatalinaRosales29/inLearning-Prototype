@@ -62,7 +62,7 @@
           (opts || '<li class="ps__empty">Sin coincidencias</li>') + '</ul></div>'
         : '') +
       '</div>' +
-      '<button type="button" class="btn btn--primary btn--lg" data-click="' + p + '.buscar"' + (o.disabled ? ' disabled' : '') + '>' + App.icon('search', 16) + 'Buscar</button>' +
+      '<button type="button" class="btn btn--primary btn--large" data-click="' + p + '.buscar"' + (o.disabled ? ' disabled' : '') + '>' + App.icon('search', 16) + 'Buscar</button>' +
       '</div>' +
       (o.err ? '<span id="' + p + '-err" class="field-error stu-search__err" role="alert">' + esc(o.err) + '</span>' : '') +
       '</div>'

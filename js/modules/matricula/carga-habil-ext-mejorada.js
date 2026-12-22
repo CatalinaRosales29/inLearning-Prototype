@@ -77,7 +77,7 @@
       '<section class="module-card che-card" aria-label="Búsqueda de alumno"><div class="che-alu">' +
       '<div class="field che-alu__cod"><label for="che-cod">Código</label><div class="che-cod">' +
       '<input id="che-cod" class="input che-ro" type="text" value="' + esc(v.alu ? v.alu.cod : '') + '" disabled>' +
-      '<button type="button" class="btn btn--secondary che-sq" aria-label="Buscar alumno" title="Buscar alumno" data-click="che.abrir">' + App.icon('search', 18) + '</button>' +
+      '<button type="button" class="btn btn--medium btn--secondary che-sq" aria-label="Buscar alumno" title="Buscar alumno" data-click="che.abrir">' + App.icon('search', 18) + '</button>' +
       '</div></div>' +
       campo('che-nom', 'Apellidos y nombres', v.alu && v.alu.nom, 'che-alu__nom') +
       '</div></section>'
@@ -104,7 +104,7 @@
         '<input id="che-f-' + col + '" class="input chm-fpop__input" type="text" autocomplete="off" placeholder="Contiene…" value="' + esc(val) + '"' +
         ' data-input="che.fText:' + col + '" data-keydown="che.fKey">' +
         '<div class="chm-fpop__foot">' + (val ? '<button type="button" class="link-btn" data-click="che.fClear:' + col + '">Limpiar</button>' : '<span></span>') +
-        '<button type="button" class="btn btn--primary btn--sm" data-click="che.fClose">Aplicar</button></div></div>'
+        '<button type="button" class="btn btn--primary btn--small" data-click="che.fClose">Aplicar</button></div></div>'
       : '';
     return (
       '<th class="' + App.cx('chm-th', cls) + '"><span class="chm-th__in">' + esc(label) +
@@ -129,11 +129,11 @@
       '<div class="field"><label for="che-prod">Producto</label><div class="che-cod">' +
       '<input id="che-prod" class="input che-ro" type="text" value="' + esc(v.prod ? etiqueta(v.prod) : '') + '" disabled' +
       ' placeholder="' + (v.alu ? 'Seleccione periodo / producto' : 'Seleccione un alumno primero') + '" title="' + esc(v.prod ? etiqueta(v.prod) : '') + '">' +
-      '<button type="button" class="btn btn--secondary che-sq" aria-label="Seleccionar periodo / producto" title="Seleccionar periodo / producto"' +
+      '<button type="button" class="btn btn--medium btn--secondary che-sq" aria-label="Seleccionar periodo / producto" title="Seleccionar periodo / producto"' +
       (v.alu ? ' data-click="che.abrirPer"' : ' disabled') + '>' + App.icon('calendar', 18) + '</button>' +
       '</div></div>' +
       '<div class="che-act">' +
-      '<button type="button" class="btn btn--primary" ' + (listo ? 'data-click="che.procesar"' : 'disabled aria-disabled="true" title="Seleccione un alumno y el periodo / producto"') + '>' +
+      '<button type="button" class="btn btn--medium btn--primary" ' + (listo ? 'data-click="che.procesar"' : 'disabled aria-disabled="true" title="Seleccione un alumno y el periodo / producto"') + '>' +
       App.icon('check', 16, { stroke: 'var(--color-white)' }) + 'Procesar</button>' +
       '<span class="che-prom">Promoción: <strong>' + (v.hecho ? esc('(' + v.prod.promocion + ')') : '—') + '</strong></span></div>' +
       '<div class="che-pre"><button type="button" role="checkbox" class="check-toggle che-pre__ck" aria-checked="' + v.pre + '"' +
@@ -153,7 +153,7 @@
       (v.cursos.length ? '' : '<div class="che-empty">' + App.icon('book', 22) + '<span>' + esc(vacio) + '</span></div>') +
       '</div>' +
       '<div class="chm-foot che-foot">' +
-      '<button type="button" class="btn btn--secondary" data-click="che.nuevo">' + App.icon('conval', 16) + 'Nuevo</button>' +
+      '<button type="button" class="btn btn--medium btn--secondary" data-click="che.nuevo">' + App.icon('conval', 16) + 'Nuevo</button>' +
       '</div></section>'
     );
   }
@@ -165,7 +165,7 @@
       '<div class="backdrop" data-key="che-per" data-keydown="che.perKey"><div class="modal modal--plain che-bus che-per" role="dialog" aria-modal="true" aria-labelledby="che-per-t">' +
       '<div class="modal__head"><div class="che-bus__titles"><span id="che-per-t" class="modal__title">Seleccionar periodo / producto</span>' +
       '<span class="modal__sub">Sede destino: <strong>' + esc(v.sede) + '</strong></span></div>' +
-      '<button type="button" class="close-btn close-btn--sm" title="Cerrar" aria-label="Cerrar" data-click="che.cerrarPer">' + App.icon('close', 18) + '</button></div>' +
+      '<button type="button" class="close-btn close-btn--small" title="Cerrar" aria-label="Cerrar" data-click="che.cerrarPer">' + App.icon('close', 18) + '</button></div>' +
       '<div class="che-bus__body"><div class="tbl-scroll"><table class="tbl tbl--compact che-bus__tbl"><thead><tr class="tbl__head"><th class="che-th-cod">PERIODO</th><th>PRODUCTO</th></tr></thead><tbody>' +
       PRODUCTOS.map((p) => {
         const on = v.prod && v.prod.id === p.id;
@@ -186,7 +186,7 @@
       '<div class="backdrop" data-key="che-aviso" data-keydown="che.avisoKey"><div class="confirm confirm--marca chm-dlg" role="alertdialog" aria-modal="true" aria-labelledby="che-aviso-t">' +
       '<span class="confirm__icon">' + App.icon('info', 28) + '</span>' +
       '<span id="che-aviso-t" class="confirm__title chm-dlg__msg">Se generó correctamente la matrícula.</span>' +
-      '<div class="confirm__actions chm-dlg__actions"><button type="button" id="che-aviso-ok" class="btn btn--primary" data-click="che.aceptar">Aceptar</button></div>' +
+      '<div class="confirm__actions chm-dlg__actions"><button type="button" id="che-aviso-ok" class="btn btn--medium btn--primary" data-click="che.aceptar">Aceptar</button></div>' +
       '</div></div>'
     );
   }
@@ -200,7 +200,7 @@
       '<div class="backdrop" data-key="che-bus" data-keydown="che.busKey"><div class="modal modal--plain che-bus" role="dialog" aria-modal="true" aria-labelledby="che-bus-t">' +
       '<div class="modal__head"><div class="che-bus__titles"><span id="che-bus-t" class="modal__title">Buscar alumno</span>' +
       '<span class="modal__sub">Busca por código o por apellidos y nombres.</span></div>' +
-      '<button type="button" class="close-btn close-btn--sm" title="Cerrar" aria-label="Cerrar" data-click="che.cerrarBus">' + App.icon('close', 18) + '</button></div>' +
+      '<button type="button" class="close-btn close-btn--small" title="Cerrar" aria-label="Cerrar" data-click="che.cerrarBus">' + App.icon('close', 18) + '</button></div>' +
       '<div class="che-bus__search"><div class="search"><span class="search__icon">' + App.icon('search', 17, { stroke: 'var(--color-gray-500)' }) + '</span>' +
       '<input id="che-bus-q" class="search__input" type="text" autocomplete="off" value="' + esc(s.cheQ || '') + '" placeholder="Ej. PL75346435 o TARAZONA" aria-label="Buscar alumno" data-input="che.q"></div></div>' +
       '<div class="che-bus__body"><div class="tbl-scroll"><table class="tbl tbl--compact che-bus__tbl"><thead><tr class="tbl__head"><th class="che-th-cod">CÓDIGO</th><th>APELLIDOS Y NOMBRES</th><th class="che-th-prod">ÚLTIMO PRODUCTO</th></tr></thead><tbody>' +

@@ -75,9 +75,9 @@
     return (
       '<div class="' + App.cx('pf-foot', !modal && 'pf-foot--sticky') + '">' +
       (v.w.err ? p.footError(v.w.err) : '') +
-      '<div class="pf-fill"></div><button type="button" class="btn btn--ghost" data-click="permForm.cancel">Cancelar</button>' +
-      (v.w.step > 1 ? '<button type="button" class="btn btn--field" data-click="permForm.back">Atrás</button>' : '') +
-      '<button type="button" class="' + App.cx('btn btn--primary btn--px20', dis && 'is-blocked') + '" data-click="permForm.next"' + (dis ? ' disabled aria-disabled="true"' : '') + '>' +
+      '<div class="pf-fill"></div><button type="button" class="btn btn--medium btn--ghost" data-click="permForm.cancel">Cancelar</button>' +
+      (v.w.step > 1 ? '<button type="button" class="btn btn--medium btn--field" data-click="permForm.back">Atrás</button>' : '') +
+      '<button type="button" class="' + App.cx('btn btn--medium btn--primary btn--px20', dis && 'is-blocked') + '" data-click="permForm.next"' + (dis ? ' disabled aria-disabled="true"' : '') + '>' +
       // En el diseño el asistente en modal rotula siempre «Registrar permiso».
       (modal ? 'Registrar permiso' : v.primaryLabel) + '</button></div>'
     );
@@ -126,8 +126,8 @@
       v.addedPerms.map((r) => '<span class="sum__perm"><span class="sum__dot"></span>' + esc(r.name) + '</span>').join('') +
       (v.np ? '' : '<span class="sum__none">Ninguno todavía.</span>') + '</div></div></div>' +
       '<div class="sum__foot">' + (v.hasSecErr ? p.footError('Revisa los campos marcados en rojo.') : '') +
-      '<button type="button" class="btn btn--primary btn--lg sum__save" data-click="permForm.secSave">' + v.saveLabel + '</button>' +
-      '<button type="button" class="btn btn--ghost" data-click="permForm.cancel">Cancelar</button></div></div>' +
+      '<button type="button" class="btn btn--primary btn--large sum__save" data-click="permForm.secSave">' + v.saveLabel + '</button>' +
+      '<button type="button" class="btn btn--medium btn--ghost" data-click="permForm.cancel">Cancelar</button></div></div>' +
       '</div></div>'
     );
   }

@@ -8,7 +8,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: var(--spacing-x-big);
+  padding: var(--padding-6);
 }
 .backdrop--90 { z-index: 90; }
 
@@ -16,8 +16,8 @@
 .modal {
   max-width: 100%;
   background: radial-gradient(70% 140px at 50% 0%, var(--zg-glow) 0%, transparent 100%), var(--color-white);
-  border-radius: 16px;
-  box-shadow: 0 24px 60px var(--color-alpha-black-24);
+  border-radius: var(--border-radius-xl);
+  box-shadow: var(--shadow-xl);
   /* Las esquinas redondeadas recortan todo; el scroll va en el cuerpo interno de cada modal */
   overflow: hidden;
 }
@@ -34,7 +34,7 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: var(--spacing-big) var(--spacing-x-big);
+  padding: var(--padding-5) var(--padding-6);
   border-bottom: 1px solid var(--zg-soft);
 }
 .modal__title { font: var(--text-h4-bold); letter-spacing: var(--letter-spacing-h4); color: var(--zg-title); }
@@ -44,7 +44,7 @@
   display: grid;
   grid-template-columns: 1fr 1fr; /* 50 % / 50 %: secundario a la izquierda, primario a la derecha */
   gap: var(--spacing-sm);
-  padding: var(--spacing-md) var(--spacing-x-big) var(--spacing-x-big);
+  padding: var(--padding-4) var(--padding-6) var(--padding-6);
 }
 
 /* ---------------------------------------------------------------
@@ -63,10 +63,10 @@
   max-width: 100%;
   max-height: 100%;
   overflow-y: auto;
-  border-radius: 20px;
+  border-radius: var(--border-radius-xl);
   background: radial-gradient(110% 150px at 50% 0%, var(--dlg-top) 0%, var(--dlg-mid) 45%, transparent 100%), var(--color-white);
-  box-shadow: 0 24px 60px var(--color-alpha-black-24);
-  padding: var(--spacing-xxx-big) var(--spacing-x-big) var(--spacing-x-big);
+  box-shadow: var(--shadow-xl);
+  padding: var(--padding-8) var(--padding-6) var(--padding-6);
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -88,7 +88,7 @@
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
-  box-shadow: 0 6px 16px var(--color-alpha-black-16), 0 1px 3px var(--color-alpha-black-8);
+  box-shadow: var(--shadow-lg);
   margin-bottom: var(--spacing-sm);
 }
 .confirm__title { font: var(--text-h4-bold); letter-spacing: var(--letter-spacing-h4); color: var(--zg-title); text-wrap: balance; }
@@ -100,8 +100,8 @@
 .confirm__summary {
   width: 100%;
   margin: 0;
-  padding: var(--spacing-sm) var(--spacing-md);
-  border-radius: 8px;
+  padding: var(--padding-3) var(--padding-4);
+  border-radius: var(--border-radius-lg);
   background: var(--color-gray-100);
   text-align: left;
 }
@@ -109,9 +109,9 @@
   display: grid;
   grid-template-columns: 140px minmax(0, 1fr);
   gap: var(--spacing-sm);
-  padding: var(--spacing-xx-sm) 0;
+  padding: var(--padding-1) 0;
 }
-.confirm__row dt { font: var(--text-sm-regular); letter-spacing: var(--letter-spacing-text-sm); color: var(--zg-muted); padding-top: 2px; }
+.confirm__row dt { font: var(--text-sm-regular); letter-spacing: var(--letter-spacing-text-sm); color: var(--zg-muted); padding-top: var(--padding-1); }
 .confirm__row dd { margin: 0; font: var(--text-md-semibold); letter-spacing: var(--letter-spacing-text-md); color: var(--zg-ink); min-width: 0; overflow-wrap: anywhere; }
 .confirm > .confirm__summary { margin-top: var(--spacing-x-sm); }
 .confirm__actions {
@@ -159,15 +159,15 @@
 
 /* Móvil: los formularios ocupan toda la pantalla; los diálogos de confirmación siguen centrados */
 @media (max-width: 767px) {
-  .backdrop { padding: var(--spacing-md); }
+  .backdrop { padding: var(--padding-4); }
   .backdrop:has(> .modal) { padding: 0; }
   .backdrop > .modal { width: 100%; height: 100%; max-height: none; border-radius: 0; }
-  .modal__head { padding: var(--spacing-md); gap: var(--spacing-sm); }
-  .modal__foot { padding: var(--spacing-sm) var(--spacing-md); }
+  .modal__head { padding: var(--padding-4); gap: var(--spacing-sm); }
+  .modal__foot { padding: var(--padding-3) var(--padding-4); }
   .drawer__scrim { display: none; }
   .drawer__panel { width: 100%; }
   .drawer--sm .drawer__panel { width: 100%; }
 
-  .confirm { padding: var(--spacing-x-big) var(--spacing-md) var(--spacing-md); }
+  .confirm { padding: var(--padding-6) var(--padding-4) var(--padding-4); }
   .confirm__row { grid-template-columns: 96px minmax(0, 1fr); }
 }

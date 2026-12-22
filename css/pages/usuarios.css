@@ -10,7 +10,7 @@
 
 /* Barra de herramientas */
 .usr-card { margin-top: var(--spacing-x-big); }
-.usr-toolbar { display: flex; align-items: flex-end; justify-content: space-between; gap: var(--spacing-md); flex-wrap: wrap; padding: var(--spacing-md) var(--spacing-big); }
+.usr-toolbar { display: flex; align-items: flex-end; justify-content: space-between; gap: var(--spacing-md); flex-wrap: wrap; padding: var(--padding-4) var(--padding-5); }
 .usr-filters { display: flex; align-items: flex-end; gap: var(--spacing-sm); flex-wrap: wrap; }
 .usr-filter { color: var(--zg-ink); }
 .usr-filter--app { width: 168px; }
@@ -19,17 +19,17 @@
 .usr-search { width: 240px; }
 
 /* Tabla */
-.tbl th.usr-th--first { padding-left: var(--spacing-big); }
-.tbl th.usr-th--last { padding-right: var(--spacing-big); text-align: center; }
-.usr-td { padding: var(--spacing-md) var(--spacing-sm) var(--spacing-md) 0; font: var(--text-md-regular); letter-spacing: var(--letter-spacing-text-md); color: var(--zg-ink); }
-.usr-td--first { padding-left: var(--spacing-big); }
-.usr-td--last { padding-right: var(--spacing-big); }
+.tbl th.usr-th--first { padding-left: var(--padding-5); }
+.tbl th.usr-th--last { padding-right: var(--padding-5); text-align: center; }
+.usr-td { padding: var(--padding-4) var(--padding-3) var(--padding-4) 0; font: var(--text-md-regular); letter-spacing: var(--letter-spacing-text-md); color: var(--zg-ink); }
+.usr-td--first { padding-left: var(--padding-5); }
+.usr-td--last { padding-right: var(--padding-5); }
 .usr-mail { overflow-wrap: anywhere; }
 .usr-name__text { font: var(--text-md-bold); letter-spacing: var(--letter-spacing-text-md); }
 
 /* Modal */
 .usr-modal { width: 680px; max-height: 100%; display: flex; flex-direction: column; overflow: hidden; --rol-on: #FF5500; --rol-on-bg: #FFF7ED; --rol-on-ink: var(--color-inlearning-orange-700); }
-.usr-modal__body { flex: 1; min-height: 0; overflow-y: auto; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; gap: var(--spacing-md); padding: var(--spacing-big) var(--spacing-x-big); }
+.usr-modal__body { flex: 1; min-height: 0; overflow-y: auto; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; gap: var(--spacing-md); padding: var(--padding-5) var(--padding-6); }
 /* Alcance de Instituciones (estilos del bloque en roles.css): ocupa las dos columnas */
 .usr-alcance { grid-column: 1 / -1; }
 .usr-alcance .ck.is-on { border-color: var(--rol-on); background: var(--rol-on); }
@@ -37,7 +37,7 @@
 /* ---------- Responsive ---------- */
 @media (max-width: 767px) {
   .usr-card { margin-top: var(--spacing-big); }
-  .usr-toolbar { flex-direction: column; align-items: stretch; padding: var(--spacing-md); }
+  .usr-toolbar { flex-direction: column; align-items: stretch; padding: var(--padding-4); }
   .usr-filters { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .usr-filter--app,
   .usr-filter--rol,
@@ -45,17 +45,17 @@
   .usr-search { width: auto; }
   .usr-filter--rol { grid-column: 1 / -1; grid-row: 2; }
   .usr-filters .btn { grid-column: 1 / -1; }
-  .usr-modal__body { flex: 1; min-height: 0; overflow-y: auto; align-content: start; grid-template-columns: minmax(0, 1fr); padding: var(--spacing-md); }
+  .usr-modal__body { flex: 1; min-height: 0; overflow-y: auto; align-content: start; grid-template-columns: minmax(0, 1fr); padding: var(--padding-4); }
   .usr-modal .modal__foot { border-top: 1px solid var(--zg-soft); }
 }
 
 /* Contraseña con botón de mostrar/ocultar (mismo patrón que el login) */
 .usr-pass { position: relative; display: block; }
-.usr-pass__input { padding-right: 48px; }
+.usr-pass__input { padding-right: var(--padding-12); }
 .usr-pass__eye {
   position: absolute; right: 4px; top: 50%; transform: translateY(-50%);
   width: 34px; height: 34px; display: flex; align-items: center; justify-content: center;
-  border: none; border-radius: 6px; background: transparent; color: var(--color-gray-500); cursor: pointer;
+  border: none; border-radius: var(--border-radius-md); background: transparent; color: var(--color-gray-500); cursor: pointer;
   transition: background-color 0.15s ease, color 0.15s ease;
 }
 .usr-pass__eye:hover { background: var(--color-gray-100); color: var(--color-gray-900); }

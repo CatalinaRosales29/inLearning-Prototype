@@ -23,7 +23,7 @@
       '<div class="sol-card"><span class="sol-card__avatar">' + esc(v.solInitials) + '</span>' +
       '<span class="sol-card__text"><span class="sol-card__name">' + esc(v.d.sol.name) + '</span>' +
       '<span class="sol-card__code">' + esc(v.solCodeLabel) + '</span><span class="sol-card__extra">' + esc(v.solExtra) + '</span></span>' +
-      '<button type="button" class="btn btn--field btn--sm sol-card__change" data-click="permForm.clearSol">Cambiar</button></div>'
+      '<button type="button" class="btn btn--field btn--small sol-card__change" data-click="permForm.clearSol">Cambiar</button></div>'
     );
   }
 
@@ -164,7 +164,7 @@
         id: 'pf-add', value: v.w.addSel || '', options: v.availPerms, placeholder: 'Selecciona un permiso...', height: 44,
         disabled: v.locked, borderColor: v.fe.perms ? 'var(--color-error-main)' : null, onChange: 'permForm.addSel',
       }) +
-      '</div><button type="button" class="' + App.cx('btn btn--accent btn--lg', !v.w.addSel && 'is-faded') + '" data-click="permForm.add"' + (v.w.addSel ? '' : ' disabled') + '>' + App.icon('plus', 15) + 'Agregar</button></div>' +
+      '</div><button type="button" class="' + App.cx('btn btn--accent btn--large', !v.w.addSel && 'is-faded') + '" data-click="permForm.add"' + (v.w.addSel ? '' : ' disabled') + '>' + App.icon('plus', 15) + 'Agregar</button></div>' +
       fieldError(v.fe.perms) + '</div>' + addedTable(v) + '</div></div>';
 
     const obsBody = '<div class="sec-body sec-body--plain ' + lock + '">' + obsTextarea(v, { sections: true }) + '</div>';
@@ -184,8 +184,8 @@
     return (
       '<div class="pf-foot">' +
       (v.hasSecErr ? footError('Revisa los campos marcados en rojo.') : '<span class="muted-13">' + esc(v.sfSummary) + '</span>') +
-      '<div class="pf-fill"></div><button type="button" class="btn btn--ghost" data-click="permForm.cancel">Cancelar</button>' +
-      '<button type="button" class="btn btn--primary btn--px20" data-click="permForm.secSave">' + v.saveLabel + '</button></div>'
+      '<div class="pf-fill"></div><button type="button" class="btn btn--medium btn--ghost" data-click="permForm.cancel">Cancelar</button>' +
+      '<button type="button" class="btn btn--medium btn--primary btn--px20" data-click="permForm.secSave">' + v.saveLabel + '</button></div>'
     );
   }
 

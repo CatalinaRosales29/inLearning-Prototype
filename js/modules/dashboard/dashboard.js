@@ -14,8 +14,44 @@
   const num = (n) => Number(n).toLocaleString('en-US');
 
   const C1 = 'var(--zg-c1)';
-  /** Estado de pagos: colores semánticos del Design System, iguales en todas las instituciones. */
-  const PAGO = { pagado: 'var(--color-success-main)', pendiente: 'var(--color-warning-main)', vencido: 'var(--color-error-main)' };
+  /** Estado de pagos: roles --zg-st-* (css/base/themes.css): semáforo, o tonos de la institución en modo marca. */
+  const PAGO = { pagado: 'var(--zg-st-ok)', pendiente: 'var(--zg-st-warn)', vencido: 'var(--zg-st-ko)' };
+
+  /*
+   * Semáforo del Dashboard (Configuración › Colores de gráficos y métricas › Colores reales).
+   * Cada barra, anillo, puntito y porcentaje lleva la clase sem--ok | sem--warn | sem--ko según su regla;
+   * dashboard.css solo la pinta con data-colores="semaforo". En modo marca la clase no tiene efecto y
+   * cada gráfico conserva el color de la institución (fallback de var(--sem-c, …)).
+   *   tono(x, ok, warn): verde si x ≥ ok · amarillo si x ≥ warn · rojo si es menor.
+   */
+  const tono = (x, ok, warn) => 'sem--' + (x >= ok ? 'ok' : x >= warn ? 'warn' : 'ko');
+  /** Volúmenes sin meta (modalidad, productos, sedes): frente al promedio del grupo (≥ 100 % · ≥ 50 % · menos). */
+  const tonoProm = (v, prom) => tono(prom ? v / prom : 1, 1, 0.5);
+  const promedio = (a) => (a.length ? a.reduce((x, y) => x + y, 0) / a.length : 0);
+  /** Reglas por gráfico. */
+  const REGLA = {
+    ingresos: (v26, v25) => tono(v25 ? v26 / v25 - 1 : 0, 0, -0.05), // vs mismo mes 2025: crece · cae hasta 5 % · cae más
+    etapa: (conv) => tono(conv, 0.7, 0.4),   // embudo: paso de una etapa a la siguiente
+    conversion: (c) => tono(c, 0.3, 0.15),   // embudo: del lead a la matrícula
+    pagado: (p) => tono(p, 0.9, 0.75),       // estado de pagos: % pagado del mes
+    llenado: (p) => tono(p, 0.9, 0.75),      // promociones por llenarse: matriculados / capacidad
+  };
+  /** KPI por su significado: matriculados y recaudación positivos; preinscritos y descuentos requieren atención. */
+  const KPI_TONO = ['sem--ok', 'sem--warn', 'sem--ok', 'sem--warn'];
+  /** Color de un trazo o fondo en línea: semáforo si aplica; si no, el color de la institución. */
+  const semColor = (marca) => 'var(--sem-c, ' + marca + ')';
+  /** Estado → tono del badge (ok · warn · ko) e ícono outline. */
+  const ESTADO = { pagado: ['ok', 'okCircle'], pendiente: ['warn', 'clock'], vencido: ['ko', 'errCircle'] };
+  /** Íconos de filas y leyendas: siempre gris neutro; el color lo lleva el puntito del badge. */
+  const rowIc = (name, size) => App.icon(name, size || 16, { stroke: 'var(--zg-row-ic)', cls: 'st-ic' });
+  const estadoIc = (k, size) => rowIc(ESTADO[k][1], size);
+  /** Badge suave con puntito: tono de estado (ok/warn/ko) o, sin tono, puntito con el color de la serie. */
+  const badge = (text, tonoBadge, color, sem) =>
+    '<span class="' + App.cx('st-badge', tonoBadge && 'st-badge--' + tonoBadge) + '"><span class="' + App.cx('st-badge__dot', sem) + '" aria-hidden="true"' +
+    (color ? ' style="background:' + (sem ? semColor(color) : color) + '"' : '') + '></span>' + text + '</span>';
+  const badgeEstado = (k, text) => badge(text, ESTADO[k][0]);
+  /** Estudiantes por modalidad: ícono de cada fila (en gris; el color de la serie va en el badge). */
+  const MOD_IC = ['building', 'calendar', 'laptop'];
   const money = (n) => 'S/ ' + num(Math.round(n));
   const kfmt = (n) => (n >= 1000 ? 'S/ ' + (n / 1000).toFixed(2) + ' M' : 'S/ ' + Math.round(n) + 'k');
 
@@ -73,7 +109,7 @@
     return (
       '<div class="kpis-wrap"><div class="kpis">' +
       D().kpis.map((k, i) =>
-        '<div class="kpi"><div class="kpi__glow" aria-hidden="true"></div><div class="kpi__dots" aria-hidden="true"></div>' +
+        '<div class="kpi ' + KPI_TONO[i] + '"><div class="kpi__glow" aria-hidden="true"></div><div class="kpi__dots" aria-hidden="true"></div>' +
         '<div class="kpi__head"><span class="kpi__icon" aria-hidden="true">' + App.icon(k.icon, 20) + '</span>' +
         '<button type="button" class="kpi__link" title="Ver detalle" aria-label="Ver detalle de ' + esc(k.label) + '" data-click="dash.kpi:' + i + '">' + App.icon('arrowUpRight', 14, { sw: 2 }) + '</button></div>' +
         '<div class="kpi__body"><span class="kpi__value">' + (k.money ? kfmt(r.kpis[i]) : num(r.kpis[i])) + '</span><span class="kpi__label">' + esc(k.label) + '</span></div></div>'
@@ -104,16 +140,17 @@
       const h1 = Math.round((I26[i] / IM) * IP);
       const h0 = Math.round((I25[i] / IM) * IP);
       const tipB = Math.round((Math.max(I26[i], cmp ? I25[i] : 0) / IM) * IP) + 10;
+      const sem = REGLA.ingresos(I26[i], I25[i]);
       const tip = on
         ? '<span class="chart-tip" style="bottom:' + tipB + 'px"><span class="chart-tip__title">' + d.mesesLargos[i] + ' 2026</span>' +
-          '<span class="chart-tip__row"><span class="chart-tip__sw" style="background:' + C1 + '"></span>2026 · ' + kfmt(I26[i]) + '</span>' +
+          '<span class="chart-tip__row"><span class="' + App.cx('chart-tip__sw', sem) + '" style="background:' + semColor(C1) + '"></span>2026 · ' + kfmt(I26[i]) + '</span>' +
           (cmp ? '<span class="chart-tip__row"><span class="chart-tip__sw" style="background:var(--color-gray-300)"></span>2025 · ' + kfmt(I25[i]) + '</span>' : '') +
           '</span>'
         : '';
       return (
         '<div class="' + App.cx('inc-col', on && 'is-on') + '" data-enter="dash.incHov:' + i + '" data-click="dash.incHov:' + i + '"><div class="inc-col__area">' + tip +
         (cmp ? '<span class="inc-col__prev" style="width:' + bw + ';height:' + h0 + 'px"></span>' : '') +
-        '<span class="inc-col__cur" style="width:' + bw + ';max-width:' + bmax + ';height:' + h1 + 'px"></span>' +
+        '<span class="' + App.cx('inc-col__cur sem-fill', sem) + '" style="width:' + bw + ';max-width:' + bmax + ';height:' + h1 + 'px"></span>' +
         '</div><span class="inc-col__label">' + m + '</span></div>'
       );
     }).join('');
@@ -121,8 +158,14 @@
     return card('dcard--mt',
       head('Ingresos mensuales', 'Recaudación por mes, enero a diciembre', '<div class="mini-seg" role="group" aria-label="Comparar periodos">' + modes + '</div>') +
       '<div class="inc-summary"><span class="inc-total">S/ ' + (t26 / 1000).toFixed(2) + ' M</span>' +
-      '<span class="inc-delta">' + (delta < 0 ? '' : '+') + delta.toFixed(1) + '% vs 2025</span><span class="inc-fill"></span>' +
-      '<span class="legend"><span class="legend__item"><span class="legend__sw legend__sw--bar"></span>2026</span>' +
+      '<span class="' + App.cx('inc-delta', delta < 0 && 'is-neg') + '">' + (delta < 0 ? '' : '+') + delta.toFixed(1) + '% vs 2025</span><span class="inc-fill"></span>' +
+      '<span class="legend">' +
+      // Semáforo: la leyenda explica la regla de color de cada mes; en modo marca, la serie 2026.
+      (s.colores === 'marca'
+        ? '<span class="legend__item"><span class="legend__sw legend__sw--bar"></span>2026</span>'
+        : '<span class="legend__item"><span class="legend__sw sem-fill sem--ok"></span>Sobre 2025</span>' +
+          '<span class="legend__item"><span class="legend__sw sem-fill sem--warn"></span>Hasta −5 %</span>' +
+          '<span class="legend__item"><span class="legend__sw sem-fill sem--ko"></span>Más de −5 %</span>') +
       (cmp ? '<span class="legend__item"><span class="legend__sw"></span>2025</span>' : '') + '</span></div>' +
       '<div class="inc-chart"><div class="inc-axis" aria-hidden="true">' +
       ticks.map((y) => '<span class="inc-axis__tick" style="top:' + y.top + '">' + y.label + '</span>').join('') +
@@ -154,7 +197,7 @@
     const top = Math.round(arriba ? Math.min(p[1], 82) : Math.max(p[1], 100)); // libra el texto central
     return (
       '<span class="' + App.cx('chart-tip ring__tip', arriba && 'is-up', h.on && 'is-on') + '" aria-hidden="true" style="left:' + left + 'px;top:' + top + 'px">' +
-      '<span class="chart-tip__title chart-tip__row"><span class="legend-row__dot" style="background:' + e.dot + '"></span>' + esc(e.etapa) + '</span>' +
+      '<span class="chart-tip__title chart-tip__row"><span class="' + App.cx('legend-row__dot', e.sem) + '" style="background:' + semColor(e.dot) + '"></span>' + esc(e.etapa) + '</span>' +
       '<span class="chart-tip__row">' + e.value + ' personas · ' + e.pct + '</span></span>'
     );
   }
@@ -167,26 +210,27 @@
       const pct = e[1] / eMax;
       const r = EMB.r(i);
       const C = 2 * Math.PI * r;
-      return { name: e[0], etapa: e[0].replace(/^\d+\.\s*/, ''), g: Math.round(pct * 360), value: num(e[1]), pct: Math.round(pct * 100) + '%', r: r, stroke: d.embudoColores[i], dot: d.embudoPuntos[i], dash: (C * pct - (pct < 1 ? 0.01 : 0)).toFixed(1) + ' ' + C.toFixed(1) };
+      return { name: e[0], etapa: e[0].replace(/^\d+\.\s*/, ''), g: Math.round(pct * 360), value: num(e[1]), pct: Math.round(pct * 100) + '%', r: r, stroke: d.embudoColores[i], dot: d.embudoPuntos[i], sem: i ? REGLA.etapa(E[i - 1][1] ? e[1] / E[i - 1][1] : 0) : 'sem--ok', dash: (C * pct - (pct < 1 ? 0.01 : 0)).toFixed(1) + ' ' + C.toFixed(1) };
     });
     const hov = s.dEmb;
     const on = (i) => !!hov && hov.on && hov.i === i;
-    const conv = Math.round((E[E.length - 1][1] / eMax) * 100) + '%';
+    const convR = eMax ? E[E.length - 1][1] / eMax : 0;
+    const conv = Math.round(convR * 100) + '%';
     return card('dcard--embudo',
       '<h2 class="dcard__title dcard__title--15">Embudo de matrícula</h2><span class="dcard__sub dcard__sub--sm">del lead a la matrícula</span>' +
       '<div class="dcard__split"><div class="ring"><svg width="184" height="184" viewBox="0 0 184 184" role="group" aria-label="Etapas del embudo de matrícula"><defs><linearGradient id="zgEmbGrad" x1="0" y1="0" x2="1" y2="1">' +
       '<stop offset="0" style="stop-color:var(--zg-g-emb0,var(--zg-acc2))"></stop><stop offset="1" style="stop-color:var(--zg-accent)"></stop></linearGradient></defs>' +
       rows.map((e, i) =>
         '<circle cx="92" cy="92" r="' + e.r + '" fill="none" stroke-width="10" style="stroke:var(--color-gray-100)"></circle>' +
-        '<circle class="' + App.cx('ring__arc', on(i) && 'is-on') + '" cx="92" cy="92" r="' + e.r + '" fill="none" style="--i:' + i + ';stroke:' + e.stroke + '" stroke-width="10" stroke-linecap="round" stroke-dasharray="' + e.dash + '" transform="rotate(-90 92 92)"></circle>'
+        '<circle class="' + App.cx('ring__arc', e.sem, on(i) && 'is-on') + '" cx="92" cy="92" r="' + e.r + '" fill="none" style="--i:' + i + ';stroke:' + semColor(e.stroke) + '" stroke-width="10" stroke-linecap="round" stroke-dasharray="' + e.dash + '" transform="rotate(-90 92 92)"></circle>'
       ).join('') +
       rows.map((e, i) =>
         '<path class="ring__hit" d="' + embArco(e.r, e.g) + '" tabindex="0" role="img" aria-label="' + esc(e.etapa + ': ' + e.value + ' personas, ' + e.pct) + '"' +
         ' data-move="dash.emb" data-click="dash.emb" data-leave="dash.embOut" data-focus="dash.embFoco" data-blur="dash.embOut" data-idx="' + i + '" data-fin="' + e.g + '"></path>'
       ).join('') +
-      '</svg><div class="ring__center"><span class="ring__value">' + conv + '</span><span class="ring__label">conversión</span></div>' + embudoTip(rows, hov) + '</div>' +
+      '</svg><div class="ring__center"><span class="' + App.cx('ring__value sem-txt', REGLA.conversion(convR)) + '">' + conv + '</span><span class="ring__label">conversión</span></div>' + embudoTip(rows, hov) + '</div>' +
       '<div class="legend-rows">' +
-      rows.map((e, i) => '<div class="' + App.cx('legend-row', on(i) && 'is-on') + '"><span class="legend-row__dot" style="background:' + e.dot + '" aria-hidden="true"></span><span class="legend-row__name">' + esc(e.name) + '</span><span class="legend-row__value">' + e.value + '</span><span class="legend-row__pct">' + e.pct + '</span></div>').join('') +
+      rows.map((e, i) => '<div class="' + App.cx('legend-row', on(i) && 'is-on') + '"><span class="' + App.cx('legend-row__dot', e.sem) + '" style="background:' + semColor(e.dot) + '" aria-hidden="true"></span><span class="legend-row__name">' + esc(e.name) + '</span><span class="legend-row__value">' + e.value + '</span><span class="legend-row__pct">' + e.pct + '</span></div>').join('') +
       '</div></div>'
     );
   }
@@ -201,10 +245,10 @@
     const sPe = rows.reduce((a, r) => a + r.pe, 0);
     const sVe = rows.reduce((a, r) => a + r.ve, 0);
     const sT = sPa + sPe + sVe;
-    const sum = [['Pagado', sPa, PAGO.pagado], ['Pendiente', sPe, PAGO.pendiente], ['Vencido', sVe, PAGO.vencido]]
-      .map(([label, v, c]) =>
-        '<div class="pag-sum__item"><span class="pag-sum__label"><span class="pag-sum__sw" style="background:' + c + '"></span>' + label + '</span>' +
-        '<span class="pag-sum__nums"><span class="pag-sum__value">' + kfmt(v) + '</span><span class="pag-sum__pct">' + Math.round((v / sT) * 100) + '%</span></span></div>'
+    const sum = [['Pagado', sPa, 'pagado'], ['Pendiente', sPe, 'pendiente'], ['Vencido', sVe, 'vencido']]
+      .map(([label, v, k]) =>
+        '<div class="pag-sum__item"><span class="pag-sum__label">' + estadoIc(k) + label + '</span>' +
+        '<span class="pag-sum__nums"><span class="pag-sum__value">' + kfmt(v) + '</span>' + badgeEstado(k, Math.round((v / sT) * 100) + '%') + '</span></div>'
       ).join('');
     const bars = rows.map((r, i) => {
       const h = 'var(--pp) * ' + (r.tot / max).toFixed(4);
@@ -212,13 +256,13 @@
       const op = s.dPagHov == null || hov ? 1 : 0.55;
       const tip = hov
         ? '<span class="chart-tip" style="bottom:calc(' + h + ' + 34px)"><span class="chart-tip__title">' + d.mesesLargos[r.mi] + ' 2026</span>' +
-          '<span class="chart-tip__row"><span class="chart-tip__sw" style="background:' + PAGO.pagado + '"></span>Pagado ' + kfmt(r.pa) + '</span>' +
-          '<span class="chart-tip__row"><span class="chart-tip__sw" style="background:' + PAGO.pendiente + '"></span>Pendiente ' + kfmt(r.pe) + '</span>' +
-          '<span class="chart-tip__row"><span class="chart-tip__sw" style="background:' + PAGO.vencido + '"></span>Vencido ' + kfmt(r.ve) + '</span></span>'
+          '<span class="chart-tip__row">' + estadoIc('pagado', 14) + 'Pagado ' + badgeEstado('pagado', kfmt(r.pa)) + '</span>' +
+          '<span class="chart-tip__row">' + estadoIc('pendiente', 14) + 'Pendiente ' + badgeEstado('pendiente', kfmt(r.pe)) + '</span>' +
+          '<span class="chart-tip__row">' + estadoIc('vencido', 14) + 'Vencido ' + badgeEstado('vencido', kfmt(r.ve)) + '</span></span>'
         : '';
       return (
         '<div class="vbars__col" data-enter="dash.hov:dPagHov" data-leave="dash.unhov:dPagHov" data-click="dash.hov:dPagHov" data-idx="' + i + '">' + tip +
-        '<span class="vbars__pct">' + Math.round((r.pa / r.tot) * 100) + '%</span>' +
+        '<span class="' + App.cx('vbars__pct sem-txt', REGLA.pagado(r.tot ? r.pa / r.tot : 0)) + '">' + Math.round((r.pa / r.tot) * 100) + '%</span>' +
         '<span class="vbars__stack" style="height:calc(' + h + ');opacity:' + op + '">' +
         '<span class="vbars__seg" style="height:' + ((r.pa / r.tot) * 100).toFixed(2) + '%;background:' + PAGO.pagado + '"></span>' +
         '<span class="vbars__seg" style="height:' + ((r.pe / r.tot) * 100).toFixed(2) + '%;background:' + PAGO.pendiente + ';border-bottom:' + (r.pe > 0 ? '2px solid var(--color-white)' : '0') + '"></span>' +
@@ -251,16 +295,16 @@
     };
   }
   const deuLeyenda = () =>
-    '<div class="deu-legend"><span class="deu-legend__item deu--ve">Vencido</span><span class="deu-legend__item deu--pv">Por vencer</span></div>';
+    '<div class="deu-legend"><span class="deu-legend__item">' + estadoIc('vencido') + 'Vencido</span><span class="deu-legend__item">' + estadoIc('pendiente') + 'Por vencer</span></div>';
   const deuTotal = (v) =>
     '<div class="deu-total"><span class="deu-total__value">' + money(v.tot) + '</span><span class="deu-total__label">por cobrar</span></div>';
   function deuFilas(rows, max) {
-    const barra = (cls, label, n) =>
+    const barra = (cls, estado, label, n) =>
       '<span class="deu-row__track" aria-hidden="true"><span class="deu-row__bar ' + cls + '" style="width:' + ((n / max) * 100).toFixed(1) + '%"></span></span>' +
-      '<span class="deu-row__sub" role="img" aria-label="' + label + ': ' + money(n) + '">' + money(n) + '</span>';
+      '<span class="deu-row__sub" role="img" aria-label="' + label + ': ' + money(n) + '">' + badgeEstado(estado, money(n)) + '</span>';
     return '<ul class="deu-rows">' + rows.map((x) =>
       '<li class="deu-row"><span class="deu-row__name">' + esc(x.name) + '</span><span class="deu-row__value">' + money(x.tot) + '</span>' +
-      barra('deu--ve', 'Vencido', x.ve) + barra('deu--pv', 'Por vencer', x.pv) + '</li>'
+      barra('deu--ve', 'vencido', 'Vencido', x.ve) + barra('deu--pv', 'pendiente', 'Por vencer', x.pv) + '</li>'
     ).join('') + '</ul>';
   }
 
@@ -291,7 +335,7 @@
     const rows = D().carreras.slice(1)
       .map((c, i) => ({ name: c, n: mi < 0 ? r.carreras[i] : r.carrerasMod[i][mi] }))
       .sort((a, b) => b.n - a.n);
-    return { mods: mods, mod: mi < 0 ? 'Todas' : mods[mi], rows: rows, tot: rows.reduce((a, x) => a + x.n, 0), max: rows[0].n || 1 };
+    return { mods: mods, mod: mi < 0 ? 'Todas' : mods[mi], rows: rows, tot: rows.reduce((a, x) => a + x.n, 0), max: rows[0].n || 1, prom: promedio(rows.map((x) => x.n)) };
   }
   function prodPct(n, tot) {
     const p = tot ? (n / tot) * 100 : 0;
@@ -300,8 +344,8 @@
   const prodFilas = (v) =>
     '<ul class="pm-rows">' + v.rows.map((x) =>
       '<li class="pm-row"><span class="pm-row__name" title="' + esc(x.name) + '">' + esc(x.name) + '</span>' +
-      '<span class="pm-row__track" aria-hidden="true"><span class="pm-row__bar" style="width:' + ((x.n / v.max) * 100).toFixed(2) + '%"></span></span>' +
-      '<span class="pm-row__value">' + num(x.n) + '</span><span class="pm-row__pct">' + esc(prodPct(x.n, v.tot)) + '</span></li>'
+      '<span class="pm-row__track" aria-hidden="true"><span class="' + App.cx('pm-row__bar sem-fill', tonoProm(x.n, v.prom)) + '" style="width:' + ((x.n / v.max) * 100).toFixed(2) + '%"></span></span>' +
+      '<span class="pm-row__value">' + num(x.n) + '</span><span class="' + App.cx('pm-row__pct sem-txt', tonoProm(x.n, v.prom)) + '">' + esc(prodPct(x.n, v.tot)) + '</span></li>'
     ).join('') + '</ul>';
   const prodTotal = (v) => '<div class="prod-total">Total matriculados: <span class="prod-total__value">' + num(v.tot) + '</span></div>';
 
@@ -321,7 +365,7 @@
       '<div class="backdrop" data-key="dash-modal" data-keydown="dash.verTecla"><div class="modal modal--plain deu-modal" id="dash-modal" tabindex="-1" role="dialog" aria-modal="true" aria-labelledby="dash-modal-t">' +
       '<div class="modal__head"><div class="dcard__titles"><span id="dash-modal-t" class="modal__title">' + esc(titulo) + '</span>' +
       '<span class="modal__sub">' + esc(sub) + '</span></div>' +
-      '<button type="button" class="close-btn close-btn--sm" title="Cerrar" aria-label="Cerrar" data-click="dash.verCerrar">' + App.icon('close', 18) + '</button></div>' +
+      '<button type="button" class="close-btn close-btn--small" title="Cerrar" aria-label="Cerrar" data-click="dash.verCerrar">' + App.icon('close', 18) + '</button></div>' +
       '<div class="deu-modal__sum">' + resumenHtml + '</div>' +
       '<div class="deu-modal__body" tabindex="0" role="region" aria-label="Todos los productos">' + filas + '</div></div></div>'
     );
@@ -344,6 +388,7 @@
     const ci = Math.max(0, d.carreras.indexOf(s.dSedeCar || 'Todas'));
     const vals = r.sedes.map((x) => (ci ? x.carreras[ci - 1] : x.mat));
     const max = Math.max.apply(null, vals);
+    const prom = promedio(vals);
     const hi = s.dSedeHov == null ? vals.indexOf(max) : s.dSedeHov;
     const total = num(vals.reduce((a, b) => a + b, 0));
     const barras = App.responsive.esMovil()
@@ -352,7 +397,7 @@
         r.sedes.map((x, i) =>
           '<button type="button" class="' + App.cx('prod-row', i === hi && 'is-on') + '" aria-pressed="' + (i === hi) + '" data-click="dash.hov:dSedeHov" data-idx="' + i + '">' +
           '<span class="prod-row__name">' + esc(x.nombre) + '</span>' +
-          '<span class="prod-row__track"><span class="prod-row__bar" style="width:' + ((vals[i] / max) * 100).toFixed(1) + '%"></span></span>' +
+          '<span class="prod-row__track"><span class="' + App.cx('prod-row__bar sem-fill', tonoProm(vals[i], prom)) + '" style="width:' + ((vals[i] / max) * 100).toFixed(1) + '%"></span></span>' +
           '<span class="prod-row__value">' + num(vals[i]) + '</span></button>'
         ).join('') + '</div>'
       : null;
@@ -362,7 +407,7 @@
       r.sedes.map((x, i) =>
         '<div class="' + App.cx('sede-col', i === hi && 'is-on') + '" data-enter="dash.hov:dSedeHov" data-leave="dash.unhov:dSedeHov" data-idx="' + i + '">' +
         '<span class="sede-col__value">' + num(vals[i]) + '</span>' +
-        '<span class="sede-col__bar" style="height:' + Math.max(4, Math.round((vals[i] / max) * 160)) + 'px"></span></div>'
+        '<span class="' + App.cx('sede-col__bar sem-fill', tonoProm(vals[i], prom)) + '" style="height:' + Math.max(4, Math.round((vals[i] / max) * 160)) + 'px"></span></div>'
       ).join('') +
       '</div><div class="sede-labels">' +
       r.sedes.map((x, i) => '<span class="' + App.cx('sede-label', i === hi && 'is-on') + '">' + esc(App.format.silabas(x.nombre)) + '</span>').join('') +
@@ -379,8 +424,8 @@
         const pct = Math.round((r.mat / r.cap) * 100);
         return (
           '<tr><td class="llen__code">' + esc(r.code) + '</td><td class="llen__meta">' + esc(r.meta) + '</td><td class="llen__count">' + r.mat + ' / ' + r.cap + '</td>' +
-          '<td class="llen__bar"><span class="llen__barwrap"><span class="llen__track"><span class="llen__fillbar" style="width:' + Math.min(pct, 100) + '%"></span></span>' +
-          '<span class="' + App.cx('llen__pct', pct >= 90 && 'is-high') + '">' + pct + '%</span></span></td></tr>'
+          '<td class="llen__bar"><span class="llen__barwrap"><span class="llen__track"><span class="' + App.cx('llen__fillbar sem-fill', REGLA.llenado(r.mat / r.cap)) + '" style="width:' + Math.min(pct, 100) + '%"></span></span>' +
+          '<span class="' + App.cx('llen__pct sem-txt', pct >= 90 && 'is-high', REGLA.llenado(r.mat / r.cap)) + '">' + pct + '%</span></span></td></tr>'
         );
       }).join('') +
       '</tbody></table></div>'
@@ -392,19 +437,20 @@
     const T = M.reduce((a, m) => a + m[1], 0);
     const MC = 2 * Math.PI * 68;
     let cum = 0;
-    const rows = M.map((m) => {
+    const prom = promedio(M.map((m) => m[1]));
+    const rows = M.map((m, i) => {
       const p = m[1] / T;
-      const row = { name: m[0], value: num(m[1]), pct: Math.round(p * 100) + '%', color: m[2], dash: Math.max(0, MC * p - 3).toFixed(1) + ' ' + MC.toFixed(1), off: (-MC * cum).toFixed(1) };
+      const row = { name: m[0], value: num(m[1]), pct: Math.round(p * 100) + '%', color: m[2], ic: MOD_IC[i], sem: tonoProm(m[1], prom), dash: Math.max(0, MC * p - 3).toFixed(1) + ' ' + MC.toFixed(1), off: (-MC * cum).toFixed(1) };
       cum += p;
       return row;
     });
     return card('dcard--mod dcard--fill',
       '<h2 class="dcard__title">Estudiantes por modalidad</h2><span class="dcard__sub dcard__sub--block">Matriculados en ' + esc(s.dashPeriodo) + '</span>' +
       '<div class="dcard__split"><div class="ring ring--mod"><svg width="168" height="168" viewBox="0 0 168 168" aria-hidden="true"><circle cx="84" cy="84" r="68" fill="none" stroke-width="20" style="stroke:var(--color-gray-100)"></circle>' +
-      rows.map((m) => '<circle cx="84" cy="84" r="68" fill="none" stroke-width="20" stroke-dasharray="' + m.dash + '" stroke-dashoffset="' + m.off + '" transform="rotate(-90 84 84)" style="stroke:' + m.color + '"></circle>').join('') +
+      rows.map((m) => '<circle cx="84" cy="84" r="68" fill="none" stroke-width="20" stroke-dasharray="' + m.dash + '" stroke-dashoffset="' + m.off + '" transform="rotate(-90 84 84)" class="' + m.sem + '" style="stroke:' + semColor(m.color) + '"></circle>').join('') +
       '</svg><div class="ring__center"><span class="ring__value">' + num(T) + '</span><span class="ring__label">estudiantes</span></div></div>' +
       '<div class="legend-rows legend-rows--16">' +
-      rows.map((m) => '<div class="legend-row legend-row--mod"><span class="legend-row__dot" style="background:' + m.color + '" aria-hidden="true"></span><span class="legend-row__name">' + esc(m.name) + '</span><span class="legend-row__value">' + m.value + '</span><span class="legend-row__pct">' + m.pct + '</span></div>').join('') +
+      rows.map((m) => '<div class="legend-row legend-row--mod">' + rowIc(m.ic) + '<span class="legend-row__name">' + esc(m.name) + '</span><span class="legend-row__value">' + m.value + '</span><span class="legend-row__pct">' + badge(m.pct, null, m.color, m.sem) + '</span></div>').join('') +
       '</div></div>'
     );
   }

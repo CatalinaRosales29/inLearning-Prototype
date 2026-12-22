@@ -170,7 +170,7 @@
           '<input id="chm-f-' + t + '-' + col + '" class="input chm-fpop__input" type="text" autocomplete="off" placeholder="Contiene…" value="' + esc(val) + '"' +
           ' data-input="chm.fText:' + id + '" data-keydown="chm.fKey">' +
           '<div class="chm-fpop__foot">' + (val ? '<button type="button" class="link-btn" data-click="chm.fClear:' + id + '">Limpiar</button>' : '<span></span>') +
-          '<button type="button" class="btn btn--primary btn--sm" data-click="chm.fClose">Aplicar</button></div></div>';
+          '<button type="button" class="btn btn--primary btn--small" data-click="chm.fClose">Aplicar</button></div></div>';
     }
     return (
       '<th class="' + App.cx('chm-th', cls) + '"><span class="chm-th__in">' + esc(label) +
@@ -258,7 +258,7 @@
   }
 
   const btn = (cls, label, action, enabled, iconL, iconR) =>
-    '<button type="button" class="btn ' + cls + '" ' + (enabled ? 'data-click="' + action + '"' : 'disabled aria-disabled="true"') + '>' +
+    '<button type="button" class="btn btn--medium ' + cls + '" ' + (enabled ? 'data-click="' + action + '"' : 'disabled aria-disabled="true"') + '>' +
     (iconL || '') + label + (iconR || '') + '</button>';
   const btnNext = (enabled) => btn('btn--primary', 'Siguiente', 'chm.next', enabled, '', App.icon('arrowRight', 16));
   const btnPrev = btn('btn--secondary', 'Anterior', 'chm.prev', true, App.icon('chevLeft', 15, { sw: 2.2 }));
@@ -299,8 +299,8 @@
       '<input class="input chm-search__input" type="text" autocomplete="off" value="' + esc(v.search) + '"' +
       ' placeholder="' + (v.by === 'codigo' ? 'Ej. 0002' : 'Ej. Marketing') + '" data-input="chm.searchInput" data-keydown="chm.searchKey"></label>' +
       '<div class="chm-search__btns">' +
-      '<button type="button" class="btn btn--secondary" data-click="chm.search">' + App.icon('search', 16) + 'Buscar</button>' +
-      '<button type="button" class="btn btn--secondary" data-click="chm.all">' + App.icon('list', 16) + 'Todos</button>' +
+      '<button type="button" class="btn btn--medium btn--secondary" data-click="chm.search">' + App.icon('search', 16) + 'Buscar</button>' +
+      '<button type="button" class="btn btn--medium btn--secondary" data-click="chm.all">' + App.icon('list', 16) + 'Todos</button>' +
       '</div></div>' +
       '<div class="chm-sub"><span class="chm-sub__title">Productos matriculados</span>' +
       '<span class="chm-count">' + num(v.sel.length) + (v.sel.length === 1 ? ' producto seleccionado' : ' productos seleccionados') + '</span></div>' +
@@ -415,7 +415,7 @@
         '<div class="backdrop" data-key="chm-aviso"><div class="confirm confirm--marca chm-dlg" role="alertdialog" aria-modal="true" aria-labelledby="chm-aviso-t">' +
         '<span class="confirm__icon">' + App.icon('info', 28) + '</span>' +
         '<span id="chm-aviso-t" class="confirm__title chm-dlg__msg">El registro ha sido grabado satisfactoriamente.</span>' +
-        '<div class="confirm__actions chm-dlg__actions"><button type="button" id="chm-aviso-ok" class="btn btn--primary" data-click="chm.aceptar">Aceptar</button></div>' +
+        '<div class="confirm__actions chm-dlg__actions"><button type="button" id="chm-aviso-ok" class="btn btn--medium btn--primary" data-click="chm.aceptar">Aceptar</button></div>' +
         '</div></div>'
       );
     }

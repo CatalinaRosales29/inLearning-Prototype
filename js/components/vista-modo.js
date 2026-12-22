@@ -63,7 +63,7 @@
       '<p class="vm-empty__text">Esta vista conservará el flujo y los campos del sistema actual con una interfaz renovada. ' +
       'Su estructura aún está en definición.</p>' +
       '<p class="vm-empty__hint">Para revisar el flujo optimizado, activa <strong>Propuesta UX</strong> en el <strong>Modo de visualización</strong> de Configuración, o usa el botón.</p>' +
-      '<button type="button" class="btn btn--primary" data-click="vistaModo.set:ux">Ver Propuesta UX</button>' +
+      '<button type="button" class="btn btn--medium btn--primary" data-click="vistaModo.set:ux">Ver Propuesta UX</button>' +
       '</section>'
     );
   }

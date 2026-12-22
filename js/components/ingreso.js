@@ -15,7 +15,7 @@
     idat: { logo: 'assets/img/logo-idat-white.png', alt: 'IDAT', logoStyle: 'height:120px;width:auto', label: 'Ingresando a IDAT' },
     ca: { logo: 'assets/img/logo-corriente.png', alt: 'Corriente Alterna', logoStyle: 'width:220px;height:auto', label: 'Ingresando a Corriente Alterna' },
     its: { logo: 'assets/img/logo-its-white.png', alt: 'ITS', logoStyle: 'width:220px;height:auto', label: 'Ingresando a ITS' },
-    inl: { logo: 'assets/img/logo-inlearning-white.png', alt: 'inLearning', logoStyle: 'width:240px;height:auto', label: 'Ingresando a inLearning' },
+    inl: { logo: 'assets/img/logo-inlearning-escuelas-white.webp', alt: 'inLearning', logoStyle: 'width:240px;height:auto', label: 'Ingresando a inLearning' },
   };
 
   function html(id) {

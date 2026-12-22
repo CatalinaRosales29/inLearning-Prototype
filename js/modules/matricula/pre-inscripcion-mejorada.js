@@ -111,7 +111,7 @@
 
   /* ------------------------- Vistas ------------------------- */
   const sq = (action, enabled, label, contenido) =>
-    '<button type="button" class="btn btn--secondary pin-dots" aria-label="' + esc(label) + '" title="' + esc(label) + '"' +
+    '<button type="button" class="btn btn--medium btn--secondary pin-dots" aria-label="' + esc(label) + '" title="' + esc(label) + '"' +
     (enabled ? ' data-click="' + action + '"' : ' disabled') + '>' + (contenido || '<span aria-hidden="true">…</span>') + '</button>';
   const input = (id, valor, label) =>
     '<input id="' + id + '" class="input pin-ro" type="text" value="' + esc(valor || '') + '" disabled title="' + esc(valor || '') + '"' + (label ? ' aria-label="' + esc(label) + '"' : '') + '>';
@@ -256,9 +256,9 @@
       '<div class="pin-tabsbar">' + tabs(v) + '</div>' +
       '<div id="pin-panel" role="tabpanel" aria-labelledby="pin-tab-' + v.tab + '">' + body + '</div>' +
       '<div class="pin-foot">' +
-      '<button type="button" class="btn btn--secondary" data-click="pin.nuevo">' + App.icon('plus', 16) + 'Nuevo</button>' +
+      '<button type="button" class="btn btn--medium btn--secondary" data-click="pin.nuevo">' + App.icon('plus', 16) + 'Nuevo</button>' +
       (v.grabado ? '<span class="pin-foot__ok">' + App.icon('okCircle', 16) + 'Pre-matrícula grabada · No. ' + esc(v.nro) + '</span>' : '<span class="pin-foot__info">' + (v.listo ? 'Listo para grabar' : 'Completa interesado, promoción y sección') + '</span>') +
-      '<button type="button" class="btn btn--primary" ' + (v.listo && !v.grabado ? 'data-click="pin.grabar"' : 'disabled aria-disabled="true"') + '>' + App.icon('check', 16) + 'Grabar</button>' +
+      '<button type="button" class="btn btn--medium btn--primary" ' + (v.listo && !v.grabado ? 'data-click="pin.grabar"' : 'disabled aria-disabled="true"') + '>' + App.icon('check', 16) + 'Grabar</button>' +
       '</div></section>'
     );
   }
@@ -267,7 +267,7 @@
   const modal = (key, titulo, sub, cuerpo, cls) =>
     '<div class="backdrop" data-key="pin-' + key + '" data-keydown="pin.modalKey"><div class="' + App.cx('modal modal--plain pin-modal', cls) + '" role="dialog" aria-modal="true" aria-labelledby="pin-' + key + '-t">' +
     '<div class="modal__head"><div class="pin-modal__titles"><span id="pin-' + key + '-t" class="modal__title">' + esc(titulo) + '</span><span class="modal__sub">' + sub + '</span></div>' +
-    '<button type="button" class="close-btn close-btn--sm" title="Cerrar" aria-label="Cerrar" data-click="pin.cerrar">' + App.icon('close', 18) + '</button></div>' +
+    '<button type="button" class="close-btn close-btn--small" title="Cerrar" aria-label="Cerrar" data-click="pin.cerrar">' + App.icon('close', 18) + '</button></div>' +
     cuerpo + '</div></div>';
   const fila = (key, action, celdas, on) =>
     '<tr class="' + App.cx('tbl__row tbl__row--hover tbl__row--click', on && 'is-on') + '" tabindex="0" data-key="' + key + '" data-click="' + action + '" data-keydown="pin.filaKey" data-act="' + action + '">' + celdas + '</tr>';
@@ -319,8 +319,8 @@
       '<div class="pin-modal__search">' + buscar('pin-dq', s.pinQ, 'Buscar descuento', 'pin.q') + '</div>' +
       '<div class="pin-modal__body">' + descuentos(s, v) + '</div>' +
       '<div class="modal__foot">' +
-      '<button type="button" class="btn btn--secondary" data-click="pin.cerrar">Cancelar</button>' +
-      '<button type="button" class="btn btn--primary" data-click="pin.aplicarDesc">Aplicar descuento</button></div>');
+      '<button type="button" class="btn btn--medium btn--secondary" data-click="pin.cerrar">Cancelar</button>' +
+      '<button type="button" class="btn btn--medium btn--primary" data-click="pin.aplicarDesc">Aplicar descuento</button></div>');
   }
 
   function confirmacion(v) {
@@ -344,7 +344,7 @@
       '<div class="backdrop" data-key="pin-aviso" data-keydown="pin.avisoKey"><div class="confirm confirm--marca pin-dlg" role="alertdialog" aria-modal="true" aria-labelledby="pin-aviso-t">' +
       '<span class="confirm__icon">' + App.icon('info', 28) + '</span>' +
       '<span id="pin-aviso-t" class="confirm__title pin-dlg__msg">El registro ha sido grabado satisfactoriamente</span>' +
-      '<div class="confirm__actions pin-dlg__actions"><button type="button" id="pin-aviso-ok" class="btn btn--primary" data-click="pin.aceptar">Aceptar</button></div>' +
+      '<div class="confirm__actions pin-dlg__actions"><button type="button" id="pin-aviso-ok" class="btn btn--medium btn--primary" data-click="pin.aceptar">Aceptar</button></div>' +
       '</div></div>'
     );
   }

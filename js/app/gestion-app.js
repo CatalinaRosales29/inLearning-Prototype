@@ -113,7 +113,7 @@
     const nav = App.responsive.vistaNav(s);
     return (
       App.feedback.renderBanner(s) +
-      '<div class="zg-app" data-key="app" data-theme="' + s.theme + '" data-flat="' + (s.flat ? '1' : '0') + '" data-sombras="' + (s.sombras ? '1' : '0') + '">' +
+      '<div class="zg-app" data-key="app" data-theme="' + s.theme + '" data-flat="' + (s.flat ? '1' : '0') + '" data-sombras="' + (s.sombras ? '1' : '0') + '" data-colores="' + s.colores + '">' +
       App.rail.render(nav) +
       App.sidebar.render(nav) +
       App.tooltip.render(nav) +

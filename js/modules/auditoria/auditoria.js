@@ -31,7 +31,7 @@
     const item = (formato, icon, label) => '<button type="button" role="menuitem" class="umenu__item" data-click="aud.exportar:' + formato + '">' + App.icon(icon, 17) + label + '</button>';
     return (
       '<div class="aud-exp page-head__action" data-keydown="aud.menuKey">' +
-      '<button type="button" id="aud-exp" class="btn btn--primary" aria-haspopup="menu" aria-expanded="' + !!s.audMenu + '" data-click="aud.menu"' + (n || filtrados(s).length ? '' : ' disabled') + '>' +
+      '<button type="button" id="aud-exp" class="btn btn--medium btn--primary" aria-haspopup="menu" aria-expanded="' + !!s.audMenu + '" data-click="aud.menu"' + (n || filtrados(s).length ? '' : ' disabled') + '>' +
       App.icon('download', 16) + '<span>Exportar' + (n ? ' (' + n + ')' : '') + '</span>' + App.icon('chevDown', 14, { cls: 'aud-exp__chev' }) + '</button>' +
       (s.audMenu ? '<div class="aud-menu" role="menu" aria-labelledby="aud-exp">' + item('csv', 'grid-alt', 'Excel / CSV') + item('pdf', 'file-check', 'PDF') + '</div>' : '') +
       '</div>'
@@ -77,7 +77,7 @@
       // Fecha: calendario nativo; el valor YYYY-MM-DD se compara con la fecha ISO de cada registro.
       '<label class="field usr-filter aud-filter--fecha">Fecha' +
       '<input type="date" id="aud-aFecha" class="aud-date" value="' + esc(s.aFecha) + '" aria-label="Filtrar por fecha" data-change="aud.set:aFecha"></label>' +
-      '<button type="button" class="btn btn--secondary" data-click="aud.limpiar">' + App.icon('Sync', 16) + 'Limpiar</button></div>' +
+      '<button type="button" class="btn btn--medium btn--secondary" data-click="aud.limpiar">' + App.icon('Sync', 16) + 'Limpiar</button></div>' +
       '<div class="search usr-search"><span class="search__icon">' + App.icon('search', 17, { stroke: 'var(--color-gray-500)' }) + '</span>' +
       '<input class="search__input" value="' + esc(s.aSearch) + '" placeholder="Buscar registro..." aria-label="Buscar por usuario, acción, módulo o IP" data-input="aud.set:aSearch"></div></div>'
     );
@@ -106,7 +106,7 @@
     return (
       '<div class="backdrop" data-key="aud-ver"><div class="modal rol-modal" role="dialog" aria-modal="true" aria-labelledby="aud-ver-title">' +
       '<div class="modal__head"><span id="aud-ver-title" class="modal__title">Detalle del registro</span>' +
-      '<button type="button" id="aud-ver-close" class="close-btn close-btn--sm" title="Cerrar" aria-label="Cerrar" data-click="aud.cerrar">' + App.icon('close', 18) + '</button></div>' +
+      '<button type="button" id="aud-ver-close" class="close-btn close-btn--small" title="Cerrar" aria-label="Cerrar" data-click="aud.cerrar">' + App.icon('close', 18) + '</button></div>' +
       '<div class="rol-modal__body"><dl class="confirm__summary">' +
       dato('Fecha', esc(r.fecha)) + dato('Hora', esc(r.hora)) + dato('Usuario', esc(r.usuario)) + dato('Acción', esc(r.accion)) +
       dato('Módulo', App.ui.modulo(r.modulo)) + dato('IP', '<span class="aud-ip">' + esc(r.ip) + '</span>') + dato('Descripción', esc(r.detalle)) +
@@ -116,7 +116,7 @@
           '<div class="rol-sec__row"><span>' + esc(c[0]) + '</span><span class="aud-cambio"><span class="aud-cambio__antes">' + esc(c[1]) + '</span>' +
           App.icon('arrowRight', 14) + '<strong>' + esc(c[2]) + '</strong></span></div>').join('') + '</section>'
         : '') +
-      '</div><div class="modal__foot aud-foot"><button type="button" class="btn btn--secondary" data-click="aud.cerrar">Cerrar</button></div></div></div>'
+      '</div><div class="modal__foot aud-foot"><button type="button" class="btn btn--medium btn--secondary" data-click="aud.cerrar">Cerrar</button></div></div></div>'
     );
   }
 

@@ -8,5 +8,5 @@
 .sel-ov__logo { display: block; opacity: 0; }
 .sel-ov__bottom { display: flex; flex-direction: column; align-items: center; gap: var(--spacing-md); }
 .sel-ov__label { font: var(--text-brand-caption-2xs); letter-spacing: var(--letter-spacing-brand-2xs); color: var(--color-white); opacity: 0; }
-.sel-ov__track { width: 112px; height: 2px; border-radius: 1px; background: var(--color-alpha-white-16); overflow: hidden; opacity: 0; }
+.sel-ov__track { width: 112px; height: 2px; border-radius: var(--border-radius-xs); background: var(--color-alpha-white-16); overflow: hidden; opacity: 0; }
 .sel-ov__fill { width: 100%; height: 2px; transform-origin: left center; transform: scaleX(0); }

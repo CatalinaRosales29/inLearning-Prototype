@@ -34,7 +34,7 @@
       App.PSelect.render({ id: 'perm-sede', value: s.pSede, options: App.PSelect.options('Todas=Todas', P().SEDES_M), height: 44, onChange: 'perm.set:pSede' }) +
       '</label><div class="filter-pop__foot">' +
       (has ? '<button type="button" class="link-btn" data-click="perm.clear">Limpiar filtros</button>' : '') +
-      '<span class="filter-pop__fill"></span><button type="button" class="btn btn--primary btn--sm" data-click="perm.closeFilt">Aplicar</button></div></div>'
+      '<span class="filter-pop__fill"></span><button type="button" class="btn btn--primary btn--small" data-click="perm.closeFilt">Aplicar</button></div></div>'
     );
   }
 
@@ -82,7 +82,7 @@
       App.ui.pageHead(
         'Registro de Permisos de Matrícula',
         'Permisos asignados a un alumno o empresa para habilitar el registro de su matrícula.',
-        '<button type="button" class="btn btn--primary page-head__action" data-click="permForm.new">' + App.icon('plus', 16) + 'Nuevo permiso</button>'
+        '<button type="button" class="btn btn--medium btn--primary page-head__action" data-click="permForm.new">' + App.icon('plus', 16) + 'Nuevo permiso</button>'
       ) +
       '<div class="module-card perm-card"><div class="perm-toolbar">' +
       '<div class="type-tabs" role="tablist" aria-label="Tipo de solicitante" data-tabs="perm">' +

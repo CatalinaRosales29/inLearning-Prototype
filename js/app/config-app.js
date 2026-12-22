@@ -35,6 +35,7 @@
     // Preferencias de interfaz guardadas
     flat: ls('flat') !== '0', sombras: ls('sombras') !== '0',
     vistaModo: App.vistaModo.inicial(),
+    colores: App.coloresGraficos.inicial(),
   });
   // Con el menú oculto (tablet y móvil) el navbar muestra este nombre.
   App.ctx = { store: store, instName: 'Configuración' };
@@ -45,6 +46,7 @@
       App.ui.crumbs(['Inicio', 'Configuración'], 'Visualización') +
       App.ui.pageHead('Visualización', 'Preferencias de visualización del sistema. Los cambios se guardan en este navegador.') +
       App.vistaModo.selector(s) +
+      App.coloresGraficos.selector(s) +
       App.loginDiseno.selector(s),
   };
   const VISTAS = { usuarios: App.usuarios, roles: App.roles, auditoria: App.auditoria, visualizacion: visualizacion };
@@ -89,7 +91,7 @@
   function view(s) {
     const nav = App.responsive.vistaNav(s);
     return (
-      '<div class="zg-app" data-key="app" data-theme="inlearning" data-flat="' + (s.flat ? '1' : '0') + '" data-sombras="' + (s.sombras ? '1' : '0') + '">' +
+      '<div class="zg-app" data-key="app" data-theme="inlearning" data-flat="' + (s.flat ? '1' : '0') + '" data-sombras="' + (s.sombras ? '1' : '0') + '" data-colores="' + s.colores + '">' +
       App.configSidebar.render(nav) +
       App.tooltip.render(nav) +
       '<div class="shell-col">' + App.navbar.render(nav) +

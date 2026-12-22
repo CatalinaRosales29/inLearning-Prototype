@@ -16,7 +16,7 @@
   align-items: center;
   gap: var(--spacing-x-sm);
   height: 48px;
-  padding: 0 var(--spacing-sm);
+  padding: 0 var(--padding-3);
   border: none;
   background: transparent;
   color: var(--zg-ink2);
@@ -33,22 +33,22 @@
   right: 0;
   bottom: -1px;
   height: 2px;
-  border-radius: 2px;
+  border-radius: var(--border-radius-xs);
   background: transparent;
   transition: background 0.2s ease;
 }
 .tabs__tab:hover { color: var(--zg-accent); }
 .tabs__tab.is-on { color: var(--zg-accent); }
 .tabs__tab.is-on::after { background: var(--zg-accent); }
-.tabs__tab:focus-visible { outline: 1px solid var(--zg-accent); outline-offset: -2px; border-radius: 4px; }
+.tabs__tab:focus-visible { outline: 1px solid var(--zg-accent); outline-offset: -2px; border-radius: var(--border-radius-sm); }
 
 /* Contador junto a la etiqueta, p. ej. (3) */
 .tabs__count {
   display: inline-flex;
   align-items: center;
   height: 20px;
-  padding: 0 var(--spacing-x-sm);
-  border-radius: 9999px;
+  padding: 0 var(--padding-2);
+  border-radius: var(--border-round);
   background: var(--zg-tint2);
   color: var(--zg-accent);
   font: var(--text-sm-semibold);

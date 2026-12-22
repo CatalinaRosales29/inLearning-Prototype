@@ -97,7 +97,7 @@
           input('desde', 'Desde') + input('hasta', 'Hasta') +
           (error ? '<span class="field-error" role="alert">La fecha final no puede ser anterior a la inicial.</span>' : '') +
           '<div class="filter-pop__foot"><button type="button" class="link-btn" data-click="ra.todoPeriodo">Todo el periodo</button>' +
-          '<button type="button" class="btn btn--secondary btn--sm" data-click="ra.fechas">Listo</button></div></div>'
+          '<button type="button" class="btn btn--secondary btn--small" data-click="ra.fechas">Listo</button></div></div>'
         : '') +
       '</div>'
     );
@@ -115,7 +115,7 @@
       select(f, 'ciclo', 'Ciclo / Semestre', op('=Todos', div.ciclos)) +
       select(f, 'sede', 'Sede', op('=Todas', App.access.sedes)) +
       fechas(ra) +
-      '<div class="ra-filtros__acc"><button type="button" class="btn btn--primary" data-click="ra.aplicar">Aplicar filtros</button>' +
+      '<div class="ra-filtros__acc"><button type="button" class="btn btn--medium btn--primary" data-click="ra.aplicar">Aplicar filtros</button>' +
       '<button type="button" class="link-btn" data-click="ra.limpiar">Limpiar</button></div></section>'
     );
   }
@@ -214,7 +214,7 @@
       '<div class="ra" data-key="retiros-aula">' +
       App.ui.crumbs(['Inicio', 'Matrícula', 'Consultas'], 'Seguimiento alumnos retirados por aulas') +
       App.ui.pageHead('Seguimiento alumnos retirados por aulas', 'Monitorea el estado de matrícula y deserción por sección, turno y sede.',
-        '<button type="button" class="btn btn--secondary page-head__action" data-click="ra.exportar"' + (v.aulas.length ? '' : ' disabled') + '>' + App.icon('download', 16) + 'Exportar reporte</button>') +
+        '<button type="button" class="btn btn--medium btn--secondary page-head__action" data-click="ra.exportar"' + (v.aulas.length ? '' : ' disabled') + '>' + App.icon('download', 16) + 'Exportar reporte</button>') +
       filtros(ra) + tarjetas(v) + tabla(s, ra.ap, v) + drawer(ra, v) +
       '</div>'
     );
