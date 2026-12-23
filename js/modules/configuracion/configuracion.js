@@ -51,6 +51,8 @@
       App.vistaModo.selector(s) +
       App.coloresGraficos.selector(s) +
       App.loginDiseno.selector(s) +
+      App.seleccionVista.selector(s) +
+      App.seleccionVelo.selector(s) +
       PREFS.map((p) => prefCard(s, p)).join('') +
       '<div class="cfg-card cfg-card--split"><div class="cfg-card__head"><div class="cfg-card__text">' +
       '<span class="cfg-card__label">Diseño del formulario de permisos</span>' +

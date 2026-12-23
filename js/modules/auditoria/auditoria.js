@@ -62,7 +62,7 @@
     );
   }
 
-  const COLS = [['11%', 'FECHA'], ['11%', 'HORA'], ['15%', 'USUARIO'], ['22%', 'ACCIÓN'], ['17%', 'MÓDULO'], ['12%', 'IP'], ['', 'DETALLE', 'usr-th--last th-acc']];
+  const COLS = [['11%', 'FECHA'], ['11%', 'HORA'], ['15%', 'USUARIO'], ['22%', 'ACCIÓN'], ['17%', 'APLICATIVO'], ['12%', 'IP'], ['', 'DETALLE', 'usr-th--last th-acc']];
 
   function filtro(label, key, value, cls, options) {
     return '<label class="field usr-filter ' + cls + '">' + label +

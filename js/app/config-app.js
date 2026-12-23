@@ -47,7 +47,9 @@
       App.ui.pageHead('Visualización', 'Preferencias de visualización del sistema. Los cambios se guardan en este navegador.') +
       App.vistaModo.selector(s) +
       App.coloresGraficos.selector(s) +
-      App.loginDiseno.selector(s),
+      App.loginDiseno.selector(s) +
+      App.seleccionVista.selector(s) +
+      App.seleccionVelo.selector(s),
   };
   const VISTAS = { usuarios: App.usuarios, roles: App.roles, auditoria: App.auditoria, visualizacion: visualizacion };
   // Usuarios y Roles solo se ven con el permiso «Ver» de su submódulo en el rol del usuario.

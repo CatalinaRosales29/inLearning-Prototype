@@ -74,3 +74,23 @@
 .ld-ver svg { fill: currentColor; }
 /* Tres diseños de login: una fila de 3 en escritorio (en móvil, una columna como .vm-opts) */
 @media (min-width: 1024px) { .ld-opts { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+
+/* Opacidad de la capa oscura de bienvenida (js/components/seleccion-velo.js) */
+.sv-body { padding: var(--padding-5) var(--padding-6); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); gap: var(--spacing-x-big); align-items: center; }
+.sv-preview { position: relative; height: calc(var(--spacing-x-big) * 5); border-radius: var(--border-radius-xl); overflow: hidden; background: url(../../assets/img/portada-sedes-collage.jpg) center / cover; display: flex; align-items: center; justify-content: center; }
+.sv-preview__shade { position: absolute; inset: 0; background: linear-gradient(var(--color-overlay-56), var(--color-overlay-56)), linear-gradient(180deg, var(--color-overlay-56) 0%, transparent 55%, var(--color-alpha-black-32) 100%); transition: opacity .1s linear; }
+.sv-preview__text { position: relative; font: var(--text-md-semibold); letter-spacing: var(--letter-spacing-text-md); color: var(--color-white); }
+.sv-ctrl { display: flex; flex-direction: column; gap: var(--spacing-md); min-width: 0; }
+.sv-row { display: flex; align-items: center; gap: var(--spacing-sm); }
+.sv-end { font: var(--text-sm-regular); letter-spacing: var(--letter-spacing-text-sm); color: var(--zg-muted); white-space: nowrap; }
+.sv-foot { display: flex; align-items: center; justify-content: space-between; gap: var(--spacing-md); }
+.sv-value { font: var(--text-h5-bold); letter-spacing: var(--letter-spacing-h5); color: var(--zg-title); }
+.sv-range { flex: 1; min-width: 0; height: var(--spacing-big); margin: 0; background: transparent; cursor: pointer; -webkit-appearance: none; appearance: none; }
+.sv-range::-webkit-slider-runnable-track { height: var(--spacing-x-sm); border-radius: var(--border-round); background: linear-gradient(90deg, var(--zg-accent) var(--sv-pct, 100%), var(--zg-line) var(--sv-pct, 100%)); }
+.sv-range::-moz-range-track { height: var(--spacing-x-sm); border-radius: var(--border-round); background: linear-gradient(90deg, var(--zg-accent) var(--sv-pct, 100%), var(--zg-line) var(--sv-pct, 100%)); }
+.sv-range::-webkit-slider-thumb { -webkit-appearance: none; width: var(--spacing-big); height: var(--spacing-big); margin-top: calc((var(--spacing-x-sm) - var(--spacing-big)) / 2); border-radius: var(--border-round); background: var(--color-white); border: 2px solid var(--zg-accent); box-shadow: var(--shadow-xs); }
+.sv-range::-moz-range-thumb { width: var(--spacing-big); height: var(--spacing-big); border-radius: var(--border-round); background: var(--color-white); border: 2px solid var(--zg-accent); box-shadow: var(--shadow-xs); }
+.sv-range:focus-visible { outline: 2px solid var(--zg-accent); outline-offset: 4px; border-radius: var(--border-round); }
+@media (max-width: 767px) { .sv-body { grid-template-columns: 1fr; padding: var(--padding-4); } }
+/* Estilo visual de la bienvenida: tres opciones en una fila en escritorio */
+@media (min-width: 1024px) { .sv-vistas { grid-template-columns: repeat(3, minmax(0, 1fr)); } }

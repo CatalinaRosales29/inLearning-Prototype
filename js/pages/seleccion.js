@@ -28,6 +28,31 @@
   const root = $('sel-root');
   const q = (k) => root.querySelector('[data-k="' + k + '"]');
 
+  /* Opacidad de la capa oscura del fondo (Configuración › Visualización): 0–100, 100 = velo original.
+     Se aplica al cargar y en tiempo real cuando cambia desde otra pestaña o desde el sistema en el iframe. */
+  const KEY_VELO = 'inlearning.ui.seleccionVelo';
+  function aplicarVelo() {
+    const n = Math.round(Number(App.storage.get(KEY_VELO)));
+    const pct = App.storage.get(KEY_VELO) === null || !isFinite(n) ? 100 : Math.min(100, Math.max(0, n));
+    root.style.setProperty('--sel-velo', String(pct / 100));
+  }
+  aplicarVelo();
+  window.addEventListener('storage', (e) => { if (e.key === KEY_VELO || e.key === null) aplicarVelo(); });
+
+  /* Estilo visual (Configuración › Visualización): clasico | diagonal | panoramico. Solo cambia el aspecto. */
+  const KEY_VISTA = 'inlearning.ui.seleccionVista';
+  const LOGO_OSCURO = 'assets/img/logo-inlearning.png'; // el panorámico tiene encabezado claro
+  const logo = root.querySelector('.sel-head__logo');
+  const LOGO_BLANCO = logo.getAttribute('src');
+  function aplicarVista() {
+    const v = App.storage.get(KEY_VISTA);
+    const vista = v === 'diagonal' || v === 'panoramico' ? v : 'clasico';
+    root.setAttribute('data-vista', vista);
+    logo.setAttribute('src', vista === 'panoramico' ? LOGO_OSCURO : LOGO_BLANCO);
+  }
+  aplicarVista();
+  window.addEventListener('storage', (e) => { if (e.key === KEY_VISTA || e.key === null) aplicarVista(); });
+
   /** Configuración de la transición. */
   const BG_HALF = true; // «Hasta la mitad de las cards» (alternativa: pantalla completa)
 
