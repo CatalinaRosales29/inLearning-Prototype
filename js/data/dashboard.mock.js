@@ -15,11 +15,15 @@
   App.data.dashboard = {
     periodos: ['2026-II', '2026-I', '2025-II'],
 
+    /**
+     * prev: valor del periodo anterior (Recaudación se compara con sus ingresos mensuales, ver dashboard.js).
+     * mejor: dirección favorable del indicador ('sube' | 'baja'); la flecha y el color responden a ella.
+     */
     kpis: [
-      { label: 'Estudiantes matriculados', value: 4812, icon: 'secs', go: { tab: 'Matrícula' } },
-      { label: 'Preinscritos por matricular', value: 318, icon: 'capPer', go: { tab: 'Matrícula' } },
-      { label: 'Recaudación del periodo', value: 1840, money: true, icon: 'genCarga', go: { tab: 'Matrícula' } },
-      { label: 'Alumnos con descuento', value: 612, icon: 'desc', go: { tab: 'Descuentos' } },
+      { label: 'Estudiantes matriculados', value: 4812, prev: 4521, mejor: 'sube', icon: 'secs', go: { tab: 'Matrícula' } },
+      { label: 'Preinscritos por matricular', value: 318, prev: 362, mejor: 'baja', icon: 'capPer', go: { tab: 'Matrícula' } },
+      { label: 'Recaudación del periodo', value: 1840, money: true, mejor: 'sube', icon: 'money', go: { tab: 'Matrícula' } },
+      { label: 'Alumnos con descuento', value: 612, prev: 548, mejor: 'baja', icon: 'desc', go: { tab: 'Descuentos' } },
     ],
 
     meses: ['Ene', 'Feb', 'Mar', 'Abr', 'May', 'Jun', 'Jul', 'Ago', 'Set', 'Oct', 'Nov', 'Dic'],
@@ -62,7 +66,7 @@
     ],
 
     /** [modalidad, matriculados, color] */
-    modalidad: [['Presencial', 2791, 'var(--zg-c1)'], ['Semipresencial', 1155, 'var(--zg-c2)'], ['Virtual', 866, 'var(--zg-c3)']],
+    modalidad: [['Presencial', 2791, 'var(--zg-mod-1)'], ['Semipresencial', 1155, 'var(--zg-mod-2)'], ['Virtual', 866, 'var(--zg-mod-3)']],
   };
 
   /* ---------------------------------------------------------------- */
@@ -133,6 +137,7 @@
     const rep = (v, clave, amp, entero, mora) => reparte(entero ? Math.round(v * esc) : v * esc, pesos(clave, amp, mora), entero);
 
     const kpi = d.kpis.map((k, i) => (i ? rep(k.value, 'kpi' + i, 0.12, true) : mat));
+    const kpiPrev = d.kpis.map((k, i) => (k.prev ? rep(k.prev, 'kpiP' + i, 0.12, true) : S.map(() => 0)));
     const i26 = d.ingresos2026.map((v, m) => rep(v, 'i26' + m, 0.06));
     const i25 = d.ingresos2025.map((v, m) => rep(v, 'i25' + m, 0.06));
     const emb = d.embudo.map((e, i) => rep(e[1], 'emb' + i, 0.06, true));
@@ -157,14 +162,14 @@
 
     cache[inst] = S.map((s, i) => ({
       nombre: s[1], mat: s[2],
-      kpis: kpi.map((k) => k[i]),
+      kpis: kpi.map((k) => k[i]), kpisPrev: kpiPrev.map((k) => k[i]),
       i26: i26.map((m) => m[i]), i25: i25.map((m) => m[i]),
       embudo: emb.map((e) => e[i]),
       pagos: pTot.map((t, m) => [t[i] - pPe[m][i] - pVe[m][i], pPe[m][i], pVe[m][i]]),
       deuVencido: deuVe.map((x) => x[i]), deuPorVencer: deuPv.map((x) => x[i]),
       carreras: productos(inst, s[2], i),
       modalidad: reparte(s[2], d.modalidad.map((m, c) => m[1] * vario(inst + 'mod' + c, i, 0.15)), true),
-      llenarse: llen[i].map((r) => ({ code: r[0] + '-2026II-' + s[0] + '-' + r[1], meta: s[1] + ' · ' + r[2] + ' secciones', mat: r[3], cap: r[4] })),
+      llenarse: llen[i].map((r) => ({ code: r[0] + '-2026II-' + s[0] + '-' + r[1], meta: s[1] + ' · ' + r[2] + ' secciones', sede: s[1], sec: r[2], mat: r[3], cap: r[4] })),
     }));
     cache[inst].forEach((r) => { r.carrerasMod = cruce(r.carreras, r.modalidad, inst + r.nombre + 'cm'); });
     return cache[inst];
@@ -176,7 +181,7 @@
     const col = (k) => (R.length ? R[0][k].map((_, i) => suma(R.map((r) => r[k][i]))) : []);
     return {
       sedes: R,
-      kpis: col('kpis'), ingresos2026: col('i26'), ingresos2025: col('i25'), embudo: col('embudo'),
+      kpis: col('kpis'), kpisPrev: col('kpisPrev'), ingresos2026: col('i26'), ingresos2025: col('i25'), embudo: col('embudo'),
       pagos: d.pagos.map((p, m) => [0, 1, 2].map((c) => suma(R.map((r) => r.pagos[m][c])))),
       deuVencido: col('deuVencido'), deuPorVencer: col('deuPorVencer'), carreras: col('carreras'), modalidad: col('modalidad'),
       /** [producto][modalidad]: matriculados sumados entre las sedes. */

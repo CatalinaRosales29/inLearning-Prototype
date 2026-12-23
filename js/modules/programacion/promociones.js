@@ -33,7 +33,7 @@
       '<td class="td-14 td-pr12">' + esc(p.sede) + '</td>' +
       '<td class="td-14">' + p.secciones + '</td>' +
       '<td class="td-pr16">' + App.programacion.occ(p.mat, p.cap, true) + '</td>' +
-      '<td><span class="chip" style="background:' + badge[0] + ';color:' + badge[1] + '"><span class="chip__dot" style="background:' + badge[1] + '"></span>' + esc(p.estado) + '</span></td>' +
+      '<td><span class="chip" style="background:' + badge[0] + ';color:' + badge[1] + '">' + esc(p.estado) + '</span></td>' +
       '<td class="td-pr20"><div class="row-actions">' +
       App.ui.accion('horario', { nombre: D.codeOf(p), click: 'promo.sched:' + p.id }) +
       App.when(App.access.can('promo.crear'), App.ui.accion('duplicar', { nombre: D.codeOf(p), click: 'promo.dup:' + p.id })) +

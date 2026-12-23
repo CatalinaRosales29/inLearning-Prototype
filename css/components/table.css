@@ -107,7 +107,6 @@
   letter-spacing: var(--letter-spacing-text-sm);
   white-space: nowrap;
 }
-.chip__dot { width: 5px; height: 5px; border-radius: 50%; }
 .chip--tipo { padding: var(--padding-1) var(--padding-2); border-radius: var(--border-radius-xl); gap: 0; }
 .chip--estado {
   height: 24px;
@@ -118,11 +117,11 @@
 }
 
 /* Tonos de estado (badges suaves). Uso: <span class="chip chip--estado chip--warning">Generado</span> */
-.chip--ok { background: var(--color-success-surface); color: var(--color-success-optional); }
-.chip--ko { background: var(--color-error-surface); color: var(--color-error-optional); }
+.chip--ok { background: var(--color-success-surface); color: var(--color-success-main); }
+.chip--ko { background: var(--color-error-surface); color: var(--color-red-500); }
 .chip--neutral { background: var(--color-gray-100); color: var(--color-gray-600); }
 .chip--info { background: var(--color-info-surface); color: var(--color-info-optional); }
-.chip--warning { background: var(--color-warning-surface); color: var(--color-warning-text); }
+.chip--warning { background: var(--color-warning-surface); color: var(--color-amber-500); }
 /* Variante compacta para celdas de tabla */
 .chip--soft {
   height: 22px;

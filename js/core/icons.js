@@ -171,8 +171,13 @@
     warn: { sw: 2, d: '<path d="M10.3 4.2 2.6 17.5A2 2 0 0 0 4.3 20.5h15.4a2 2 0 0 0 1.7-3L13.7 4.2a2 2 0 0 0-3.4 0Z"/><path d="M12 9.5v4M12 17v.01"/>' },
     /* Laptop (Dashboard › Estudiantes por modalidad: Virtual). Figma no tiene laptop ni monitor */
     laptop: { sw: 1.8, d: '<rect x="4.5" y="5" width="15" height="10.5" rx="1.5"/><path d="M2.5 19h19"/>' },
+    /* Billete (Dashboard › Recaudación del periodo). Figma no tiene ícono monetario */
+    money: { sw: 1.8, d: '<rect x="2.5" y="6" width="19" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/><path d="M6 9.5v.01M18 14.5v.01"/>' },
     /* Descargar (Exportar reporte) */
     download: { sw: 2, d: '<path d="M12 4v11"/><path d="m7.5 10.5 4.5 4.5 4.5-4.5"/><path d="M4.5 19.5h15"/>' },
+    /* Flechas de tendencia ↑ ↓ (Dashboard › tarjetas KPI) */
+    arrowUp: { sw: 2, d: '<path d="M12 19V5"/><path d="m6 11 6-6 6 6"/>' },
+    arrowDown: { sw: 2, d: '<path d="M12 5v14"/><path d="m6 13 6 6 6-6"/>' },
     /* Flecha diagonal ↗ (ver detalle en KPIs) */
     arrowUpRight: { sw: 2, d: '<path d="M7 17 17 7"/><path d="M8 7h9v9"/>' },
     /* Grupo de personas (Matrícula, barra de íconos) */

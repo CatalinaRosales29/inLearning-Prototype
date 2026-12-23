@@ -1,0 +1,30 @@
+/* Matrícula › Registro de permisos de matrícula · Vista mejorada. Reutiliza pin-* (pre-inscripcion-mejorada.css). */
+.pin-row.rpm-r3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.pin-row.rpm-r2 { grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); }
+.rpm-lbl { display: block; margin-bottom: var(--spacing-x-sm); font: var(--text-sm-semibold); letter-spacing: var(--letter-spacing-text-sm); color: var(--zg-ink); }
+.rpm-seg { width: fit-content; }
+.rpm-seg .segmented__btn { height: 36px; min-width: 96px; }
+.rpm-seg .segmented__btn:disabled:not(.is-on) { cursor: not-allowed; }
+.rpm-obs { height: auto; min-height: 88px; padding-top: var(--padding-3); resize: vertical; font-family: inherit; }
+.rpm-obs:disabled { background: var(--color-gray-100); color: var(--zg-ink2); -webkit-text-fill-color: var(--zg-ink2); opacity: 1; resize: none; cursor: default; }
+.rpm-head { display: flex; align-items: center; justify-content: space-between; gap: var(--spacing-md); padding: var(--padding-5) var(--padding-6); border-bottom: 1px solid var(--zg-line); }
+.rpm-title { margin: 0; font: var(--text-h5-bold); color: var(--zg-ink); }
+.rpm-count { font: var(--text-md-regular); color: var(--zg-muted); }
+.rpm-tbl .rpm-c-cod { width: 120px; }
+.rpm-tbl .rpm-c-act { width: 64px; text-align: right; }
+.rpm-del { color: var(--zg-muted); }
+.rpm-del:hover:not(:disabled) { color: var(--color-error-main); }
+.rpm-foot { display: flex; flex-direction: column; gap: var(--spacing-md); margin-top: var(--spacing-big); }
+.rpm-aud { display: flex; flex-wrap: wrap; gap: var(--spacing-xx-sm) var(--spacing-big); font: var(--text-sm-regular); letter-spacing: var(--letter-spacing-text-sm); color: var(--zg-muted); }
+.rpm-aud__l { font-weight: var(--font-weight-semibold); }
+.rpm-actions { display: flex; align-items: center; justify-content: space-between; gap: var(--spacing-md); flex-wrap: wrap; }
+.rpm-actions__main { display: flex; align-items: center; gap: var(--spacing-sm); flex-wrap: wrap; }
+.btn.rpm-ko:not(:disabled) { color: var(--color-error-main); }
+.rpm-mfoot { display: flex; justify-content: flex-end; gap: var(--spacing-sm); padding: var(--padding-4) var(--padding-6); border-top: 1px solid var(--zg-line); }
+.rpm-perm { padding: var(--padding-6); }
+@media (max-width: 860px) { .pin-row.rpm-r3, .pin-row.rpm-r2 { grid-template-columns: minmax(0, 1fr); } }
+.rpm-tbl th:first-child, .rpm-tbl td:first-child { padding-left: var(--padding-6); }
+.rpm-tbl th:last-child, .rpm-tbl td:last-child { padding-right: var(--padding-6); }
+.rpm-tbl { width: 100%; table-layout: fixed; }
+.rpm-tbl .rpm-c-act { width: calc(var(--spacing-xxx-big) * 2); }
+.rpm-tbl td { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }

@@ -26,9 +26,9 @@
   const CURRICULOS = ['Currículo 2025 v2', 'Currículo 2025 v1', 'Currículo 2023'];
   /** Colores de estado [fondo, texto] (tokens semánticos de css/base/colors.css). */
   const BADGE = {
-    'En curso': ['var(--color-success-surface)', 'var(--color-success-optional)'],
+    'En curso': ['var(--color-success-surface)', 'var(--color-success-main)'],
     Programada: ['var(--color-info-surface)', 'var(--color-info-optional)'],
-    Borrador: ['var(--color-warning-surface)', 'var(--color-warning-text)'],
+    Borrador: ['var(--color-warning-surface)', 'var(--color-amber-500)'],
     Cerrada: ['var(--color-gray-100)', 'var(--color-gray-600)'],
   };
   const DOCENTES = ['Carla Mendoza', 'Luis Paredes', 'Rosa Quispe', 'Jorge Salazar', 'Milagros Torres', 'Diego Huamán', 'Patricia Rojas'];
@@ -43,8 +43,8 @@
   const CHIP = [
     ['var(--color-info-surface)', 'var(--color-info-optional)'],
     ['var(--color-pink-50)', 'var(--color-pink-500)'],
-    ['var(--color-success-surface)', 'var(--color-success-optional)'],
-    ['var(--color-warning-surface)', 'var(--color-warning-text)'],
+    ['var(--color-success-surface)', 'var(--color-success-main)'],
+    ['var(--color-warning-surface)', 'var(--color-amber-500)'],
   ];
 
   const mk = (id, producto, periodo, ciclo, sedeCode, secciones, mat, cap, estado, curr) => ({

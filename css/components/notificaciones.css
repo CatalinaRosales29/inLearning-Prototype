@@ -105,8 +105,8 @@
   background: var(--ntf-50);
   color: var(--ntf-700);
   font: var(--text-sm-semibold);
-  font-size: 12px;
-  line-height: 16px;
+  font-size: var(--font-size-text-sm);
+  line-height: var(--line-height-text-sm);
 }
 
 /* Lista */
@@ -135,8 +135,8 @@
   align-items: center;
   justify-content: center;
   font: var(--text-sm-semibold);
-  font-size: 12px;
-  line-height: 16px;
+  font-size: var(--font-size-text-sm);
+  line-height: var(--line-height-text-sm);
 }
 .notif__av--persona { border-radius: 50%; }
 .notif__av--sistema { border-radius: var(--border-radius-md); }
@@ -185,8 +185,8 @@
   background: #FFFFFF;
   color: #3F3F46;
   font: var(--text-sm-semibold);
-  font-size: 12px;
-  line-height: 16px;
+  font-size: var(--font-size-text-sm);
+  line-height: var(--line-height-text-sm);
   cursor: pointer;
   transition: background 0.15s ease, border-color 0.15s ease;
 }

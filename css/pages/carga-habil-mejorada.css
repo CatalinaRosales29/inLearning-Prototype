@@ -10,7 +10,7 @@
 .chm-per__input {
   flex: 1;
   min-width: 0;
-  height: 44px;
+  height: var(--field-h-md);
   padding: 0 var(--padding-10) 0 var(--padding-3);
   border: 1px solid #E5E7EB;
   border-radius: var(--border-radius-md);
@@ -42,7 +42,7 @@
 .chm-search { display: flex; align-items: flex-end; gap: var(--spacing-md); flex-wrap: wrap; padding: var(--padding-5) var(--padding-6) 0; }
 .chm-search__by { width: 220px; }
 .chm-search__txt { flex: 1; min-width: 220px; max-width: 420px; }
-.chm-search__input { height: 40px; }
+.chm-search__input { --fh: var(--field-h-md); }
 .chm-search__btns { display: flex; gap: var(--spacing-sm); }
 .chm-sub { display: flex; align-items: baseline; justify-content: space-between; gap: var(--spacing-md); flex-wrap: wrap; padding: var(--padding-5) var(--padding-6) var(--padding-4); }
 .chm-sub__title { font: var(--text-h5-bold); letter-spacing: var(--letter-spacing-h5); color: var(--zg-title); }

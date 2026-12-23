@@ -113,7 +113,7 @@
 .perm-sol__meta { display: flex; align-items: center; gap: var(--spacing-x-sm); }
 .perm-sol__code { font: var(--text-sm-regular); letter-spacing: var(--letter-spacing-text-sm); color: var(--zg-muted); }
 .chip--alumno { background: var(--color-info-surface); color: var(--color-info-optional); }
-.chip--empresa { background: var(--color-warning-surface); color: var(--color-warning-text); }
+.chip--empresa { background: var(--color-warning-surface); color: var(--color-amber-500); }
 .perm-prog-cell { padding-right: var(--padding-4); }
 .perm-prog__name { font: var(--text-md-regular); letter-spacing: var(--letter-spacing-text-md); }
 .perm-prog__div { font: var(--text-sm-regular); letter-spacing: var(--letter-spacing-text-sm); color: var(--zg-muted); }
@@ -665,7 +665,7 @@
   letter-spacing: var(--letter-spacing-text-sm);
   white-space: nowrap;
 }
-.sec-pill--done { background: var(--color-success-surface); color: var(--color-success-optional); }
+.sec-pill--done { background: var(--color-success-surface); color: var(--color-success-main); }
 .sec-pill--err { background: var(--color-error-surface); color: var(--color-error-main); }
 .sec-chev { flex-shrink: 0; transition: transform 0.15s; }
 .sec-chev.is-open { transform: rotate(180deg); }

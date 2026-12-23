@@ -27,7 +27,7 @@
   align-items: center;
   gap: var(--spacing-x-sm);
   width: 100%;
-  height: 40px;
+  height: var(--field-h-md);
   padding: 0 var(--padding-3);
   border: 1px solid var(--zg-field);
   border-radius: var(--border-radius-md);
@@ -169,8 +169,7 @@
 }
 
 @media (max-width: 1023px), (pointer: coarse) {
-  .ra-date__btn { height: 44px; }
-  .ra-f .ps__box { min-height: 44px; }
+  .ra-f .ps__box { min-height: var(--fh); }
 }
 
 @media (max-width: 767px) {

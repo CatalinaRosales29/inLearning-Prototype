@@ -25,6 +25,12 @@
   --spacing-x-lg:             48px; /* 12 */
   --spacing-xx-lg:            64px; /* 16 */
   --spacing-xxx-lg:           80px; /* 20 */
+
+  /* Altura de campos de formulario (Input, Select, Datepicker): una sola escala de 3 tamaños.
+     sm: móvil, filtros en tablas, modales y formularios densos · md: por defecto · lg: pantallas con pocos campos (login) */
+  --field-h-sm:               36px;
+  --field-h-md:               44px;
+  --field-h-lg:               52px;
 }
 
 /* ==========================================================================

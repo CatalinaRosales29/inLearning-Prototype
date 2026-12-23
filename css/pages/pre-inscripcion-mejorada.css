@@ -21,11 +21,11 @@
 .pin-counter strong { color: var(--zg-ink); font-weight: var(--font-weight-semibold); }
 .pin-with { display: flex; gap: var(--spacing-x-sm); min-width: 0; }
 .pin-with .input { flex: 1; min-width: 0; }
-.pin-ro { height: 44px; }
+.pin-ro { height: var(--field-h-md); }
 .pin-ro:disabled { background: var(--color-gray-100); border-color: var(--zg-line); color: var(--zg-ink2); -webkit-text-fill-color: var(--zg-ink2); opacity: 1; cursor: default; text-overflow: ellipsis; }
 .pin-nro.is-ok .pin-ro:disabled { background: var(--color-success-surface); border-color: var(--color-success-main); color: var(--color-success-optional); -webkit-text-fill-color: var(--color-success-optional); font-weight: var(--font-weight-bold); }
 .pin-dots svg { flex-shrink: 0; }
-.pin-dots { width: 44px; height: 44px; padding: 0; flex-shrink: 0; justify-content: center; font: var(--text-h5-bold); letter-spacing: 0; line-height: 1; }
+.pin-dots { width: var(--field-h-md); height: var(--field-h-md); padding: 0; flex-shrink: 0; justify-content: center; font: var(--text-h5-bold); letter-spacing: 0; line-height: 1; }
 .pin-dots:disabled { background: var(--color-gray-100); color: var(--color-gray-400); cursor: not-allowed; }
 
 /* Pestañas */

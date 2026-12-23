@@ -51,7 +51,7 @@
   --font-size-text-md: 14px;  --line-height-text-md: 20px;  --letter-spacing-text-md: -0.154px; /* text primary */
   --font-size-text-sm: 12px;  --line-height-text-sm: 16px;  --letter-spacing-text-sm: -0.132px; /* text secondary */
   --font-size-caption: 12px;  --line-height-caption: 16px;  --letter-spacing-caption: 0.48px;   /* other / caption */
-  --font-size-tab-label: 10px; --line-height-tab-label: 12px; --letter-spacing-tab-label: -0.05px; /* other / label tab bar */
+  --font-size-tab-label: 12px; --line-height-tab-label: 12px; --letter-spacing-tab-label: -0.05px; /* other / label tab bar */
   --text-decoration-link: underline;
 
   /* ---------------------------------------------------------------------- */
@@ -65,7 +65,7 @@
   --font-size-brand-2xs: 14px; --line-height-brand-2xs: 24px; --letter-spacing-brand-2xs: -0.21px; /* xs-small */
   --font-size-brand-paragraph: 12px; --line-height-brand-paragraph: 16px; --letter-spacing-brand-paragraph: -0.132px;
   --font-size-brand-caption: 12px;   --line-height-brand-caption: 16px;   --letter-spacing-brand-caption: 0.48px;
-  --font-size-brand-tab-label: 10px; --line-height-brand-tab-label: 12px; --letter-spacing-brand-tab-label: -0.05px;
+  --font-size-brand-tab-label: 12px; --line-height-brand-tab-label: 12px; --letter-spacing-brand-tab-label: -0.05px;
 
   /* ====================================================================== */
   /* Estilos compuestos (shorthand «font»)                                    */
@@ -141,4 +141,20 @@ textarea {
 strong,
 b {
   font-weight: var(--font-weight-bold);
+}
+
+/* ==========================================================================
+   Desktop (laptop y PC, desde 768 px): los textos secundarios suben un peldaño (12 → 14 px)
+   para leerse mejor en monitores grandes. En móvil (≤ 767 px) se conserva el mínimo de 12 px.
+   Afecta a text-sm, caption y paragraph, y por tanto a todo lo que usa --text-sm-* y --text-caption-*:
+   subtítulos, descripciones, etiquetas, badges, ejes y breadcrumbs. La etiqueta de tab bar (conteos
+   dentro de insignias de tamaño fijo) se mantiene en 12 px.
+   ========================================================================== */
+@media (min-width: 768px) {
+  :root {
+    --font-size-text-sm: 14px;  --line-height-text-sm: 20px;
+    --font-size-caption: 14px;  --line-height-caption: 20px;
+    --font-size-brand-paragraph: 14px; --line-height-brand-paragraph: 20px;
+    --font-size-brand-caption: 14px;   --line-height-brand-caption: 20px;
+  }
 }

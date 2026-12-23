@@ -13,7 +13,7 @@
 .pma-lbl { display: block; }
 .pma-badgebox { height: 44px; display: flex; align-items: center; padding: 0 var(--padding-3); border: 1px solid var(--zg-line); border-radius: var(--border-radius-lg); background: var(--color-gray-100); }
 .pma-badge { min-width: 56px; justify-content: center; font-weight: var(--font-weight-bold); letter-spacing: 0.04em; }
-.pma-badgebox .chip--ok { background: var(--color-success-surface); color: var(--color-success-optional); box-shadow: inset 0 0 0 1px var(--color-success-main); }
+.pma-badgebox .chip--ok { background: var(--color-success-surface); color: var(--color-success-main); box-shadow: inset 0 0 0 1px var(--color-success-main); }
 .pma-badgebox .chip--warning { box-shadow: inset 0 0 0 1px var(--color-warning-main); }
 .pma-badgebox .chip--ko { box-shadow: inset 0 0 0 1px var(--color-error-main); }
 

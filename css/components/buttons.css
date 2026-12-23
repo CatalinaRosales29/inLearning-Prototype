@@ -29,7 +29,8 @@
   font-weight: var(--font-weight-semibold);
   cursor: pointer;
   flex-shrink: 0;
-  transition: background-color 0.15s ease, border-color 0.15s ease, opacity 0.15s ease;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease, opacity 0.15s ease;
+  -webkit-tap-highlight-color: transparent; /* sin destello gris al tocar en móvil */
 }
 
 .btn svg,
@@ -43,12 +44,10 @@
 
 /* ==========================================================================
    2. Tamaños «Icon + label» (de menor a mayor): alto · padding horizontal · texto · ícono
-   --btn-halo es el radio del círculo de hover de los secundarios, proporcional al alto.
    ========================================================================== */
 
 /* Small: 32px · texto 12px · ícono 14px */
 .btn--small {
-  --btn-halo: 22px;
   height: 32px;
   padding: 0 var(--padding-6);
   font: var(--text-sm-semibold);
@@ -64,7 +63,6 @@
 
 /* Medium: 40px · texto 14px · ícono 16px */
 .btn--medium {
-  --btn-halo: 28px;
   height: 40px;
   padding: 0 var(--padding-6);
   font: var(--text-md-semibold);
@@ -80,7 +78,6 @@
 
 /* Large: 48px · texto 14px · ícono 20px */
 .btn--large {
-  --btn-halo: 33px;
   height: 48px;
   padding: 0 var(--padding-6);
   font: var(--text-md-semibold);
@@ -209,8 +206,8 @@
 /* ==========================================================================
    5. Secundarios (contorno): .btn--secondary toma los tonos del instituto activo (themes.css:
    --b-main · --b-hover · --b-press · --b-soft); .btn--secondary-{marca} los fija a una marca concreta.
-   Normal: fondo blanco, texto y borde 500 · Hover: halo circular 50 al centro ·
-   Focus: borde 400 · Active: borde 600 con halo. El grosor del borde (1px) es el del proyecto.
+   Normal: fondo blanco, texto y borde 500 · Hover: relleno suave 50 ·
+   Focus: borde 400 · Active: borde 600 con relleno. El grosor del borde (1px) es el del proyecto.
    Clases: .btn--secondary (tema activo), .btn--accent (sección 7) y .btn--secondary-{marca}
    ========================================================================== */
 .btn--secondary,
@@ -220,13 +217,16 @@
   color: var(--b-main);
 }
 
-.btn--secondary:hover,
+/* Relleno plano: un degradado radial no se anima y quedaba como un círculo fijo al centro tras el clic */
+@media (hover: hover) {
+  .btn--secondary:hover,
+  [class*="btn--secondary-"]:hover {
+    background: var(--b-soft);
+  }
+}
 .btn--secondary:active,
-[class*="btn--secondary-"]:hover,
 [class*="btn--secondary-"]:active {
-  background:
-    radial-gradient(circle var(--btn-halo) at center, var(--b-soft) 98%, transparent 100%),
-    var(--color-white);
+  background: var(--b-soft);
 }
 
 .btn--secondary:focus-visible,

@@ -6,13 +6,13 @@
 .che-card + .che-card { margin-top: var(--spacing-big); }
 
 /* Campos de solo lectura */
-.che-ro:disabled { height: 44px; background: var(--color-gray-100); border-color: var(--zg-line); color: var(--zg-ink2); -webkit-text-fill-color: var(--zg-ink2); opacity: 1; cursor: default; }
+.che-ro:disabled { height: var(--field-h-md); background: var(--color-gray-100); border-color: var(--zg-line); color: var(--zg-ink2); -webkit-text-fill-color: var(--zg-ink2); opacity: 1; cursor: default; }
 
 /* Tarjeta 1: alumno */
 .che-alu { display: grid; grid-template-columns: minmax(220px, 300px) minmax(0, 1fr); gap: var(--spacing-md); padding: var(--padding-6); }
 .che-cod { display: flex; gap: var(--spacing-x-sm); }
 .che-cod .input { flex: 1; min-width: 0; }
-.che-sq { width: 44px; height: 44px; padding: 0; flex-shrink: 0; justify-content: center; }
+.che-sq { width: var(--field-h-md); height: var(--field-h-md); padding: 0; flex-shrink: 0; justify-content: center; }
 
 /* Encabezado de sección dentro de una tarjeta */
 .che-head { display: flex; align-items: center; justify-content: space-between; gap: var(--spacing-md); padding: var(--padding-5) var(--padding-6) 0; }

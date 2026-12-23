@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Login · Diseño 3 — pantalla dividida 50 / 50 de borde a borde.
+   Login · Diseño 3 — pantalla dividida 60 / 40 de borde a borde.
    Se activa con html.login-d2.login-d3: hereda del Diseño 2 los campos, el carrusel y la
    lógica, y aquí define el lienzo, el banner institucional y el formulario centrado,
    de modo que todo calce en 100vh sin desplazar la página.
@@ -24,7 +24,7 @@ html.login-d3 body.login::before,
 html.login-d3 body.login::after { content: none; }
 
 html.login-d3 .lg {
-  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); /* foto 60% · formulario 40% */
   width: 100vw; max-width: none; height: 100vh; height: 100dvh; min-height: 0;
   margin: 0; padding: 0; border: 0; border-radius: 0; box-shadow: none; overflow: hidden;
   /* Iluminación naranja difusa en la esquina inferior derecha */
@@ -62,21 +62,21 @@ html.login-d3 .lg-main { min-width: 0; height: 100%; padding: 0 clamp(var(--padd
 html.login-d3 .lg-main__center { min-height: 100%; align-items: center; justify-content: center; padding: clamp(var(--padding-6), 5vh, var(--padding-14)) 0; }
 html.login-d3 .lg-form { width: 100%; max-width: 420px; }
 
-/* Encabezado centrado */
+/* Encabezado alineado a la izquierda, sobre el mismo eje que los campos */
 html.login-d3 .l3-eyebrow {
-  margin: 0 0 clamp(8px, 1.4vh, 12px); text-align: center;
+  margin: 0 0 clamp(8px, 1.4vh, 12px); text-align: left;
   font: var(--text-sm-semibold); letter-spacing: 0.12em; text-transform: uppercase; color: var(--color-gray-500);
 }
 html.login-d3 .l2-title {
-  margin: 0 0 clamp(8px, 1.4vh, 12px); text-align: center;
+  margin: 0 0 clamp(8px, 1.4vh, 12px); text-align: left;
   font: 800 clamp(36px, 5.4vh, 46px)/1.08 'Urbanist', var(--font-family-body); letter-spacing: -0.02em; color: var(--l3-ink);
 }
 html.login-d3 .l2-lead { display: none; }
-html.login-d3 .l2-desc { margin: 0 0 clamp(20px, 4vh, 36px); text-align: center; font-size: 15px; color: var(--color-gray-600); }
+html.login-d3 .l2-desc { margin: 0 0 clamp(20px, 4vh, 36px); text-align: left; font-size: 15px; color: var(--color-gray-600); }
 
 /* Campos y acciones: ritmo vertical uniforme */
 html.login-d3 .lg-label { margin-bottom: 8px; color: var(--l3-ink); }
-html.login-d3 .lg-input { height: clamp(44px, 5.6vh, 48px); }
+html.login-d3 .lg-input { height: var(--field-h-lg); }
 html.login-d3 .lg-hint { margin-bottom: clamp(4px, 1.2vh, 12px); }
 html.login-d3 .lg-err { margin-bottom: clamp(4px, 1vh, 10px); }
 html.login-d3 .l2-opts { margin-bottom: clamp(14px, 2.4vh, 22px); }

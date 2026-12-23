@@ -104,7 +104,7 @@
   root.querySelector('.sel-dir').addEventListener('click', (ev) => {
     if (ev.ctrlKey || ev.metaKey || ev.shiftKey) return;
     ev.preventDefault();
-    play('inl', 'gestion-academica.html', 'Dashboard de dirección');
+    play('inl', 'dashboard-direccion.html', 'Dashboard de dirección');
   });
 
   /* ---------------------------------------------------------------- */

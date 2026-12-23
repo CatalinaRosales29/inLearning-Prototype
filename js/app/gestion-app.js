@@ -63,6 +63,7 @@
       if (s.tab === 'Matrícula' && s.matItem === 'batch') return App.preMatriculaMejorada.render(s);
       if (s.tab === 'Matrícula' && s.matItem === 'preInsc') return App.preInscripcionMejorada.render(s);
       if (s.tab === 'Matrícula' && s.matItem === 'preMat') return App.preMatMejorada.render(s);
+      if (s.tab === 'Matrícula' && s.matItem === 'perm') return App.permisosMejorada.render(s);
       const a = App.nav.ruta(s);
       return App.vistaModo.vacio(App.ui.crumbs(a.path, a.label), a.label, a.modulo);
     }

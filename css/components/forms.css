@@ -25,7 +25,8 @@ input[type="password"]::-ms-reveal, input[type="password"]::-ms-clear { display:
 
 /* Input de texto/número */
 .input {
-  height: 42px;
+  --fh: var(--field-h-md);
+  height: var(--fh);
   padding: 0 var(--padding-3);
   border: 1px solid var(--zg-field);
   border-radius: var(--border-radius-md);
@@ -35,6 +36,9 @@ input[type="password"]::-ms-reveal, input[type="password"]::-ms-clear { display:
   width: 100%;
 }
 
+/* Tamaños: sm 36 · md 44 (por defecto) · lg 52. Sin reglas responsive de altura: en móvil o áreas compactas se asigna --sm */
+.input--sm { --fh: var(--field-h-sm); font: var(--text-sm-regular); letter-spacing: var(--letter-spacing-text-sm); }
+.input--lg { --fh: var(--field-h-lg); font: var(--text-lg-regular); letter-spacing: var(--letter-spacing-text-lg); }
 .input:focus { border-color: var(--zg-accent); }
 .input.is-error { border-color: var(--color-error-main); }
 
@@ -61,8 +65,9 @@ input[type="password"]::-ms-reveal, input[type="password"]::-ms-clear { display:
   pointer-events: none;
 }
 .search__input {
+  --fh: var(--field-h-md);
   width: 100%;
-  height: 40px;
+  height: var(--fh);
   padding: 0 var(--padding-3) 0 var(--padding-10);
   border: 1px solid var(--zg-field);
   border-radius: var(--border-radius-lg);
@@ -72,8 +77,9 @@ input[type="password"]::-ms-reveal, input[type="password"]::-ms-clear { display:
   outline: none;
   background: var(--color-white);
 }
-.search__input--38 { height: 38px; }
-.search__input--44 { height: 44px; }
+.search__input--sm, .search__input--38 { --fh: var(--field-h-sm); font: var(--text-sm-regular); letter-spacing: var(--letter-spacing-text-sm); }
+.search__input--lg { --fh: var(--field-h-lg); font: var(--text-lg-regular); letter-spacing: var(--letter-spacing-text-lg); }
+.search__input--44 { --fh: var(--field-h-md); }
 .search__input:focus { border-color: var(--zg-accent); }
 .search__input.is-error { border-color: var(--color-error-main); }
 .search__input.is-error:focus { border-color: var(--zg-accent); }
@@ -160,7 +166,7 @@ input[type="password"]::-ms-reveal, input[type="password"]::-ms-clear { display:
 /* Combobox: input con búsqueda + panel de sugerencias (reutiliza .ps__list / .ps__opt).
    Uso: <div class="combo"><div class="search">…<input class="search__input combo__input"></div><div class="combo__panel">…</div></div> */
 .combo { position: relative; }
-.combo__input { box-shadow: var(--shadow-xs); border-radius: var(--border-radius-md); }
+.combo__input { box-shadow: none; border-radius: var(--border-radius-md); }
 .combo__panel {
   position: absolute;
   top: calc(100% + var(--spacing-xx-sm));
@@ -170,7 +176,7 @@ input[type="password"]::-ms-reveal, input[type="password"]::-ms-clear { display:
   background: var(--color-white);
   border: 1px solid var(--zg-line);
   border-radius: var(--border-radius-md);
-  box-shadow: var(--shadow-sm);
+  box-shadow: none;
   overflow: hidden;
 }
 
@@ -197,9 +203,6 @@ input[type="password"]::-ms-reveal, input[type="password"]::-ms-clear { display:
 
 /* ---------- Responsive ---------- */
 @media (max-width: 1023px), (pointer: coarse) {
-  .input,
-  .search__input,
-  .search__input--38 { height: 44px; }
   .ck-btn { padding: var(--padding-3); margin: 0 0 0 calc(var(--spacing-sm) * -1); }
   .check-toggle { min-height: 44px; text-align: left; }
   .combo__clear { width: 40px; height: 40px; right: 2px; }

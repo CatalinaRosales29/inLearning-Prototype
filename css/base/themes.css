@@ -257,37 +257,47 @@
   --zg-st-ok-bg: var(--color-success-surface);
   --zg-st-warn-bg: var(--color-warning-surface);
   --zg-st-ko-bg: var(--color-error-surface);
-  --zg-st-ok-text: var(--color-success-optional);
-  --zg-st-warn-text: var(--color-warning-text);
-  --zg-st-ko-text: var(--color-error-optional);
+  --zg-st-ok-text: var(--color-success-main);
+  --zg-st-warn-text: var(--color-amber-500);
+  --zg-st-ko-text: var(--color-red-500);
   --zg-row-ic: var(--color-gray-500);
+  /* Estudiantes por modalidad (categorías, no estados): presencial · semipresencial · virtual */
+  --zg-mod-1: var(--color-success-main);
+  --zg-mod-2: var(--color-warning-main);
+  --zg-mod-3: var(--color-info-main);
 }
 /*
  * Colores por institución (data-colores="marca"): los estados toman la escala de la institución activa,
  * solo niveles 50–700 (nunca 800/900, el tono del sidebar). De claro a intenso:
  * pendiente / por vencer 100 · vencido 300 · pagado 600; badges con fondo 50 y texto 700.
+ * Modalidades: 700 · 400 · 100 (tres tonos bien separados de la misma escala).
  */
 [data-theme="zegel"][data-colores="marca"], [data-theme="zegel"] [data-colores="marca"] {
+  --zg-mod-1: var(--color-zegel-700); --zg-mod-2: var(--color-zegel-400); --zg-mod-3: var(--color-zegel-100);
   --zg-st-ok: var(--color-zegel-600); --zg-st-warn: var(--color-zegel-100); --zg-st-ko: var(--color-zegel-300); --zg-st-warn-strong: var(--color-zegel-100);
   --zg-st-ok-bg: var(--color-zegel-50); --zg-st-warn-bg: var(--color-zegel-50); --zg-st-ko-bg: var(--color-zegel-50);
   --zg-st-ok-text: var(--color-zegel-700); --zg-st-warn-text: var(--color-zegel-700); --zg-st-ko-text: var(--color-zegel-700);
 }
 [data-theme="idat"][data-colores="marca"], [data-theme="idat"] [data-colores="marca"] {
+  --zg-mod-1: var(--color-idat-700); --zg-mod-2: var(--color-idat-400); --zg-mod-3: var(--color-idat-100);
   --zg-st-ok: var(--color-idat-600); --zg-st-warn: var(--color-idat-100); --zg-st-ko: var(--color-idat-300); --zg-st-warn-strong: var(--color-idat-100);
   --zg-st-ok-bg: var(--color-idat-50); --zg-st-warn-bg: var(--color-idat-50); --zg-st-ko-bg: var(--color-idat-50);
   --zg-st-ok-text: var(--color-idat-700); --zg-st-warn-text: var(--color-idat-700); --zg-st-ko-text: var(--color-idat-700);
 }
 [data-theme="ca"][data-colores="marca"], [data-theme="ca"] [data-colores="marca"] {
+  --zg-mod-1: var(--color-corriente-700); --zg-mod-2: var(--color-corriente-400); --zg-mod-3: var(--color-corriente-100);
   --zg-st-ok: var(--color-corriente-600); --zg-st-warn: var(--color-corriente-100); --zg-st-ko: var(--color-corriente-300); --zg-st-warn-strong: var(--color-corriente-100);
   --zg-st-ok-bg: var(--color-corriente-50); --zg-st-warn-bg: var(--color-corriente-50); --zg-st-ko-bg: var(--color-corriente-50);
   --zg-st-ok-text: var(--color-corriente-700); --zg-st-warn-text: var(--color-corriente-700); --zg-st-ko-text: var(--color-corriente-700);
 }
 [data-theme="its"][data-colores="marca"], [data-theme="its"] [data-colores="marca"] {
+  --zg-mod-1: var(--color-its-700); --zg-mod-2: var(--color-its-400); --zg-mod-3: var(--color-its-100);
   --zg-st-ok: var(--color-its-600); --zg-st-warn: var(--color-its-100); --zg-st-ko: var(--color-its-300); --zg-st-warn-strong: var(--color-its-100);
   --zg-st-ok-bg: var(--color-its-50); --zg-st-warn-bg: var(--color-its-50); --zg-st-ko-bg: var(--color-its-50);
   --zg-st-ok-text: var(--color-its-700); --zg-st-warn-text: var(--color-its-700); --zg-st-ko-text: var(--color-its-700);
 }
 [data-theme="inlearning"][data-colores="marca"], [data-theme="inlearning"] [data-colores="marca"] {
+  --zg-mod-1: var(--color-inlearning-orange-700); --zg-mod-2: var(--color-inlearning-orange-400); --zg-mod-3: var(--color-inlearning-orange-100);
   --zg-st-ok: var(--color-inlearning-orange-600); --zg-st-warn: var(--color-inlearning-orange-100); --zg-st-ko: var(--color-inlearning-orange-300); --zg-st-warn-strong: var(--color-inlearning-orange-100);
   --zg-st-ok-bg: var(--color-inlearning-orange-50); --zg-st-warn-bg: var(--color-inlearning-orange-50); --zg-st-ko-bg: var(--color-inlearning-orange-50);
   --zg-st-ok-text: var(--color-inlearning-orange-700); --zg-st-warn-text: var(--color-inlearning-orange-700); --zg-st-ko-text: var(--color-inlearning-orange-700);
@@ -296,6 +306,13 @@
   --zg-kpi-ic-bg: var(--color-gray-100);
   --zg-kpi-ic-fg: var(--color-gray-600);
   --zg-fill-bar: var(--color-gray-500);
+}
+/* Embudo de matrícula en Colores reales: un color suave y distinto por etapa (celeste · rojo · ámbar · verde) */
+[data-colores="semaforo"] {
+  --zg-emb-1: color-mix(in srgb, var(--color-sky-500) 70%, var(--color-white));
+  --zg-emb-2: color-mix(in srgb, var(--color-error-main) 65%, var(--color-white));
+  --zg-emb-3: color-mix(in srgb, var(--color-amber-500) 75%, var(--color-white));
+  --zg-emb-4: color-mix(in srgb, var(--color-success-main) 80%, var(--color-white));
 }
 /* Métricas sin estado: en modo marca toman el acento de la institución */
 [data-colores="marca"] {

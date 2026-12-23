@@ -8,7 +8,7 @@
 .ch-lock.is-locked { opacity: 0.6; pointer-events: none; }
 /* Periodo: input bloqueado (misma altura que los selects) */
 .ch-period {
-  height: 44px;
+  height: var(--field-h-md);
   display: flex;
   align-items: center;
   gap: var(--spacing-sm);

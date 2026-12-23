@@ -7,7 +7,7 @@
  *     value: '2026-II',
  *     options: App.PSelect.options('2026-II=2026-II|2026-I=2026-I'),
  *     onChange: 'dash.periodo',            // acción registrada: recibe ctx.value
- *     height: 42, placeholder, disabled, borderColor, inputId, ariaLabel,
+ *     size: 'sm' | 'md' | 'lg' (36 / 44 / 52 px; por defecto md), placeholder, disabled, borderColor, inputId, ariaLabel,
  *     search: true                         // opcional: campo «Buscar…» dentro del panel
  *   })
  *
@@ -106,7 +106,9 @@
     const hasVal = si >= 0;
     const label = hasVal ? opts[si].label : p.placeholder || ' ';
     const customBorder = p.borderColor && !/--zg-field/.test(p.borderColor);
-    const boxStyle = 'height:' + (p.height || 44) + 'px' + (customBorder ? ';border-color:' + p.borderColor : '');
+    // Escala única de 3 tamaños. `height` (numérico) se mantiene por compatibilidad y se traduce a la variante más cercana.
+    const size = p.size || (p.height ? (p.height <= 38 ? 'sm' : p.height >= 50 ? 'lg' : 'md') : 'md');
+    const boxStyle = customBorder ? 'border-color:' + p.borderColor : '';
 
     let overlay = '';
     if (isOpen) {
@@ -139,7 +141,7 @@
     }
 
     return (
-      '<div class="' + App.cx('ps', isOpen && 'is-open', p.disabled && 'is-disabled') + '" data-pc-name="select" data-ps="' + esc(p.id) + '">' +
+      '<div class="' + App.cx('ps', size !== 'md' && 'ps--' + size, isOpen && 'is-open', p.disabled && 'is-disabled') + '" data-pc-name="select" data-ps="' + esc(p.id) + '">' +
       '<div class="ps__box" role="combobox"' +
       App.attr('id', p.inputId) +
       App.attr('aria-label', p.ariaLabel) +

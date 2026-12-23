@@ -145,6 +145,7 @@
     'promo.new': 'promos.c', 'promo.dup': 'promos.c', 'promo.edit': 'promos.e',
     // Matrícula
     'permForm.new': 'perm.c', 'perm.askDel': 'perm.d', 'perm.confirmDel': 'perm.d',
+    'rpm.nuevo': 'perm.c', 'rpm.editar': 'perm.e', 'rpm.grabar': 'perm.e', 'rpm.si': 'perm.e', 'rpm.eliminar': 'perm.d', 'rpm.eliminarOk': 'perm.d',
     'pin.nuevo': 'preInsc.c', 'pin.grabar': 'preInsc.c', 'pin.si': 'preInsc.c', 'pi.ask': 'preInsc.c', 'pi.run': 'preInsc.c',
     'pma.editar': 'preMat.e', 'pma.grabar': 'preMat.e', 'pma.si': 'preMat.e', 'pma.pagar': 'preMat.e', 'pma.vincular': 'preMat.e', 'pma.anular': 'preMat.d', 'pma.anularOk': 'preMat.d',
     'hf.abrir': 'cambioHor.e', 'hf.aplicar': 'cambioHor.e', 'hf.guardar': 'cambioHor.e',
